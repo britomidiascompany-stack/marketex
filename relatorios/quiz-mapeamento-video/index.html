@@ -33,7 +33,7 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
 </style>
 </head>
 <body>
-<div class="hero"><div class="wrap"><small>Quiz do Mapeamento · análise do vídeo</small><h1>Vídeo do <span>Mapeamento</span></h1><p>O que acontece na tela do vídeo, antes e depois da troca de 24/11, 17h29. Pessoas = qualificados das campanhas [59] e [60] (planilha de leads e inLead). Retenção = VTurb.</p></div></div>
+<div class="hero"><div class="wrap"><small>Quiz do Mapeamento · análise do vídeo</small><h1>Vídeo do <span>Mapeamento</span></h1><p>O que acontece na tela do vídeo, antes e depois da troca de 24/11, 17h29. Pessoas = qualificados das campanhas [59] e [60] (planilha de leads e inLead). Retenção = VTurb (vídeo novo: 20 plays de 24/11 a 30/11).</p></div></div>
 <main class="wrap">
 <section><h2>Versão atual · vídeo único de 7:16</h2><p class="lead">No ar desde 24/11, 17h29. O botão "Quero solicitar meu Mapeamento" só aparece aos 7:07, contados a partir da abertura da tela. Dados de 24/11, 17h29 a 30/11, 11h45.</p>
 <div class="cards" id="kn"></div>
@@ -51,7 +51,7 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
 <script>
 /* números */
 const AG={qual:20,video:20,passou:5,ag:4}, RE={qual:52,video:50,passou:33,ag:13}, AN={qual:73,video:69,passou:49,ag:25};
-const NOVO=null; /* curva VTurb do vídeo novo: {plays, pts:[[seg,%],...]} */
+const NOVO={plays:20,eng:'53%',pts:[[0, 100], [5, 100], [10, 95], [15, 90], [30, 90], [35, 85], [40, 80], [55, 80], [60, 75], [65, 70], [70, 65], [75, 60], [110, 60], [115, 55], [250, 55], [255, 50], [290, 50], [295, 45], [335, 45], [340, 40], [355, 40], [360, 35], [365, 35], [370, 30], [431, 30], [436, 30]]}; /* VTurb 24/11 a 30/11, lido em 30/11 */
 const V1={nome:'Vídeo 1 (2:27)',dur:147,plays:43,pts:[[0,100],[5,73.8],[10,59.5],[15,52.4],[20,45.2],[25,42.9],[30,40.5],[35,38.1],[60,38.1],[70,35.7],[80,35.7],[90,33.3],[100,33.3],[110,31],[120,28.6],[130,28.6],[140,26.2],[147,26.2]]};
 const V2={nome:'Vídeo 2 (4:46)',dur:286,plays:31,pts:[[0,100],[5,63.3],[10,36.7],[15,13.3],[20,10],[100,6.7],[120,3.3],[286,3.3]]};
 const pc=(a,b)=>b?Math.round(a/b*100)+'%':'–', $=id=>document.getElementById(id), mmss=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
@@ -68,7 +68,7 @@ function chart(el,v,cor){const W=560,H=230,p={l:38,r:10,t:12,b:28},iw=W-p.l-p.r,
  const at=t=>{for(let i=1;i<v.pts.length;i++){const[a,b]=v.pts[i-1],[c,e]=v.pts[i];if(t<=c)return b+(e-b)*(t-a)/(c-a||1)}return v.pts[v.pts.length-1][1]};
  el.innerHTML=`<b>${v.nome}</b> <span style="color:#6B6480;font-size:12.5px">· ${v.plays} plays · aos 30 s ${Math.round(at(30))}% · no fim ${Math.round(at(v.dur))}%</span><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Retenção de ${v.nome}">${g}</svg>`}
 chart($('c1'),V1,'#8A8399');chart($('c2'),V2,'#8A8399');
-if(NOVO){$('pend').style.display='none';$('cnovo').style.display='block';chart($('cnovo'),{nome:'Vídeo único (7:16)',dur:436,btn:427,...NOVO},'#059669')}
+if(NOVO){$('pend').style.display='none';$('cnovo').style.display='block';chart($('cnovo'),{nome:'Vídeo único (7:16) · VTurb de 24/11 a 30/11',dur:436,btn:427,...NOVO},'#059669');$('cnovo').insertAdjacentHTML('beforeend',`<div class="cards" style="margin-top:10px">${[['Aos 30 s','90%','benchmark de mercado: 65% a 80%'],['Em 1 min','75%','antes, vídeo 1: 38%'],['Aos 2:30 (Mapeamento)','55%','11 de 20 pessoas'],['Aos 3:46 (sessão de 45 min)','55%','11 de 20'],['Aos 5:51 (depoimentos)','35%','7 de 20'],['Aos 7:07 (botão)','30%','6 de 20 viram o botão']].map(c=>`<div class="kc"><small>${c[0]}</small><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')}</div>`)}
 const row=(n,a,b,c,cls)=>`<tr><td>${n}</td><td>${a}</td><td>${b}</td><td class="${cls||''}">${c}</td></tr>`;
 $('tb').innerHTML=`<thead><tr><th></th><th>Antes, tudo (04 a 24/11)</th><th>Régua (10 a 24/11)</th><th>Agora (desde 24/11)</th></tr></thead><tbody>`+
  row('Qualificados',AN.qual,RE.qual,AG.qual)+row('Chegaram ao vídeo',AN.video,RE.video,AG.video)+
@@ -76,11 +76,12 @@ $('tb').innerHTML=`<thead><tr><th></th><th>Antes, tudo (04 a 24/11)</th><th>Rég
  row('Clicaram em agendar',`${AN.ag} (${pc(AN.ag,AN.qual)} dos qualificados)`,`${RE.ag} (${pc(RE.ag,RE.qual)})`,`${AG.ag} (${pc(AG.ag,AG.qual)})`)+
  row('Agendar ÷ quem passou do vídeo',pc(AN.ag,AN.passou),pc(RE.ag,RE.passou),pc(AG.ag,AG.passou),'g')+'</tbody>';
 $('lt').innerHTML=[
- `<b>O vídeo virou uma barreira.</b> Com o botão só aos 7:07, ${AG.passou} de ${AG.video} pessoas (${pc(AG.passou,AG.video)}) ficaram até ele aparecer. Na versão antiga, ${pc(RE.passou,RE.video)} passavam da tela do primeiro vídeo.`,
- `<b>Quem fica até o botão quer agendar:</b> ${AG.ag} de ${AG.passou} clicaram (${pc(AG.ag,AG.passou)}). Antes eram ${pc(RE.ag,RE.passou)} de quem passava do vídeo 1.`,
- `<b>No total, o agendar ficou parecido:</b> ${pc(AG.ag,AG.qual)} dos qualificados agora contra ${pc(RE.ag,RE.qual)} na régua. Ainda são ${AG.qual} qualificados; a leitura fica firme perto de 25.`,
- `<b>Os ${AG.video-AG.passou} que não chegaram ao botão</b> não foram para o comercial, porque o envio ao Unnichat só acontece no clique em agendar.`,
- `<b>O que a curva do VTurb vai mostrar:</b> em que minuto as pessoas saem. Os pontos do roteiro (1:34, 2:30, 3:46, 5:51) são os candidatos para antecipar o botão.`].map(x=>`<li>${x}</li>`).join('');
+ `<b>O vídeo novo segura bem.</b> 90% continuam aos 30 s e 55% aos 2:30, contra 41% aos 30 s no vídeo 1 antigo. Pelo benchmark de mercado (65% a 80% aos 30 s), o começo está acima do normal.`,
+ `<b>O problema é a distância até o botão.</b> Só 30% (6 de 20) chegam aos 7:07, quando o botão aparece. Com o botão desde o início, ${pc(RE.passou,RE.video)} passavam da tela do vídeo 1.`,
+ `<b>Onde as pessoas saem:</b> entre 0:35 e 1:15 (de 85% para 60%, ainda na parte da dor, antes dos depoimentos) e entre 4:55 e 6:10 (de 45% para 30%, na reta final e nos depoimentos). De 1:55 a 4:15 quase ninguém sai.`,
+ `<b>Quem vê o botão agenda:</b> 5 passaram e 4 clicaram em agendar (80%). Antes eram ${pc(RE.ag,RE.passou)} de quem passava do vídeo 1.`,
+ `<b>Teste possível:</b> com o botão aos 2:30, quando ela apresenta o Mapeamento, 55% das pessoas (11 de 20) estariam vendo o botão, quase o dobro de hoje. A amostra ainda é pequena (20 plays).`,
+ `<b>Os 15 que não chegaram ao botão</b> não foram para o comercial, porque o envio ao Unnichat só acontece no clique em agendar.`].map(x=>`<li>${x}</li>`).join('');
 </script>
 </body>
 </html>
