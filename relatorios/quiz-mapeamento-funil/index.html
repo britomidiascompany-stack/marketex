@@ -135,6 +135,9 @@ th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;font
 body.ro .rot{display:block}.rot h4{margin:0 0 6px;font-size:15px;color:#92400E}.rot h4 span{display:inline-block;background:#F59E0B;color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;margin-right:6px;font-size:13px}
 .rot .tela{font-size:12.5px;color:#92400E;margin:0 0 6px}.rot ul{margin:0;padding-left:18px}.rot li{margin:4px 0}.rot a{color:#7C3AED;font-weight:600}
 .fi{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.fi .kc{display:inline-block;padding:8px 14px}.fi .kc b{font-size:20px}.fi .fo{font-size:12.5px;color:var(--muted);max-width:80ch}
+.fl .st.tp{position:relative;cursor:help}.fl .st.tp .v{text-decoration:underline dotted #B9B0D3;text-underline-offset:4px}
+.fl .st .tq{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);z-index:30;width:300px;text-align:left;background:var(--dark);color:#fff;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fl .st.tp:hover .tq,.fl .st.tp:focus .tq{display:block}.tq .ar.out span{color:#B9B2D0}.tq .ar.sub{border-top:1px solid rgba(255,255,255,.35);margin-top:4px;padding-top:6px;font-weight:600}
 </style>
 </head>
 <body>
@@ -226,13 +229,15 @@ const ETP=[{k:'Anúncio apareceu',v:d=>d.imp,c:'cpm',u:'por mil'},{k:'Clicaram n
  {k:'Clicaram em agendar',v:d=>d.ag,c:'cag',u:'por pessoa',t:'agq'},{k:'Chegaram ao comercial',v:d=>d.com,c:'ccom',u:'por pessoa',t:'com'},{k:'Call agendada',v:d=>d.cag,c:'ccal',u:'por call',t:'cal'},
  {k:'Call realizada',v:d=>d.cre,c:'ccre',u:'por call',t:'cre'},{k:'Venda',v:d=>d.ven,c:'cven',u:'por venda',t:'ven'}];
 const FC={g:'#16A34A',r:'#DC2626',x:'#A78BFA'};
+function stTip(d){const tot=Object.values(d.st).reduce((a,b)=>a+b,0),fora=d.st['Não está no comercial']||0,ks=STO.filter(k=>k!=='Não está no comercial'&&d.st[k]).concat(Object.keys(d.st).filter(k=>!STO.includes(k)));
+ return `<div class="tq"><b class="q">Status no comercial</b><div class="ar out"><span>Qualificados no período</span><span>${n0(tot)}</span></div><div class="ar out"><span>Não estão no comercial (não clicaram em agendar)</span><span>${n0(fora)}</span></div><div class="ar sub"><span>Chegaram ao comercial</span><span>${n0(tot-fora)}</span></div>${ks.map(k=>`<div class="ar"><span>${k}</span><span>${n0(d.st[k])}</span></div>`).join('')}<small>Status atual de cada pessoa na aba "Tráfego e Orgânico" (Unnichat), preenchida pelo comercial.</small></div>`}
 function funil(d,pv){
  const mx=Math.max(d.imp,1), h=v=>Math.max(14,200*Math.pow(Math.max(v,.2)/mx,.24)), w=200, g=3, V=ETP.map(e=>e.v(d));
  $('ft').innerHTML=ETP.map(s=>`<div class="st"><div class="nm">${s.k}</div></div>`).join('');
  $('fs').innerHTML=ETP.map((s,i)=>{const a=h(V[i]),b=i<ETP.length-1?h(V[i+1]):a*.86,x0=i*w+(i?g/2:0),x1=(i+1)*w-g/2,m=105,e=est(MM[s.t||s.c],d,pv);
   return `<path d="M${x0},${m-a/2} L${x1},${m-b/2} L${x1},${m+b/2} L${x0},${m+a/2} Z" fill="${FC[e]}"><title>${s.k}: ${n0(V[i])}</title></path>`}).join('');
  $('fl').innerHTML=ETP.map((s,i)=>{const c=MM[s.c],t=s.t&&MM[s.t];
-  return `<div class="st"><div class="v">${n0(V[i])}</div><div class="c">${pill(c,d,pv)} <small>${s.u}</small></div><div class="rf">${c.ref!=null?'benchmark '+fm(c,c.ref):'&nbsp;'}</div>
+  return `<div class="st${i===7?' tp" tabindex="0':''}">${i===7?stTip(d):''}<div class="v">${n0(V[i])}</div><div class="c">${pill(c,d,pv)} <small>${s.u}</small></div><div class="rf">${c.ref!=null?'benchmark '+fm(c,c.ref):'&nbsp;'}</div>
   <div class="p">${t?`${pill(t,d,pv)} da anterior`:'&nbsp;'}</div><div class="rf">${t&&t.ref!=null?(t.k==='cr'?'mínimo ':'benchmark ')+fm(t,t.ref):'&nbsp;'}</div>
   <div class="p">${i>2?`<b>${pc(V[i],d.lpv)}</b> dos visitantes`:'&nbsp;'}</div>
   ${pv?`<div class="ant">antes: <b>${n0(s.v(pv))}</b><br>${fm(c,val(c,pv))} ${delta(c,d,pv)}<br>${t?`${fm(t,val(t,pv))} ${delta(t,d,pv)}`:'&nbsp;'}</div>`:''}</div>`}).join('');
@@ -284,7 +289,7 @@ function jornada(d){
  const lst=(h,L,base)=>{let a=null;return `<div class="jr"><h3>${h}</h3>${L.map(s=>{const r=jl(s[0],s[1],a,base,{tip:tip(s[2],d)});a=s[1];return r}).join('')}</div>`};
  $('br2').innerHTML=lst(`MNIA · ${n0(d.mnia)} pessoas`,[['Onde trava',d.n[0],'n1'],['Tentativas com IA',d.n[1],'n2'],['Vídeo 1',d.n[2],'n3'],['Clicou na oferta',d.n[3],'n4']],d.mnia)+lst(`ANP · ${n0(d.anp)} pessoas`,[['Renda nova',d.a[0],'a1'],['Notícias',d.a[1],'a2'],['Serviço',d.a[2],'a3'],['Reforço',d.a[3],'a4'],['Clicou na oferta',d.a[4],'a7']],d.anp);
 }
-const STO=['Não está no comercial','Em Atendimento','Follow-Up','Call Agendada','Call Realizada','No-Show','Em Negociação','Negócio Ganho','Négócio Perdido','Sem status'];
+const STO=['Não está no comercial','Em Atendimento','Follow-Up','Call Agendada','Call Realizada','No-Show','Em Negociação','Negócio Ganho','Negócio Perdido','Sem status'];
 function status(d){const tot=Object.values(d.st).reduce((a,b)=>a+b,0),ks=[...STO,...Object.keys(d.st).filter(k=>!STO.includes(k))].filter(k=>d.st[k]);
  $('stl').textContent=`Qualificados (caminho do Mapeamento) que entraram no período, pelo status atual na aba "Tráfego e Orgânico" da planilha do Mapeamento, preenchida pelo comercial. ${n0(tot)} pessoas.`;
  $('sts').innerHTML=ks.length?ks.map(k=>`<div class="jl ${k.includes('Ganho')||k.startsWith('Call')||k==='Em Negociação'?'com':''}"><div class="nm">${k}</div><div class="jb"><i style="width:${tot?d.st[k]/tot*100:0}%;${k==='Não está no comercial'?'background:#C9C2DA':''}"></i></div><div class="vv"><b>${n0(d.st[k])}</b> · ${pc(d.st[k],tot)}</div></div>`).join(''):'<p style="margin:0;color:var(--muted)">Nenhum qualificado no período.</p>';
@@ -367,7 +372,7 @@ function roteiro(){const D=soma('todos',D0,DF),Q=soma('quente',D0,DF),F=soma('fr
   `<b>Página:</b> ${n0(D.lpv)} visitas, ${v('cpv')} cada. <b>Começaram o quiz:</b> ${n0(D.q[0])} (${pc(D.q[0],D.lpv)} das visitas). <b>Deixaram contato:</b> ${n0(D.q[8])}, ${v('ccap')} cada (benchmark ${fm(MM.ccap,REF.ccap)}).`,
   `<b>Qualificados:</b> ${n0(D.qual)}, a ${v('cql')} cada (Mapeamento antigo: ${fm(MM.cql,REF.cql)}). <b>Clicaram em agendar:</b> ${n0(D.ag)} (${pc(D.ag,D.qual)} dos qualificados), ${v('cag')} cada.`,
   `No Mapeamento antigo todo qualificado ia direto ao comercial, a ${fm(MM.cql,REF.cql)} por lead. Hoje só quem clica em agendar chega lá, e o lead no comercial sai a ${v('ccom')}.`,
-  `<b>Comercial:</b> ${n0(D.com)} chegaram · <b>${n0(D.cag)} call agendada · ${n0(D.cre)} realizada · ${n0(D.ven)} venda.</b>`,
+  `<b>Comercial:</b> ${n0(D.com)} chegaram (passe o mouse no número para abrir os status) · <b>${n0(D.cag)} call agendada · ${n0(D.cre)} realizada · ${n0(D.ven)} venda.</b>`,
   `Mensagem: <b>"Até o qualificado, o funil entrega. Do agendar em diante, travou."</b>`]);
  box('r2','2','Tráfego · 2 min','seção Tráfego. Clicar em <b>🔥 Público quente</b> e depois em <b>🌎 Público frio</b> para comparar; voltar para <b>Todos</b>.',[
   `Custo por clique do quente, semana a semana: ${cpcS('quente')}. Vem melhorando${val(MM.cpc,Q)<=REF.cpc?' e já está abaixo':', mas ainda está acima'} do benchmark das campanhas antigas de MPD Aplicação (${fm(MM.cpc,REF.cpc)} por clique).`,
