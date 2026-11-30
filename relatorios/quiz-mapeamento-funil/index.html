@@ -55,7 +55,13 @@ td.g{background:var(--gb);color:var(--g);font-weight:700}td.r{background:var(--r
 /* jornada (barras) */
 .jr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px}
 .jl{display:grid;grid-template-columns:260px 1fr 190px;gap:12px;align-items:center;padding:3px 0;font-size:13px}
-.jl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jl .jb{height:13px;background:#F1EEF7;border-radius:4px;overflow:hidden}.jl .jb i{display:block;height:100%;background:#A78BFA;border-radius:4px}
+.jl{position:relative}.jl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jl.tp{cursor:help}.jl.tp .nm{text-decoration:underline dotted #B9B0D3;text-underline-offset:3px}
+.jl .tq{display:none;position:absolute;left:0;top:calc(100% + 4px);z-index:30;width:min(460px,90vw);background:var(--dark);color:#fff;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.jl.tp:hover .tq,.jl.tp:focus .tq,.jl.tp:focus-within .tq{display:block}
+.tq b.q{display:block;font-size:13px;margin-bottom:6px}.tq .ar{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid rgba(255,255,255,.12)}.tq .ar:first-of-type{border-top:0}
+.tq .ar span:last-child{white-space:nowrap;color:#C4B5FD;font-weight:600}.tq small{display:block;color:#B9B2D0;margin-top:6px}
+.jl .vl{font-size:12px;font-weight:600;margin-left:8px;color:var(--roxo);text-decoration:none}.jl .vl:hover{text-decoration:underline}.jl .jb{height:13px;background:#F1EEF7;border-radius:4px;overflow:hidden}.jl .jb i{display:block;height:100%;background:#A78BFA;border-radius:4px}
 .jl .vv{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.jl .vv b{color:var(--txt)}
 .jl.bad .nm{color:var(--r);font-weight:700}.jl.bad .jb i{background:#F87171}.jl.bad .vv .ev{color:var(--r);font-weight:700}
 .jl.sep{margin-top:8px;padding-top:9px;border-top:1px dashed var(--line)}.jl.div .vv{font-size:12px}
@@ -139,7 +145,7 @@ th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;font
 <div class="leg"><span><i style="background:#16A34A"></i>bom: bate a referência, ou melhorou quando não há referência</span><span><i style="background:#DC2626"></i>atenção: abaixo da referência, ou piorou</span><span><i style="background:#A78BFA"></i>sem comparação, poucos dados ou período distorcido</span></div>
 <p class="note" id="nt"></p></section>
 <section><h2>Tráfego</h2><p class="lead">Só a parte do anúncio até a pessoa começar o quiz. Entre os blocos, a passagem de uma etapa para a outra.</p><div class="tf" id="tf"></div><div class="cards" id="tc"></div></section>
-<section><h2>Do início do quiz à venda</h2><p class="lead">Cada linha mostra quantos chegaram, quantos saíram e a perda em relação à etapa anterior. Perda acima de 15% fica em vermelho, no nome e na barra. Na divisão, quem não segue para o Mapeamento foi para o MNIA ou o ANP, então não conta como perda.</p><div class="jr" id="jr"></div><div class="cards" id="jc"></div><div class="br2" id="br2"></div></section>
+<section><h2>Do início do quiz à venda</h2><p class="lead">Cada linha mostra quantos chegaram, quantos saíram e a perda em relação à etapa anterior. Perda acima de 15% fica em vermelho, no nome e na barra. Passe o mouse no nome da etapa para ver a pergunta e as respostas. Na divisão, quem não segue para o Mapeamento foi para o MNIA ou o ANP, então não conta como perda.</p><div class="jr" id="jr"></div><div class="cards" id="jc"></div><div class="br2" id="br2"></div></section>
 <section><h2>Status no comercial</h2><p class="lead" id="stl"></p><div class="jr sts" id="sts"></div></section>
 <section><h2>Pontos bons e pontos de atenção</h2><p class="lead" id="gl"></p><div class="gb" id="gb"></div></section>
 <section><h2>Comparativo com o período anterior</h2><p class="lead" id="tl"></p><div class="card"><table id="tb"></table></div></section>
@@ -250,20 +256,27 @@ function trafego(d,pv){
  $('tc').innerHTML=[['Investido',`<b>${brl(d.inv,0)}</b>`,'com imposto'],...['cpm','cpc','cpv','cini','ctr','cr','ini'].map(k=>{const m=MM[k];return [m.n,pill(m,d,pv),m.ref!=null?(k==='cr'?'mínimo ':'benchmark ')+fm(m,m.ref):(pv&&val(m,pv)!=null?'antes '+fm(m,val(m,pv)):'')]})]
   .map(c=>`<div class="kc"><small>${c[0]}</small>${c[1]}<span class="sb">${c[2]}</span></div>`).join('');
 }
+function tip(k,d,extra){const s=k&&T[k];let h='';
+ if(s){h+=`<b class="q">${s.q||s.t}</b>`;const a=(d.ans||{})[k];if(s.a.length){const tot=a?a.reduce((x,y)=>x+y,0):0;h+=s.a.map((o,i)=>`<div class="ar"><span>${o[0]?o[0]+' ':''}${o[1]}</span><span>${a?a[i]:'–'}${tot?' · '+Math.round(a[i]/tot*100)+'%':''}</span></div>`).join('')}}
+ if(extra)h+=`<small>${extra}</small>`;return h}
 function jl(nm,v,a,base,o={}){const x=a-v,e=o.div?'x':perda(a,v),w=base?Math.min(100,v/base*100):0;
- return `<div class="jl ${e==='r'?'bad':''} ${o.sep?'sep':''} ${o.div?'div':''} ${o.com?'com':''}"><div class="nm">${nm}</div><div class="jb"><i style="width:${w}%"></i></div><div class="vv"><b>${n0(v)}</b>${o.div?` · ${o.div}`:a==null?'':` · −${n0(Math.max(x,0))} · <span class="ev">${a?p1(Math.max(x,0)/a*100):'–'}</span>`}</div></div>`}
+ return `<div class="jl ${e==='r'?'bad':''} ${o.sep?'sep':''} ${o.div?'div':''} ${o.com?'com':''} ${o.tip?'tp':''}" ${o.tip?'tabindex="0"':''}><div class="nm">${nm}${o.link||''}</div>${o.tip?`<div class="tq">${o.tip}</div>`:''}<div class="jb"><i style="width:${w}%"></i></div><div class="vv"><b>${n0(v)}</b>${o.div?` · ${o.div}`:a==null?'':` · −${n0(Math.max(x,0))} · <span class="ev">${a?p1(Math.max(x,0)/a*100):'–'}</span>`}</div></div>`}
 function jornada(d){
  const b=d.q[0], R=[];let ant=null;
- d.q.forEach((v,i)=>{R.push(jl(`${i+1}. ${T['q'+(i+1)].t}`,v,ant,b));ant=v});
- R.push(jl('11. Mapeamento: tipo de negócio',d.m1,d.q[9],b,{sep:1,div:`${n0(d.mnia)} foram para o MNIA e ${n0(d.anp)} para o ANP`}));
- const S=[['12. Mapeamento: momento',d.m2],['13. Passou do vídeo',d.o[2]+d.w[2]],['14. Chegou à tela final',d.fim],['15. Clicou em agendar',d.ag]];ant=d.m1;
- S.forEach(s=>{R.push(jl(s[0],s[1],ant,b));ant=s[1]});
+ d.q.forEach((v,i)=>{R.push(jl(`${i+1}. ${T['q'+(i+1)].t}`,v,ant,b,{tip:tip('q'+(i+1),d,T['q'+(i+1)].a.length?'Respostas de quem passou por esta tela no período.':'')}));ant=v});
+ R.push(jl('11. Mapeamento: tipo de negócio',d.m1,d.q[9],b,{sep:1,tip:tip('m1',d),div:`${n0(d.mnia)} foram para o MNIA e ${n0(d.anp)} para o ANP`}));
+ const S=[['12. Mapeamento: momento',d.m2,{tip:tip('m2',d)}],
+  ['13. Passou do vídeo',d.o[2]+d.w[2],{tip:tip('m3',d,`Agora: vídeo único de 7:16, botão aos 7:07 (${n0(d.w[2])} de ${n0(d.w[1])} passaram). Antes: vídeo 1 de 2:27 com botão desde o início (${n0(d.o[2])} de ${n0(d.o[1])}).`),link:'<a class="vl" href="../quiz-mapeamento-video/" target="_blank" rel="noopener">▶ análise do vídeo</a>'}],
+  ['14. Chegou à tela final',d.fim,{tip:tip('m6',d,'Antes, a tela final vinha depois do vídeo 2 e da tela "Como seguir".')}],
+  ['15. Clicou em agendar',d.ag,{tip:'<b class="q">Botão "Quero agendar meu Mapeamento"</b>Abre o WhatsApp do time com a mensagem pronta. Só quem clica aqui é enviado ao Unnichat e chega ao comercial.'}]];ant=d.m1;
+ S.forEach(s=>{R.push(jl(s[0],s[1],ant,b,s[2]));ant=s[1]});
  const C=[['16. Chegou ao comercial',d.com],['17. Call agendada',d.cag],['18. Call realizada',d.cre],['19. Venda',d.ven]];
- C.forEach((s,i)=>{R.push(jl(s[0],s[1],ant,b,{com:1,sep:i===0}));ant=s[1]});
+ const CT=['Está na aba "Tráfego e Orgânico" com qualquer status.','Status Call agendada, ou já passou dela (realizada, no-show, negociação, ganho).','Status Call realizada, Em negociação ou Negócio ganho.','Status Negócio ganho.'];
+ C.forEach((s,i)=>{R.push(jl(s[0],s[1],ant,b,{com:1,sep:i===0,tip:`<b class="q">${s[0].replace(/^\d+\. /,'')}</b>${CT[i]} Dado do comercial.`}));ant=s[1]});
  $('jr').innerHTML=R.join('');
  $('jc').innerHTML=[['Começaram o quiz',d.q[0]],['Deixaram contato',d.q[8]],['Qualificados',d.qual],['Clicaram em agendar',d.ag],['Chegaram ao comercial',d.com],['Vendas',d.ven],['Começou → agendou',pc(d.ag,d.q[0])]].map(c=>`<div class="kc"><small>${c[0]}</small><b>${typeof c[1]==='number'?n0(c[1]):c[1]}</b></div>`).join('');
- const lst=(h,L,base)=>{let a=null;return `<div class="jr"><h3>${h}</h3>${L.map(s=>{const r=jl(s[0],s[1],a,base);a=s[1];return r}).join('')}</div>`};
- $('br2').innerHTML=lst(`MNIA · ${n0(d.mnia)} pessoas`,[['Onde trava',d.n[0]],['Tentativas com IA',d.n[1]],['Vídeo 1',d.n[2]],['Clicou na oferta',d.n[3]]],d.mnia)+lst(`ANP · ${n0(d.anp)} pessoas`,[['Renda nova',d.a[0]],['Notícias',d.a[1]],['Serviço',d.a[2]],['Reforço',d.a[3]],['Clicou na oferta',d.a[4]]],d.anp);
+ const lst=(h,L,base)=>{let a=null;return `<div class="jr"><h3>${h}</h3>${L.map(s=>{const r=jl(s[0],s[1],a,base,{tip:tip(s[2],d)});a=s[1];return r}).join('')}</div>`};
+ $('br2').innerHTML=lst(`MNIA · ${n0(d.mnia)} pessoas`,[['Onde trava',d.n[0],'n1'],['Tentativas com IA',d.n[1],'n2'],['Vídeo 1',d.n[2],'n3'],['Clicou na oferta',d.n[3],'n4']],d.mnia)+lst(`ANP · ${n0(d.anp)} pessoas`,[['Renda nova',d.a[0],'a1'],['Notícias',d.a[1],'a2'],['Serviço',d.a[2],'a3'],['Reforço',d.a[3],'a4'],['Clicou na oferta',d.a[4],'a7']],d.anp);
 }
 const STO=['Não está no comercial','Em Atendimento','Follow-Up','Call Agendada','Call Realizada','No-Show','Em Negociação','Negócio Ganho','Négócio Perdido','Sem status'];
 function status(d){const tot=Object.values(d.st).reduce((a,b)=>a+b,0),ks=[...STO,...Object.keys(d.st).filter(k=>!STO.includes(k))].filter(k=>d.st[k]);

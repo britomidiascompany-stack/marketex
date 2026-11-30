@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo do Mapeamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#7C3AED;--roxo2:#A78BFA;--dark:#0F0B1E;--bg:#F5F3FA;--txt:#1F1A2E;--muted:#5F5876;--line:#E6E1F0;--m:#059669;--old:#8A8399;--r:#B91C1C;--rb:#FEE2E2;--g:#15803D;--gb:#DCFCE7}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:var(--bg);font-size:14px;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hero{background:var(--dark);color:#fff;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px;padding:24px 0 20px}
+.hero small{color:var(--roxo2);font-weight:600;letter-spacing:.6px;text-transform:uppercase;font-size:12px}.hero h1{margin:4px 0 0;font-size:28px;font-weight:800}.hero h1 span{color:var(--roxo2)}.hero p{margin:6px 0 0;color:#CEC8E0;max-width:90ch}
+section{padding:22px 0 4px}h2{margin:0 0 4px;font-size:20px}.lead{margin:0 0 14px;color:var(--muted);max-width:95ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.kc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px}.kc small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}.kc b{font-size:22px}.kc span{display:block;font-size:12px;color:var(--muted)}
+.kc.r{background:#FEF2F2;border-color:#FCA5A5}.kc.r b{color:var(--r)}.kc.g{background:#F0FDF4;border-color:#86EFAC}.kc.g b{color:var(--g)}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+svg{display:block;width:100%;height:auto}
+.tl{position:relative;height:70px;margin:10px 0 4px}
+.tl .ln{position:absolute;left:0;right:0;top:30px;height:6px;background:#EDE9FE;border-radius:4px}
+.tl .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:11.5px;color:var(--muted);width:110px}
+.tl .mk b{display:block;color:var(--txt);font-size:12px}.tl .mk i{display:block;width:12px;height:12px;border-radius:50%;background:var(--roxo);margin:22px auto 0;border:2px solid #fff}
+.tl .mk.btn i{background:#16A34A;width:16px;height:16px;margin-top:20px}
+.pend{background:#FFFBEB;border:1px dashed #F59E0B;border-radius:12px;padding:12px 14px;color:#92400E;margin-top:12px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--muted);font-weight:600}
+td.r{color:var(--r);font-weight:700}td.g{color:var(--g);font-weight:700}
+ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
+.foot{color:var(--muted);font-size:12.5px;padding:22px 0 36px}
+@media(max-width:860px){.two{grid-template-columns:1fr}.wrap{padding:0 16px}.tl .mk{width:70px;font-size:10.5px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap"><small>Quiz do Mapeamento · análise do vídeo</small><h1>Vídeo do <span>Mapeamento</span></h1><p>O que acontece na tela do vídeo, antes e depois da troca de 24/11, 17h29. Pessoas = qualificados das campanhas [59] e [60] (planilha de leads e inLead). Retenção = VTurb.</p></div></div>
+<main class="wrap">
+<section><h2>Versão atual · vídeo único de 7:16</h2><p class="lead">No ar desde 24/11, 17h29. O botão "Quero solicitar meu Mapeamento" só aparece aos 7:07, contados a partir da abertura da tela. Dados de 24/11, 17h29 a 30/11, 11h45.</p>
+<div class="cards" id="kn"></div>
+<div class="box" style="margin-top:12px"><b>Roteiro do vídeo</b><div class="tl" id="tl"></div></div>
+<div class="pend" id="pend">A curva de retenção do vídeo novo ainda não entrou: o VTurb está deslogado no navegador. Assim que alguém entrar no VTurb no Chrome, a curva é puxada e aparece aqui.</div>
+<div class="box" id="cnovo" style="margin-top:12px;display:none"></div>
+</section>
+<section><h2>Antes × agora</h2><p class="lead">A régua da versão antiga é 10 a 24/11, quando o tráfego já era parecido com o de hoje.</p>
+<div class="box" style="padding:6px 10px"><table id="tb"></table></div></section>
+<section><h2>Versão antiga · 2 vídeos (até 24/11)</h2><p class="lead">Retenção no VTurb de 04 a 16/11. Nos dois vídeos o botão aparecia desde o início. A queda da curva inclui quem clicou no botão e seguiu, então não é só abandono.</p>
+<div class="two"><div class="box" id="c1"></div><div class="box" id="c2"></div></div></section>
+<section><h2>Leitura</h2><div class="box"><ul class="pts" id="lt"></ul></div></section>
+<div class="foot">Brito Mídias · players VTurb: vídeo único 6b05efed6c777697237cb65e · antigos 6ad15af0ebfc540fbd4dbfa4 e 6ad15acbd26d8c08782b129a · nenhum dado pessoal nesta página · <a href="../quiz-mapeamento-funil/">voltar ao funil</a></div>
+</main>
+<script>
+/* números */
+const AG={qual:20,video:20,passou:5,ag:4}, RE={qual:52,video:50,passou:33,ag:13}, AN={qual:73,video:69,passou:49,ag:25};
+const NOVO=null; /* curva VTurb do vídeo novo: {plays, pts:[[seg,%],...]} */
+const V1={nome:'Vídeo 1 (2:27)',dur:147,plays:43,pts:[[0,100],[5,73.8],[10,59.5],[15,52.4],[20,45.2],[25,42.9],[30,40.5],[35,38.1],[60,38.1],[70,35.7],[80,35.7],[90,33.3],[100,33.3],[110,31],[120,28.6],[130,28.6],[140,26.2],[147,26.2]]};
+const V2={nome:'Vídeo 2 (4:46)',dur:286,plays:31,pts:[[0,100],[5,63.3],[10,36.7],[15,13.3],[20,10],[100,6.7],[120,3.3],[286,3.3]]};
+const pc=(a,b)=>b?Math.round(a/b*100)+'%':'–', $=id=>document.getElementById(id), mmss=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
+$('kn').innerHTML=[['Qualificados',AG.qual,'entraram no Mapeamento',''],['Chegaram ao vídeo',AG.video,'abriram a tela do vídeo',''],['Ficaram até o botão',AG.passou,pc(AG.passou,AG.video)+' de quem abriu o vídeo · antes: '+pc(RE.passou,RE.video),'r'],['Clicaram em agendar',AG.ag,pc(AG.ag,AG.passou)+' de quem viu o botão','g'],['Qualificado → agendar',pc(AG.ag,AG.qual),'antes: '+pc(RE.ag,RE.qual)+' (10 a 24/11)','']]
+ .map(c=>`<div class="kc ${c[3]}"><small>${c[0]}</small><b>${c[1]}</b><span>${c[2]}</span></div>`).join('');
+const MK=[[0,'0:00','a dor'],[94,'1:34','depoimentos'],[150,'2:30','o que é o Mapeamento'],[226,'3:46','sessão de 45 min'],[351,'5:51','depoimentos'],[427,'7:07','botão aparece',1]];
+$('tl').innerHTML='<div class="ln"></div>'+MK.map(m=>`<div class="mk ${m[3]?'btn':''}" style="left:${Math.min(97,Math.max(3,m[0]/436*100))}%"><b>${m[1]}</b>${m[2]}<i></i></div>`).join('');
+function chart(el,v,cor){const W=560,H=230,p={l:38,r:10,t:12,b:28},iw=W-p.l-p.r,ih=H-p.t-p.b,X=t=>p.l+t/v.dur*iw,Y=r=>p.t+(100-r)/100*ih;
+ let g='';[0,25,50,75,100].forEach(r=>g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(r)}" y2="${Y(r)}" stroke="#ECE8F4"/><text x="${p.l-6}" y="${Y(r)+4}" text-anchor="end" font-size="11" fill="#6B6480">${r}%</text>`);
+ const st=v.dur>300?60:30;for(let t=0;t<=v.dur;t+=st)g+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#6B6480">${mmss(t)}</text>`;
+ if(v.btn)g+=`<line x1="${X(v.btn)}" x2="${X(v.btn)}" y1="${p.t}" y2="${H-p.b}" stroke="#16A34A" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${X(v.btn)-5}" y="${p.t+12}" text-anchor="end" font-size="11" font-weight="600" fill="#15803D">botão</text>`;
+ const d=v.pts.map((q,i)=>(i?'L':'M')+X(q[0])+','+Y(q[1])).join(' ');
+ g+=`<path d="${d} L${X(v.dur)},${Y(0)} L${X(0)},${Y(0)} Z" fill="${cor}" opacity=".12"/><path d="${d}" fill="none" stroke="${cor}" stroke-width="2.5"/>`;
+ const at=t=>{for(let i=1;i<v.pts.length;i++){const[a,b]=v.pts[i-1],[c,e]=v.pts[i];if(t<=c)return b+(e-b)*(t-a)/(c-a||1)}return v.pts[v.pts.length-1][1]};
+ el.innerHTML=`<b>${v.nome}</b> <span style="color:#6B6480;font-size:12.5px">· ${v.plays} plays · aos 30 s ${Math.round(at(30))}% · no fim ${Math.round(at(v.dur))}%</span><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Retenção de ${v.nome}">${g}</svg>`}
+chart($('c1'),V1,'#8A8399');chart($('c2'),V2,'#8A8399');
+if(NOVO){$('pend').style.display='none';$('cnovo').style.display='block';chart($('cnovo'),{nome:'Vídeo único (7:16)',dur:436,btn:427,...NOVO},'#059669')}
+const row=(n,a,b,c,cls)=>`<tr><td>${n}</td><td>${a}</td><td>${b}</td><td class="${cls||''}">${c}</td></tr>`;
+$('tb').innerHTML=`<thead><tr><th></th><th>Antes, tudo (04 a 24/11)</th><th>Régua (10 a 24/11)</th><th>Agora (desde 24/11)</th></tr></thead><tbody>`+
+ row('Qualificados',AN.qual,RE.qual,AG.qual)+row('Chegaram ao vídeo',AN.video,RE.video,AG.video)+
+ row('Passaram do (primeiro) vídeo',`${AN.passou} (${pc(AN.passou,AN.video)})`,`${RE.passou} (${pc(RE.passou,RE.video)})`,`${AG.passou} (${pc(AG.passou,AG.video)})`,'r')+
+ row('Clicaram em agendar',`${AN.ag} (${pc(AN.ag,AN.qual)} dos qualificados)`,`${RE.ag} (${pc(RE.ag,RE.qual)})`,`${AG.ag} (${pc(AG.ag,AG.qual)})`)+
+ row('Agendar ÷ quem passou do vídeo',pc(AN.ag,AN.passou),pc(RE.ag,RE.passou),pc(AG.ag,AG.passou),'g')+'</tbody>';
+$('lt').innerHTML=[
+ `<b>O vídeo virou uma barreira.</b> Com o botão só aos 7:07, ${AG.passou} de ${AG.video} pessoas (${pc(AG.passou,AG.video)}) ficaram até ele aparecer. Na versão antiga, ${pc(RE.passou,RE.video)} passavam da tela do primeiro vídeo.`,
+ `<b>Quem fica até o botão quer agendar:</b> ${AG.ag} de ${AG.passou} clicaram (${pc(AG.ag,AG.passou)}). Antes eram ${pc(RE.ag,RE.passou)} de quem passava do vídeo 1.`,
+ `<b>No total, o agendar ficou parecido:</b> ${pc(AG.ag,AG.qual)} dos qualificados agora contra ${pc(RE.ag,RE.qual)} na régua. Ainda são ${AG.qual} qualificados; a leitura fica firme perto de 25.`,
+ `<b>Os ${AG.video-AG.passou} que não chegaram ao botão</b> não foram para o comercial, porque o envio ao Unnichat só acontece no clique em agendar.`,
+ `<b>O que a curva do VTurb vai mostrar:</b> em que minuto as pessoas saem. Os pontos do roteiro (1:34, 2:30, 3:46, 5:51) são os candidatos para antecipar o botão.`].map(x=>`<li>${x}</li>`).join('');
+</script>
+</body>
+</html>
