@@ -261,7 +261,6 @@ function fixos(){
   [n0(D.mentoria[D.mes[0].slice(0,7)]),'Vendas de mentoria marcadas como Sala Secreta',`No comercial, até ${D.mentoria.ate}. Em outubro foram ${D.mentoria[D.mesAnt[0].slice(0,7)]}. Há ${D.mentoria.semFunilNov} vendas de 23/11 sem funil preenchido: vale conferir.`],
   [n0(N.pq),'Pessoas que a pesquisa deixou para o comercial',`De ${n0(N.pesq)} respostas no mês. A maioria cai como desqualificada.`],
   ['55+','Idade do público nas páginas B e C','Mais da metade dos cadastros da [08] e da [12] tem 55 anos ou mais. Quem define a idade é o criativo.'],
-  [v('cgrp',K('16')),'Teste [16] terminou sem vencedor',`${brl(K('16').inv,0)} investidos e nenhum criativo perto da meta.`],
   ['2 dias','Falha no link do grupo em 15 e 16/11','Os cadastros desses dias quase não entraram no grupo. O link voltou para o SendFlow em 17/11.']]);
  $('ac').innerHTML=D.acoes.map(a=>`<div class="ac"><span class="dd">${a.d}</span><span class="tg">${a.t}</span><span><b>${a.x}</b><small>${a.p}</small></span></div>`).join('');
  $('px').innerHTML=D.prox.map(a=>`<div class="pxc"><b>${a.t}</b><span>${a.x}</span></div>`).join('');
