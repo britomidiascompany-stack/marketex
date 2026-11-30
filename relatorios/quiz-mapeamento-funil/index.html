@@ -138,6 +138,15 @@ body.ro .rot{display:block}.rot h4{margin:0 0 6px;font-size:15px;color:#92400E}.
 .fl .st.tp{position:relative;cursor:help}.fl .st.tp .v{text-decoration:underline dotted #B9B0D3;text-underline-offset:4px}
 .fl .st .tq{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);z-index:30;width:300px;text-align:left;background:var(--dark);color:#fff;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .fl .st.tp:hover .tq,.fl .st.tp:focus .tq{display:block}.tq .ar.out span{color:#B9B2D0}.tq .ar.sub{border-top:1px solid rgba(255,255,255,.35);margin-top:4px;padding-top:6px;font-weight:600}
+.cmpw{margin-top:14px}.cmpw .rbtn{font-size:13.5px}
+body.cmp svg.fs{height:90px;margin-top:4px}body.cmp .fbox .st .rf,body.cmp .fbox .st .pv{display:none}body.cmp .fbox .st .nm{min-height:32px}body.cmp .fbox .st .v{margin-top:4px}body.cmp .fbox .st .p{margin-top:4px}body.cmp .fbox{padding:14px 18px 14px}
+#cmpbox{display:none}body.cmp #cmpbox{display:grid;gap:10px;margin-top:10px}
+.mf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;overflow-x:auto}
+.mf .mh{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:4px}.mf .mh b{font-size:15px;color:var(--txt)}.mf .mh .pl{font-size:12.5px}
+.mf .mi{min-width:1000px}.mf .mg{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}.mf .mg>div{padding:0 4px;text-align:center}
+.mf .mn{font-size:11px;font-weight:600;color:var(--muted);line-height:1.2;min-height:26px;display:flex;align-items:flex-end;justify-content:center}
+.mf svg{display:block;width:100%;height:44px;margin:3px 0 2px}
+.mf .mv{font-size:16px;font-weight:700;line-height:1.15}.mf .mc{font-size:11.5px;margin-top:2px}.mf .mc .pl{font-size:11.5px;padding:0 6px}
 </style>
 </head>
 <body>
@@ -151,9 +160,11 @@ body.ro .rot{display:block}.rot h4{margin:0 0 6px;font-size:15px;color:#92400E}.
 <div class="rot" id="r0"></div><div class="rot" id="r1"></div>
 <section><h2>Funil completo, do anúncio à venda</h2><p class="lead">Quantas pessoas chegaram em cada etapa, o custo de cada uma e quantas passaram da etapa anterior. Do comercial em diante, o dado vem da aba "Tráfego e Orgânico". Verde é bom, vermelho pede atenção. Embaixo, o mesmo número no período anterior.</p>
 <div class="fi" id="fi"></div><div class="fbox"><div class="fin"><div class="fl" id="ft"></div><svg class="fs" id="fs" viewBox="0 0 2200 210" preserveAspectRatio="none" aria-hidden="true"></svg><div class="fl" id="fl"></div></div></div>
+
+<div class="cmpw"><button class="rbtn" id="cb" aria-pressed="true">🔥 × 🌎 Comparar quente e frio</button><div class="rot" id="r2"></div><div id="cmpbox"><div class="mf" id="mq"></div><div class="mf" id="mfr"></div></div></div>
 <div class="leg"><span><i style="background:#16A34A"></i>bom: bate a referência, ou melhorou quando não há referência</span><span><i style="background:#DC2626"></i>atenção: abaixo da referência, ou piorou</span><span><i style="background:#A78BFA"></i>sem comparação, poucos dados ou período distorcido</span></div>
 <p class="note" id="nt"></p></section>
-<div class="rot" id="r2"></div><section><h2>Tráfego</h2><p class="lead">Só a parte do anúncio até a pessoa começar o quiz. Entre os blocos, a passagem de uma etapa para a outra.</p><div class="tf" id="tf"></div><div class="cards" id="tc"></div></section>
+<section><h2>Tráfego</h2><p class="lead">Só a parte do anúncio até a pessoa começar o quiz. Entre os blocos, a passagem de uma etapa para a outra.</p><div class="tf" id="tf"></div><div class="cards" id="tc"></div></section>
 <div class="rot" id="r3"></div><section><h2>Do início do quiz à venda</h2><p class="lead">Cada linha mostra quantos chegaram, quantos saíram e a perda em relação à etapa anterior. Perda acima de 15% fica em vermelho, no nome e na barra. Passe o mouse no nome da etapa para ver a pergunta e as respostas. Na divisão, quem não segue para o Mapeamento foi para o MNIA ou o ANP, então não conta como perda.</p><div class="jr" id="jr"></div><div class="cards" id="jc"></div><div class="br2" id="br2"></div></section>
 <div class="rot" id="r4"></div><section><h2>Status no comercial</h2><p class="lead" id="stl"></p><div class="jr sts" id="sts"></div></section>
 <div class="rot" id="r5"></div><section><h2>Pontos bons e pontos de atenção</h2><p class="lead" id="gl"></p><div class="gb" id="gb"></div></section>
@@ -231,6 +242,11 @@ const ETP=[{k:'Anúncio apareceu',v:d=>d.imp,c:'cpm',u:'por mil'},{k:'Clicaram n
 const FC={g:'#16A34A',r:'#DC2626',x:'#A78BFA'};
 function stTip(d){const tot=Object.values(d.st).reduce((a,b)=>a+b,0),fora=d.st['Não está no comercial']||0,ks=STO.filter(k=>k!=='Não está no comercial'&&d.st[k]).concat(Object.keys(d.st).filter(k=>!STO.includes(k)));
  return `<div class="tq"><b class="q">Status no comercial</b><div class="ar out"><span>Qualificados no período</span><span>${n0(tot)}</span></div><div class="ar out"><span>Não estão no comercial (não clicaram em agendar)</span><span>${n0(fora)}</span></div><div class="ar sub"><span>Chegaram ao comercial</span><span>${n0(tot-fora)}</span></div>${ks.map(k=>`<div class="ar"><span>${k}</span><span>${n0(d.st[k])}</span></div>`).join('')}<small>Status atual de cada pessoa na aba "Tráfego e Orgânico" (Unnichat), preenchida pelo comercial.</small></div>`}
+function mini(el,d,tt){const V=ETP.map(e=>e.v(d)),mx=Math.max(d.imp,1),h=v=>Math.max(6,60*Math.pow(Math.max(v,.2)/mx,.24)),w=200,g=3;
+ const sv=ETP.map((s,i)=>{const a=h(V[i]),b=i<ETP.length-1?h(V[i+1]):a*.86,x0=i*w+(i?g/2:0),x1=(i+1)*w-g/2,m=32;return `<path d="M${x0},${m-a/2} L${x1},${m-b/2} L${x1},${m+b/2} L${x0},${m+a/2} Z" fill="${FC[est(MM[s.t||s.c],d,null)]}"><title>${s.k}: ${n0(V[i])}</title></path>`}).join('');
+ el.innerHTML=`<div class="mh"><b>${tt}</b><span>Investido <b style="font-size:13px">${brl(d.inv,0)}</b></span><span>Custo por qualificado ${pill(MM.cql,d,null)}</span><span>Custo por lead no comercial ${pill(MM.ccom,d,null)}</span></div><div class="mi">
+ <div class="mg">${ETP.map(s=>`<div class="mn">${s.k}</div>`).join('')}</div><svg viewBox="0 0 2200 64" preserveAspectRatio="none" aria-hidden="true">${sv}</svg>
+ <div class="mg">${ETP.map((s,i)=>{const c=MM[s.c],t=s.t&&MM[s.t];return `<div><div class="mv">${n0(V[i])}</div><div class="mc">${pill(c,d,null)}</div><div class="mc">${t?pill(t,d,null)+' <small style="color:var(--muted)">da ant.</small>':'&nbsp;'}</div></div>`}).join('')}</div></div>`}
 function funil(d,pv){
  const mx=Math.max(d.imp,1), h=v=>Math.max(14,200*Math.pow(Math.max(v,.2)/mx,.24)), w=200, g=3, V=ETP.map(e=>e.v(d));
  $('ft').innerHTML=ETP.map(s=>`<div class="st"><div class="nm">${s.k}</div></div>`).join('');
@@ -239,7 +255,7 @@ function funil(d,pv){
  $('fl').innerHTML=ETP.map((s,i)=>{const c=MM[s.c],t=s.t&&MM[s.t];
   return `<div class="st${i===7?' tp" tabindex="0':''}">${i===7?stTip(d):''}<div class="v">${n0(V[i])}</div><div class="c">${pill(c,d,pv)} <small>${s.u}</small></div><div class="rf">${c.ref!=null?'benchmark '+fm(c,c.ref):'&nbsp;'}</div>
   <div class="p">${t?`${pill(t,d,pv)} da anterior`:'&nbsp;'}</div><div class="rf">${t&&t.ref!=null?(t.k==='cr'?'mínimo ':'benchmark ')+fm(t,t.ref):'&nbsp;'}</div>
-  <div class="p">${i>2?`<b>${pc(V[i],d.lpv)}</b> dos visitantes`:'&nbsp;'}</div>
+  <div class="p pv">${i>2?`<b>${pc(V[i],d.lpv)}</b> dos visitantes`:'&nbsp;'}</div>
   ${pv?`<div class="ant">antes: <b>${n0(s.v(pv))}</b><br>${fm(c,val(c,pv))} ${delta(c,d,pv)}<br>${t?`${fm(t,val(t,pv))} ${delta(t,d,pv)}`:'&nbsp;'}</div>`:''}</div>`}).join('');
 }
 function pontos(d,pv){
@@ -344,7 +360,7 @@ function draw(push){
  $('gl').textContent=`Calculado na hora para ${{todos:'todos os públicos',quente:'o público quente',frio:'o público frio'}[S.aud]}, de ${faixa(S.a,S.b)}. Compara com o benchmark; quando não existe benchmark, com ${P?pt:'o período anterior (não há neste caso)'}.`;
  $('tl').textContent=P?`${faixa(S.a,S.b)} contra ${faixa(P.a,P.b)}.${S.b===DF?' O período atual ainda está em andamento, então compare as taxas e os custos, não os volumes.':''}`:'Escolha uma semana para ver a comparação.';
  $('fi').innerHTML=`<div class="kc"><small>Investido no período</small><b>${brl(d.inv,0)}</b><span class="sb">com imposto</span></div>`+(d.xa[0]?`<div class="fo">Fora destes números: <b>${brl(d.xa[0],0)}</b> do público frio no Audience Network (04 a 09/11), com ${n0(d.xa[1])} impressões, ${n0(d.xa[2])} cliques e ${n0(d.xa[3])} visitas. Era clique muito barato que quase não virava lead.</div>`:'');
- pontos(d,pv);funil(d,pv);trafego(d,pv);jornada(d);status(d);telas(d);tabelas(d,pv);
+ pontos(d,pv);funil(d,pv);mini($('mq'),soma('quente',S.a,S.b),'🔥 Público quente');mini($('mfr'),soma('frio',S.a,S.b),'🌎 Público frio');trafego(d,pv);jornada(d);status(d);telas(d);tabelas(d,pv);
  $('nt').textContent=d.dist?`Atenção: de 04 a 09/11 parte de quem começou o quiz no público frio veio do Audience Network, que foi tirado dos números de mídia mas não dá para separar nos leads. Por isso a passagem "página → começou" e o custo por quiz iniciado ficam sem cor aqui.${S.b>='2026-11-10'?` De 10/11 em diante, ${n0(d.lpv10)} visitas viraram ${n0(d.ini10)} pessoas que começaram (${pc(d.ini10,d.lpv10)}).`:''}`:'';
  if(push)history.replaceState(null,'',`#${S.aud}/${S.a}/${S.b}`);
 }
@@ -374,7 +390,7 @@ function roteiro(){const D=soma('todos',D0,DF),Q=soma('quente',D0,DF),F=soma('fr
   `No Mapeamento antigo todo qualificado ia direto ao comercial, a ${fm(MM.cql,REF.cql)} por lead. Hoje só quem clica em agendar chega lá, e o lead no comercial sai a ${v('ccom')}.`,
   `<b>Comercial:</b> ${n0(D.com)} chegaram (passe o mouse no número para abrir os status) · <b>${n0(D.cag)} call agendada · ${n0(D.cre)} realizada · ${n0(D.ven)} venda.</b>`,
   `Mensagem: <b>"Até o qualificado, o funil entrega. Do agendar em diante, travou."</b>`]);
- box('r2','2','Tráfego · 2 min','seção Tráfego. Clicar em <b>🔥 Público quente</b> e depois em <b>🌎 Público frio</b> para comparar; voltar para <b>Todos</b>.',[
+ box('r2','2','Quente × frio · 2 min','logo abaixo do funil total, os dois funis lado a lado em linhas: 🔥 quente em cima, 🌎 frio embaixo (se estiver fechado, clique em <b>Comparar quente e frio</b>).',[
   `Custo por clique do quente, semana a semana: ${cpcS('quente')}. Vem melhorando${val(MM.cpc,Q)<=REF.cpc?' e já está abaixo':', mas ainda está acima'} do benchmark das campanhas antigas de MPD Aplicação (${fm(MM.cpc,REF.cpc)} por clique).`,
   `Benchmark de mídia = campanhas antigas de MPD Aplicação (mai a jul/26): CPM ${fm(MM.cpm,REF.cpm)}, clique ${fm(MM.cpc,REF.cpc)}, visita ${fm(MM.cpv,REF.cpv)}. No geral, o quiz está em CPM ${v('cpm')}, clique ${v('cpc')} e visita ${v('cpv')}.`,
   `Custo por qualificado: <b>quente ${v('cql',Q)}</b> × frio ${v('cql',F)} (frio de 09/11 em diante). O frio custa mais, e a Cintia já tinha dito que o Mapeamento é para quem já conhece a Ana.`,
@@ -394,6 +410,9 @@ function roteiro(){const D=soma('todos',D0,DF),Q=soma('quente',D0,DF),F=soma('fr
   `<b>4.</b> Depois disso, testar 2 públicos novos com os mesmos criativos: engajamento 365 dias e cadastrados da Sala Secreta (R$ 100/dia cada, 7 dias).`]);
 }
 roteiro();
+let CM=true;try{CM=localStorage.getItem('qm-cmp')!=='0'}catch(e){}
+const setCM=o=>{CM=o;document.body.classList.toggle('cmp',o);$('cb').setAttribute('aria-pressed',o);$('cb').textContent=o?'Fechar comparativo quente × frio':'🔥 × 🌎 Comparar quente e frio';try{localStorage.setItem('qm-cmp',o?'1':'0')}catch(e){}};
+$('cb').onclick=()=>setCM(!CM);setCM(CM);
 let RO=false;try{RO=localStorage.getItem('qm-rot')==='1'}catch(e){}
 const setRO=o=>{RO=o;document.body.classList.toggle('ro',o);$('rb').setAttribute('aria-pressed',o);try{localStorage.setItem('qm-rot',o?'1':'0')}catch(e){}};
 $('rb').onclick=()=>setRO(!RO);setRO(RO);
