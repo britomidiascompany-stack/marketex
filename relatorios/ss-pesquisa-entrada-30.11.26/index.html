@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala Secreta · Pesquisa de entrada</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#7C3AED;--roxo2:#A78BFA;--dark:#0F0B1E;--bg:#F5F3FA;--txt:#1F1A2E;--muted:#625B78;--line:#E6E1F0;--g:#15803D;--gb:#DCFCE7;--r:#B91C1C;--rb:#FEE2E2;--a:#92400E;--ab:#FEF3C7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:var(--bg);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:var(--dark);color:#fff;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px;padding:30px 0 26px}
+.hero .k{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--roxo2)}
+.hero h1{margin:6px 0 0;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.5px}.hero h1 span{color:var(--roxo2)}
+.hero p{margin:10px 0 0;color:#C9C3DC;max-width:75ch}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0}
+.nav .wrap{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-weight:600;font-size:13px;color:var(--txt);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px}.nav a:hover{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+section{padding:30px 0 4px}
+h2{margin:0 0 6px;font-size:23px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
+h2 small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--roxo);margin-bottom:2px}
+h3{margin:0 0 6px;font-size:16.5px;font-weight:700;line-height:1.3}
+.lead{margin:0 0 16px;color:var(--muted);max-width:80ch}
+a{color:var(--roxo)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}.hero h1{font-size:25px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card p{margin:6px 0 0}.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.big{font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--roxo);line-height:1.1}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--roxo);color:#fff;font-weight:700;font-size:14px;margin-right:8px;flex:none}
+.pl{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.pl.g{background:var(--gb);color:var(--g)}.pl.r{background:var(--rb);color:var(--r)}.pl.x{background:#F1EEF7;color:var(--txt)}.pl.a{background:var(--ab);color:var(--a)}.pl.p{background:#EDE9FE;color:#5B21B6}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line);vertical-align:bottom}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scr{overflow-x:auto;padding:6px 8px}
+.note{margin:14px 0 0;padding:11px 15px;background:#F8F6FD;border-left:4px solid var(--roxo2);border-radius:0 10px 10px 0;font-size:14px;color:#3E3657}
+.warn{margin:14px 0 0;padding:11px 15px;background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:0 10px 10px 0;font-size:14px;color:#3B2F0B}
+.q{font-style:italic;color:#3E3657}
+.copy{background:#FAF8FF;border:1px dashed var(--roxo2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14.5px;white-space:pre-line}
+.copy b.t{display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--roxo);margin-bottom:4px;font-style:normal}
+.bar{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr 2fr;gap:6px 12px;align-items:center;font-size:14px}
+.bar .h{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.bb{display:flex;align-items:center;gap:8px}.bb i{display:block;height:16px;border-radius:5px;background:var(--roxo2)}.bb.d i{background:var(--roxo)}.bb b{font-size:13.5px}
+.ang{border-left:5px solid var(--roxo)}
+.ang .d{font-size:13.5px;color:var(--muted);margin:2px 0 8px}
+.ang .lb{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--roxo);margin-top:10px}
+.use{border-top:5px solid #16A34A}.avoid{border-top:5px solid #DC2626}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt{background:#F8F6FD;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13.5px}
+.opt b{margin-left:6px;font-size:12px;border-radius:99px;padding:0 7px}
+.opt b.p2{background:var(--gb);color:var(--g)}.opt b.p1{background:#EDE9FE;color:#5B21B6}.opt b.p0{background:#F1EEF7;color:var(--muted)}
+.qh{display:flex;align-items:flex-start;gap:2px}.qh h3{margin-top:2px}
+.why{font-size:13.5px;color:var(--muted);margin-top:8px}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.tag.ls{background:#E0F2FE;color:#075985}.tag.nv{background:var(--ab);color:var(--a)}.tag.ad{background:#EDE9FE;color:#5B21B6}
+footer{margin-top:34px;padding:20px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap"><div class="k">Sala Secreta · proposta para avaliação</div>
+<h1>Pesquisa de entrada da Sala: <span>perguntas e pontuação</span></h1>
+<p>Onze perguntas para fazer a quem se cadastra na Sala Secreta, baseadas nas pesquisas do LS, com a pontuação para separar os leads em faixas A, B, C e D. Feito em 30/11/2026 pela Brito Mídias.</p></div></div>
+<div class="nav"><div class="wrap"><a href="#objetivo">Objetivo</a><a href="#perguntas">Perguntas</a><a href="#pontos">Pontuação</a><a href="#teste">Teste da pontuação</a><a href="#fora">O que ficou de fora</a><a href="#onde">Onde aplicar</a><a href="#decidir">O que decidir</a></div></div>
+<div class="wrap">
+
+<section id="objetivo"><h2><small>Objetivo</small>Para que serve esta pesquisa</h2>
+<div class="grid g3">
+<div class="card"><h3>Saber quem está entrando</h3><p>Hoje medimos quantas pessoas entram e quanto custa cada uma. Não sabemos se é o perfil que compra a mentoria. Em novembro entraram 2.232 pessoas no grupo e nenhuma venda de mentoria foi marcada como Sala Secreta.</p></div>
+<div class="card"><h3>Dar uma nota para cada lead</h3><p>Cada resposta vale pontos. A soma coloca a pessoa na faixa A, B, C ou D. O comercial sabe quem chamar primeiro e o tráfego sabe qual campanha traz gente boa.</p></div>
+<div class="card"><h3>Orientar a copy e os temas</h3><p>As respostas mostram o que a pessoa quer aprender e o que mais pesa para ela. Isso alimenta os anúncios, a página e o tema das aulas.</p></div>
+</div>
+<p class="note"><b>Como foi montada.</b> Repetimos as perguntas do LS que mais separam quem compra de quem não compra (com as mesmas opções, para dar para comparar) e somamos três perguntas próprias da Sala. Leva cerca de 2 minutos: 10 perguntas de marcar e 1 aberta, opcional. A base é o cruzamento das pesquisas do LS com as compras da mentoria (<a href="../ss-direcionamento-copy-30.11.26/">ver o direcionamento de copy</a>).</p>
+</section>
+
+<section id="perguntas"><h2><small>As perguntas</small>Onze perguntas, em três blocos</h2>
+<p class="lead">Ao lado de cada opção está quanto ela vale: <span class="pl g">2 pontos</span> <span class="pl p">1 ponto</span> <span class="pl x">0</span>. A etiqueta diz se a pergunta é <span class="tag ls" style="margin:0">igual ao LS</span>, <span class="tag ad" style="margin:0">adaptada do LS</span> ou <span class="tag nv" style="margin:0">nova</span>.</p>
+
+<h3 style="margin:18px 0 8px">Bloco 1 · Quem é você</h3>
+<div class="grid">
+<div class="card"><div class="qh"><span class="num">1</span><h3>Em que país você mora? <span class="tag nv">nova</span></h3></div>
+<div class="opts"><span class="opt">Brasil</span><span class="opt">Portugal</span><span class="opt">Outro país</span></div>
+<div class="why">Não pontua. Serve para ler o teste de Portugal separado do Brasil.</div></div>
+<div class="card"><div class="qh"><span class="num">2</span><h3>Qual a sua idade? <span class="tag ls">igual ao LS</span></h3></div>
+<div class="opts"><span class="opt">Menos de 24 <b class="p0">0</b></span><span class="opt">25 a 34 <b class="p0">0</b></span><span class="opt">35 a 44 <b class="p1">1</b></span><span class="opt">45 a 54 <b class="p1">1</b></span><span class="opt">55 a 60 <b class="p1">1</b></span><span class="opt">Acima de 60 <b class="p0">0</b></span></div>
+<div class="why">De 35 a 60 anos compra na média ou acima. De 25 a 34 compra um terço da média.</div></div>
+<div class="card"><div class="qh"><span class="num">3</span><h3>Qual a sua área de atuação? <span class="tag ad">adaptada do LS</span></h3></div>
+<div class="opts"><span class="opt">Saúde e bem-estar <b class="p1">1</b></span><span class="opt">Educação e mentoria <b class="p1">1</b></span><span class="opt">Direito, contabilidade ou consultoria <b class="p1">1</b></span><span class="opt">Comunicação <b class="p1">1</b></span><span class="opt">Em transição de carreira <b class="p1">1</b></span><span class="opt">Outra <b class="p1">1</b></span><span class="opt">Empreendedorismo/negócios <b class="p0">0</b></span><span class="opt">CLT (trabalho em empresa) <b class="p0">0</b></span></div>
+<div class="why">Quem tem uma profissão definida compra na média ou acima. "Empreendedorismo/negócios" e CLT compram a metade. Acrescentamos "Direito, contabilidade ou consultoria" porque essas profissões aparecem muito entre as compradoras e hoje caem em "Outra".</div></div>
+<div class="card"><div class="qh"><span class="num">4</span><h3>Há quanto tempo você atua na sua profissão? <span class="tag ls">igual ao LS</span></h3></div>
+<div class="opts"><span class="opt">Menos de 5 anos <b class="p0">0</b></span><span class="opt">Entre 5 e 10 anos <b class="p1">1</b></span><span class="opt">Entre 10 e 20 anos <b class="p1">1</b></span><span class="opt">Mais de 20 anos <b class="p0">0</b></span></div>
+<div class="why">De 5 a 20 anos de profissão compra de 1,2 a 1,3 vez a média. Menos de 5 anos, 0,7.</div></div>
+</div>
+
+<h3 style="margin:22px 0 8px">Bloco 2 · O seu momento</h3>
+<div class="grid">
+<div class="card"><div class="qh"><span class="num">5</span><h3>Qual o seu faturamento ou renda por mês? <span class="tag ls">igual ao LS</span></h3></div>
+<div class="opts"><span class="opt">Abaixo de R$ 5 mil <b class="p0">0</b></span><span class="opt">Entre R$ 5 mil e R$ 10 mil <b class="p1">1</b></span><span class="opt">Entre R$ 10 mil e R$ 20 mil <b class="p2">2</b></span><span class="opt">Acima de R$ 20 mil <b class="p2">2</b></span></div>
+<div class="why">É a pergunta que mais separa. Quem fatura de R$ 10 mil a R$ 20 mil compra quase o dobro da média.</div></div>
+<div class="card"><div class="qh"><span class="num">6</span><h3>Você trabalha sozinha ou tem equipe? <span class="tag ad">adaptada do LS</span></h3></div>
+<div class="opts"><span class="opt">Sou a empresa inteira sozinha <b class="p0">0</b></span><span class="opt">Tenho 1 pessoa me ajudando <b class="p1">1</b></span><span class="opt">Tenho um pequeno time (2 a 5 pessoas) <b class="p2">2</b></span><span class="opt">Tenho mais de 5 pessoas <b class="p2">2</b></span></div>
+<div class="why">A maioria das compradoras trabalha sozinha (67%), mas quem já tem time pequeno compra 1,7 vez a média. A opção "mais de 5 pessoas" é nova: não temos dado do LS e demos a mesma nota do time pequeno.</div></div>
+<div class="card"><div class="qh"><span class="num">7</span><h3>O que mais pesa para você hoje? <span class="tag ls">igual ao LS</span></h3></div>
+<div class="opts"><span class="opt">Quero criar um produto ou renda que não dependa da minha hora <b class="p1">1</b></span><span class="opt">Sou invisível no digital, ninguém me acha online <b class="p0">0</b></span><span class="opt">Estou presa na agenda: se eu parar, o faturamento para <b class="p0">0</b></span><span class="opt">Cheguei no meu teto, não consigo cobrar mais <b class="p0">0</b></span></div>
+<div class="why">62% das compradoras marcaram a primeira opção. Além de pontuar, essa pergunta diz qual dor a copy deve usar.</div></div>
+</div>
+
+<h3 style="margin:22px 0 8px">Bloco 3 · Você e a IA</h3>
+<div class="grid">
+<div class="card"><div class="qh"><span class="num">8</span><h3>Você paga alguma inteligência artificial? <span class="tag ls">igual ao LS</span></h3></div>
+<div class="opts"><span class="opt">Não <b class="p0">0</b></span><span class="opt">Pago 1 <b class="p1">1</b></span><span class="opt">Pago 2 ou mais <b class="p2">2</b></span></div>
+<div class="why">Quem paga 2 ou mais compra 1,5 vez a média. Quem não paga, 0,6.</div></div>
+<div class="card"><div class="qh"><span class="num">9</span><h3>Quanto você já investiu em cursos e mentorias no digital? <span class="tag ls">igual ao LS</span></h3></div>
+<div class="opts"><span class="opt">Nunca investi <b class="p1">1</b></span><span class="opt">Até R$ 1.000 <b class="p0">0</b></span><span class="opt">De R$ 1.000 a R$ 5.000 <b class="p0">0</b></span><span class="opt">De R$ 5.000 a R$ 10.000 <b class="p1">1</b></span><span class="opt">Acima de R$ 10.000 <b class="p2">2</b></span></div>
+<div class="why">Acima de R$ 10 mil compra 1,8 vez a média. "Nunca investi" também compra acima da média (1,2): é a profissional que ainda não entrou no digital. Quem investiu até R$ 1.000 quase não compra.</div></div>
+<div class="card"><div class="qh"><span class="num">10</span><h3>O que você mais quer aprender na Sala Secreta? <span class="tag nv">nova</span></h3></div>
+<div class="opts"><span class="opt">Criar conteúdo e posts mais rápido</span><span class="opt">Fazer vídeos com clone, sem gravar</span><span class="opt">Atrair e atender mais clientes</span><span class="opt">Automatizar tarefas e ganhar tempo</span><span class="opt">Criar um produto digital (curso, mentoria, e-book)</span><span class="opt">Criar um aplicativo, sistema ou agente de IA</span></div>
+<div class="why">Não pontua. As opções são os seis assuntos que as compradoras mais escreveram nas perguntas abertas do LS. Serve para escolher o tema das aulas e o ângulo dos anúncios.</div></div>
+<div class="card"><div class="qh"><span class="num">11</span><h3>O que você quer conseguir fazer com IA nos próximos 3 meses? <span class="tag ad">adaptada do LS</span></h3></div>
+<div class="opts"><span class="opt">Resposta aberta, opcional</span></div>
+<div class="why">Não pontua. É de onde saem as frases para a copy, com as palavras da própria pessoa.</div></div>
+</div>
+</section>
+
+<section id="pontos"><h2><small>Pontuação</small>Como a nota vira faixa</h2>
+<p class="lead">A soma vai de 0 a 12 pontos.</p>
+<div class="grid g4">
+<div class="card" style="border-top:5px solid #16A34A"><div class="big" style="color:#15803D">A</div><h3>7 pontos ou mais</h3><p>Perfil de quem compra. Sugestão: o comercial chama primeiro.</p></div>
+<div class="card" style="border-top:5px solid #7C3AED"><div class="big">B</div><h3>5 ou 6 pontos</h3><p>Perfil bom. Sugestão: convite para o Mapeamento depois da aula.</p></div>
+<div class="card" style="border-top:5px solid #F59E0B"><div class="big" style="color:#B45309">C</div><h3>3 ou 4 pontos</h3><p>Perfil distante. Segue na comunidade, recebendo conteúdo.</p></div>
+<div class="card" style="border-top:5px solid #DC2626"><div class="big" style="color:#B91C1C">D</div><h3>0 a 2 pontos</h3><p>Fora do perfil. Não entra em abordagem comercial.</p></div>
+</div>
+<div class="card scr" style="margin-top:12px"><table>
+<tr><th>Pergunta</th><th>2 pontos</th><th>1 ponto</th><th>0 ponto</th></tr>
+<tr><td>2 · Idade</td><td></td><td>35 a 60 anos</td><td>Até 34 ou acima de 60</td></tr>
+<tr><td>3 · Área</td><td></td><td>Qualquer profissão definida</td><td>Empreendedorismo/negócios · CLT</td></tr>
+<tr><td>4 · Tempo de profissão</td><td></td><td>5 a 20 anos</td><td>Menos de 5 ou mais de 20</td></tr>
+<tr><td>5 · Faturamento</td><td>R$ 10 mil ou mais</td><td>R$ 5 mil a R$ 10 mil</td><td>Abaixo de R$ 5 mil</td></tr>
+<tr><td>6 · Equipe</td><td>2 pessoas ou mais</td><td>1 pessoa ajudando</td><td>Sozinha</td></tr>
+<tr><td>7 · O que mais pesa</td><td></td><td>Renda que não dependa da hora</td><td>As outras</td></tr>
+<tr><td>8 · Paga IA</td><td>2 ou mais</td><td>1</td><td>Não paga</td></tr>
+<tr><td>9 · Já investiu</td><td>Acima de R$ 10 mil</td><td>R$ 5 mil a R$ 10 mil · Nunca investi</td><td>Até R$ 5 mil</td></tr>
+</table></div>
+<p class="note">As perguntas 1, 10 e 11 não pontuam. O que fazer com cada faixa é sugestão: quem decide é o comercial.</p>
+</section>
+
+<section id="teste"><h2><small>Teste da pontuação</small>Aplicamos a nota em quem já respondeu no LS</h2>
+<p class="lead">979 pessoas responderam as duas pesquisas do LS, e 42 delas compraram a mentoria (4,3%). Demos a nota para cada uma com a regra acima e olhamos quem comprou.</p>
+<div class="card scr"><table>
+<tr><th>Faixa</th><th class="n">Pessoas</th><th class="n">% das pessoas</th><th class="n">Compraram a mentoria</th><th class="n">Taxa de compra</th></tr>
+<tr><td><span class="pl g">A</span> 7 pontos ou mais</td><td class="n">252</td><td class="n">26%</td><td class="n">21</td><td class="n"><b>8,3%</b></td></tr>
+<tr><td><span class="pl p">B</span> 5 ou 6</td><td class="n">333</td><td class="n">34%</td><td class="n">17</td><td class="n"><b>5,1%</b></td></tr>
+<tr><td><span class="pl a">C</span> 3 ou 4</td><td class="n">314</td><td class="n">32%</td><td class="n">4</td><td class="n"><b>1,3%</b></td></tr>
+<tr><td><span class="pl r">D</span> 0 a 2</td><td class="n">80</td><td class="n">8%</td><td class="n">0</td><td class="n"><b>0%</b></td></tr>
+</table></div>
+<div class="grid g2" style="margin-top:12px">
+<div class="card"><div class="big">38 de 42</div><p>compradoras estavam nas faixas A e B, que somam 60% das pessoas. A faixa A compra 6 vezes mais que a faixa C.</p></div>
+<div class="card"><h3>Limites deste teste</h3><ul><li>A regra foi feita e testada nos mesmos dados, então o resultado real tende a ser um pouco pior.</li><li>É gente que comprou o Workshop e preencheu a ficha. O público da Sala gratuita pode se comportar diferente.</li><li>Depois de 4 a 6 semanas de respostas da Sala, refazemos a conta com as vendas e ajustamos os pontos.</li></ul></div>
+</div>
+</section>
+
+<section id="fora"><h2><small>O que ficou de fora</small>Perguntas do LS que não entraram, e por quê</h2>
+<div class="card scr"><table>
+<tr><th style="width:38%">Pergunta do LS</th><th>Por que não entrou</th></tr>
+<tr><td>Investiria R$ 20 mil para faturar 2x mais em 6 meses?</td><td>Não separa. 87% das compradoras não responderam "sim", e quem disse "não investiria" comprou quase igual a quem pediu mais informações. Na entrada de uma aula gratuita, ainda assusta.</td></tr>
+<tr><td>Gênero</td><td>Não separa (83% de mulheres entre as compradoras, igual à base). O Meta já mostra o gênero por anúncio.</td></tr>
+<tr><td>Já usa IA?</td><td>Não separa (78% usam, igual à base). "Paga alguma IA" separa melhor.</td></tr>
+<tr><td>Escolaridade</td><td>Separa pouco e alonga a pesquisa. Tempo de profissão cumpre o mesmo papel.</td></tr>
+<tr><td>Já criou alguma solução digital?</td><td>As três respostas compram quase na mesma taxa (de 4,4% a 5,1%).</td></tr>
+<tr><td>Há quanto tempo acompanha a Ana?</td><td>Resultado sem padrão claro. Pode entrar como pergunta extra, sem pontuar, se o time quiser separar público novo de público antigo.</td></tr>
+</table></div>
+</section>
+
+<section id="onde"><h2><small>Onde aplicar</small>Três caminhos, e o que recomendamos</h2>
+<div class="grid g3">
+<div class="card"><h3>1 · Na página de obrigado</h3><p>Logo depois do cadastro, na mesma página do botão do grupo.</p><p><span class="pl g">A favor</span> Pega a pessoa no momento de maior atenção e mantém a origem (campanha e anúncio) junto.</p><p><span class="pl r">Risco</span> Se a pesquisa ficar antes do botão, menos gente entra no grupo. Hoje entram 70% dos cadastros pagos.</p></div>
+<div class="card"><h3>2 · Por mensagem, pelo Unnichat</h3><p>Mensagem automática no WhatsApp alguns minutos depois do cadastro, com o link.</p><p><span class="pl g">A favor</span> Não mexe na página nem na entrada no grupo. O Unnichat já tem o contato e a origem.</p><p><span class="pl r">Risco</span> Menos respostas do que na página.</p></div>
+<div class="card"><h3>3 · No grupo, antes da aula</h3><p>Link fixado no grupo na véspera e no dia da Sala.</p><p><span class="pl g">A favor</span> Simples de fazer.</p><p><span class="pl r">Risco</span> Perde a origem do lead e responde só quem já é mais engajado.</p></div>
+</div>
+<p class="warn"><b>Recomendação.</b> Caminhos 1 e 2 juntos: a pesquisa aparece na página de obrigado <b>abaixo</b> do botão do grupo, sem travar a entrada, e quem não respondeu recebe o link pelo Unnichat. Em qualquer caminho, a resposta precisa ir para a planilha com o mesmo e-mail ou WhatsApp do cadastro e com a marcação do link (UTM), para sabermos de qual campanha e de qual anúncio veio cada pessoa.</p>
+<p class="note">Esta é uma pesquisa de <b>entrada</b>. Ela não substitui a pesquisa que já roda na aula e leva as pessoas para o comercial (78 respostas em novembro). Vale só conferir se alguma pergunta se repete nas duas.</p>
+</section>
+
+<section id="decidir"><h2><small>O que decidir</small>Para a pesquisa sair do papel</h2>
+<div class="card"><ul>
+<li><b>Perguntas:</b> aprovar, cortar ou trocar. Se precisar encurtar, as oito que pontuam são as de número 2 a 9.</li>
+<li><b>Onde aplicar:</b> página de obrigado, Unnichat, ou os dois.</li>
+<li><b>Ferramenta e quem monta:</b> formulário e envio das respostas para a planilha da Sala.</li>
+<li><b>O que o comercial faz com cada faixa:</b> confirmar ou ajustar a sugestão acima.</li>
+<li><b>Data de início:</b> o ideal é começar junto com os testes de dezembro (público quente e Portugal), para comparar a qualidade de cada campanha.</li>
+</ul></div>
+</section>
+
+<footer>Brito Mídias · Sala Secreta (Marketex) · 30/11/2026 · Veja também: <a href="../ss-direcionamento-copy-30.11.26/">Direcionamento de copy</a> · <a href="../ss-apresentacao-nov-26/">Relatório de novembro</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala Secreta · Direcionamento de copy</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#7C3AED;--roxo2:#A78BFA;--dark:#0F0B1E;--bg:#F5F3FA;--txt:#1F1A2E;--muted:#625B78;--line:#E6E1F0;--g:#15803D;--gb:#DCFCE7;--r:#B91C1C;--rb:#FEE2E2;--a:#92400E;--ab:#FEF3C7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:var(--bg);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:var(--dark);color:#fff;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px;padding:30px 0 26px}
+.hero .k{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--roxo2)}
+.hero h1{margin:6px 0 0;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.5px}.hero h1 span{color:var(--roxo2)}
+.hero p{margin:10px 0 0;color:#C9C3DC;max-width:75ch}
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0}
+.nav .wrap{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-weight:600;font-size:13px;color:var(--txt);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px}.nav a:hover{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+section{padding:30px 0 4px}
+h2{margin:0 0 6px;font-size:23px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
+h2 small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--roxo);margin-bottom:2px}
+h3{margin:0 0 6px;font-size:16.5px;font-weight:700;line-height:1.3}
+.lead{margin:0 0 16px;color:var(--muted);max-width:80ch}
+a{color:var(--roxo)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}.hero h1{font-size:25px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card p{margin:6px 0 0}.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.big{font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--roxo);line-height:1.1}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--roxo);color:#fff;font-weight:700;font-size:14px;margin-right:8px;flex:none}
+.pl{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.pl.g{background:var(--gb);color:var(--g)}.pl.r{background:var(--rb);color:var(--r)}.pl.x{background:#F1EEF7;color:var(--txt)}.pl.a{background:var(--ab);color:var(--a)}.pl.p{background:#EDE9FE;color:#5B21B6}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line);vertical-align:bottom}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scr{overflow-x:auto;padding:6px 8px}
+.note{margin:14px 0 0;padding:11px 15px;background:#F8F6FD;border-left:4px solid var(--roxo2);border-radius:0 10px 10px 0;font-size:14px;color:#3E3657}
+.warn{margin:14px 0 0;padding:11px 15px;background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:0 10px 10px 0;font-size:14px;color:#3B2F0B}
+.q{font-style:italic;color:#3E3657}
+.copy{background:#FAF8FF;border:1px dashed var(--roxo2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14.5px;white-space:pre-line}
+.copy b.t{display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--roxo);margin-bottom:4px;font-style:normal}
+.bar{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr 2fr;gap:6px 12px;align-items:center;font-size:14px}
+.bar .h{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.bb{display:flex;align-items:center;gap:8px}.bb i{display:block;height:16px;border-radius:5px;background:var(--roxo2)}.bb.d i{background:var(--roxo)}.bb b{font-size:13.5px}
+.ang{border-left:5px solid var(--roxo)}
+.ang .d{font-size:13.5px;color:var(--muted);margin:2px 0 8px}
+.ang .lb{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--roxo);margin-top:10px}
+.use{border-top:5px solid #16A34A}.avoid{border-top:5px solid #DC2626}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt{background:#F8F6FD;border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13.5px}
+.opt b{margin-left:6px;font-size:12px;border-radius:99px;padding:0 7px}
+.opt b.p2{background:var(--gb);color:var(--g)}.opt b.p1{background:#EDE9FE;color:#5B21B6}.opt b.p0{background:#F1EEF7;color:var(--muted)}
+.qh{display:flex;align-items:flex-start;gap:2px}.qh h3{margin-top:2px}
+.why{font-size:13.5px;color:var(--muted);margin-top:8px}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.tag.ls{background:#E0F2FE;color:#075985}.tag.nv{background:var(--ab);color:var(--a)}.tag.ad{background:#EDE9FE;color:#5B21B6}
+footer{margin-top:34px;padding:20px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap"><div class="k">Sala Secreta · para o time de copy e criação</div>
+<h1>Direcionamento de copy: <span>para quem escrever e o que dizer</span></h1>
+<p>O que as pesquisas do LS mostram sobre quem compra a mentoria, organizado para virar anúncio, página e roteiro de criativo. Feito em 30/11/2026 pela Brito Mídias.</p></div></div>
+<div class="nav"><div class="wrap"><a href="#resumo">Resumo</a><a href="#quem">1. Para quem</a><a href="#quer">2. O que ela quer</a><a href="#voz">3. A voz dela</a><a href="#angulos">4. Ângulos</a><a href="#palavras">5. Palavras</a><a href="#atual">6. Copy atual</a><a href="#rascunhos">7. Rascunhos</a><a href="#cuidados">8. Cuidados</a></div></div>
+<div class="wrap">
+
+<section id="resumo"><h2><small>Resumo em 1 minuto</small>Quatro coisas para lembrar antes de escrever</h2>
+<div class="grid g2">
+<div class="card"><div class="qh"><span class="num">1</span><h3>Escreva para a profissional estabelecida, não para a iniciante</h3></div><p>Quem compra a mentoria tem pós-graduação (63%), de 5 a 20 anos de profissão e fatura de R$ 5 mil a R$ 20 mil por mês. Quem investiu pouco no digital (até R$ 1.000) quase não compra.</p></div>
+<div class="card"><div class="qh"><span class="num">2</span><h3>A dor que mais vende: renda que não depende da hora dela</h3></div><p>62% das compradoras marcaram "quero criar produto ou renda que não dependa da minha hora". Hoje essa dor não aparece na copy da Sala.</p></div>
+<div class="card"><div class="qh"><span class="num">3</span><h3>Ela entra pela ferramenta e compra pelo negócio</h3></div><p>Antes da aula ela pede posts, vídeo e clone. Depois da aula ela pede produto digital, renda sem depender da hora e aplicativo. O anúncio abre pela ferramenta; a página e a aula levam para o negócio.</p></div>
+<div class="card"><div class="qh"><span class="num">4</span><h3>Fale com a profissão, não com "empreendedores"</h3></div><p>Saúde, educação e mentoria, advocacia e consultoria compram na média ou acima. Quem se define como "empreendedorismo/negócios" compra a metade.</p></div>
+</div>
+<p class="note"><b>De onde vêm os números.</b> Cruzamos duas pesquisas do LS (Workshop Especialista com IA) com as vendas da Mentoria Paraíso Digital na Hotmart: a <b>Pesquisa de Leads</b>, respondida por 5.167 pessoas que compraram o Workshop (59 depois compraram a mentoria), e a <b>Ficha de Interesse</b>, respondida por 1.412 pessoas que levantaram a mão para a mentoria (69 compraram). Aqui só tem número somado: nenhum nome, e-mail ou telefone.</p>
+</section>
+
+<section id="quem"><h2><small>1 · Para quem escrever</small>O retrato de quem compra</h2>
+<div class="card"><p style="margin:0;font-size:16px">Mulher de <b>35 a 54 anos</b>, com <b>pós-graduação</b>, profissional já estabelecida (<b>5 a 20 anos de profissão</b>) em saúde, educação e mentoria, advocacia ou consultoria. Fatura de <b>R$ 5 mil a R$ 20 mil por mês</b>, <b>trabalha sozinha</b> ou com um time pequeno e <b>ainda não tem produto digital</b>. Já usa IA e paga pelo menos uma. Atende um a um e sente que a agenda é o teto dela.</p></div>
+<p class="lead" style="margin-top:16px">A coluna "Compra" mostra quantas vezes aquela resposta compra mais (ou menos) do que a média. Exemplo: 1,9x quer dizer quase o dobro.</p>
+<div class="grid g2">
+<div class="card use scr"><h3>Quem compra mais</h3><table>
+<tr><th>Resposta na pesquisa</th><th class="n">Compra</th></tr>
+<tr><td>Fatura de R$ 10 mil a R$ 20 mil por mês</td><td class="n"><span class="pl g">1,9x</span></td></tr>
+<tr><td>Renda acima de R$ 20 mil</td><td class="n"><span class="pl g">1,9x</span></td></tr>
+<tr><td>Já investiu mais de R$ 10 mil em cursos e mentorias</td><td class="n"><span class="pl g">1,8x</span></td></tr>
+<tr><td>Tem um time pequeno (2 a 5 pessoas)</td><td class="n"><span class="pl g">1,7x</span></td></tr>
+<tr><td>Paga 2 ou mais IAs</td><td class="n"><span class="pl g">1,5x</span></td></tr>
+<tr><td>Atua em educação e mentoria</td><td class="n"><span class="pl g">1,4x</span></td></tr>
+<tr><td>Tem de 10 a 20 anos de profissão</td><td class="n"><span class="pl g">1,3x</span></td></tr>
+<tr><td>Quer renda que não dependa da hora</td><td class="n"><span class="pl g">1,2x</span></td></tr>
+</table></div>
+<div class="card avoid scr"><h3>Quem compra menos</h3><table>
+<tr><th>Resposta na pesquisa</th><th class="n">Compra</th></tr>
+<tr><td>Investiu até R$ 1.000 em cursos e mentorias</td><td class="n"><span class="pl r">0,15x</span></td></tr>
+<tr><td>Tem de 25 a 34 anos</td><td class="n"><span class="pl r">0,3x</span></td></tr>
+<tr><td>Renda de até R$ 2.000</td><td class="n"><span class="pl r">0,4x</span></td></tr>
+<tr><td>Define a área como "empreendedorismo/negócios"</td><td class="n"><span class="pl r">0,5x</span></td></tr>
+<tr><td>Trabalha em empresa (CLT)</td><td class="n"><span class="pl r">0,5x</span></td></tr>
+<tr><td>Não paga nenhuma IA</td><td class="n"><span class="pl r">0,6x</span></td></tr>
+<tr><td>Fatura menos de R$ 5 mil por mês</td><td class="n"><span class="pl r">0,7x</span></td></tr>
+<tr><td>Tem menos de 5 anos de profissão</td><td class="n"><span class="pl r">0,7x</span></td></tr>
+</table></div></div>
+<p class="note"><b>O que não separa ninguém:</b> gênero (83% das compradoras são mulheres, igual à base), "já usa IA" (78%, igual à base) e a pergunta "investiria R$ 20 mil?". Nessa última, 87% das compradoras <b>não</b> responderam "sim", e quem respondeu "não investiria" comprou quase na mesma taxa de quem pediu mais informações. Preço se resolve na conversa, não na copy.</p>
+</section>
+
+<section id="quer"><h2><small>2 · O que ela quer</small>O desejo muda entre a entrada e a compra</h2>
+<p class="lead">Lemos o que as compradoras escreveram nas perguntas abertas, antes do Workshop ("o que espera aprender") e depois, na ficha ("o que mais quer sair com"). Uma resposta pode falar de mais de um assunto.</p>
+<div class="card"><div class="bar">
+<div class="h">Assunto</div><div class="h">Antes da aula (59 respostas)</div><div class="h">Depois da aula (69 respostas)</div>
+<div>Conteúdo, posts e posicionamento</div><div class="bb"><i style="width:47%"></i><b>47%</b></div><div class="bb d"><i style="width:14%"></i><b>14%</b></div>
+<div>Captar clientes e vender</div><div class="bb"><i style="width:38%"></i><b>38%</b></div><div class="bb d"><i style="width:37%"></i><b>37%</b></div>
+<div>Vídeo e clone, para não gravar</div><div class="bb"><i style="width:30%"></i><b>30%</b></div><div class="bb d"><i style="width:1%"></i><b>1%</b></div>
+<div>Automatizar e ganhar tempo</div><div class="bb"><i style="width:30%"></i><b>30%</b></div><div class="bb d"><i style="width:34%"></i><b>34%</b></div>
+<div>Produto digital e renda sem depender da hora</div><div class="bb"><i style="width:22%"></i><b>22%</b></div><div class="bb d"><i style="width:43%"></i><b>43%</b></div>
+<div>Aplicativo, sistema, robô ou agente</div><div class="bb"><i style="width:11%"></i><b>11%</b></div><div class="bb d"><i style="width:24%"></i><b>24%</b></div>
+</div></div>
+<div class="grid g3" style="margin-top:12px">
+<div class="card"><h3>Porta de entrada</h3><p>Posts, vídeo e clone. É o que faz a pessoa parar no anúncio. O melhor criativo da Sala hoje (ADV14, clone em vídeo e em foto) é exatamente isso.</p></div>
+<div class="card"><h3>O que nunca muda</h3><p>Captar clientes e ganhar tempo. Aparecem com a mesma força antes e depois. Servem em qualquer peça.</p></div>
+<div class="card"><h3>O que fecha a compra</h3><p>Produto digital, renda que não depende da hora e aplicativo próprio. Dobram depois da aula. É para onde a página e a aula precisam levar.</p></div>
+</div>
+<p class="note">Outro ponto que aparece nas respostas: cerca de 1 em cada 5 compradoras quer criar algo <b>para os colegas da própria profissão</b> (um curso para outros terapeutas, um aplicativo para outros veterinários, uma mentoria para quem trabalha com eventos). Vale como exemplo em página e em criativo.</p>
+</section>
+
+<section id="voz"><h2><small>3 · A voz dela</small>Cinco dores, do jeito que ela fala</h2>
+<p class="lead">As frases abaixo resumem o que se repete nas respostas das compradoras. Não são citação literal e não identificam ninguém.</p>
+<div class="card scr"><table>
+<tr><th style="width:22%">Dor</th><th style="width:38%">Como ela diz</th><th>Como usar na copy</th></tr>
+<tr><td><b>Vende hora</b></td><td class="q">"Quero ganhar sem vender minhas horas." · "Quero sair do um a um." · "Se eu paro, o faturamento para."</td><td>É a dor principal. Vai no título da página e no primeiro segundo do vídeo.</td></tr>
+<tr><td><b>Sabe muito, não tem tempo</b></td><td class="q">"Tenho conhecimento e experiência, mas não tenho tempo." · "Vivo apagando incêndio."</td><td>Reconheça os anos de profissão antes de falar de IA. Ela não quer aprender mais uma coisa: quer tempo de volta.</td></tr>
+<tr><td><b>Não sabe por onde começar</b></td><td class="q">"Tenho muitas ideias, mas quando sento para fazer não sei por onde começar." · "Preciso de um caminho."</td><td>Prometa ordem e primeiro passo, não quantidade de ferramentas. "Passo a passo" e "mão na massa" são palavras dela.</td></tr>
+<tr><td><b>Já tentou e não saiu do papel</b></td><td class="q">"Já comprei mentorias que no começo parecem que vão sair do papel e acabam em nada."</td><td>Mostre o que ela faz durante a aula e o que leva pronto. Evite promessa grande.</td></tr>
+<tr><td><b>Faz tudo sozinha</b></td><td class="q">"Trabalho sozinha." · "Quero que meu negócio não dependa tanto de mim."</td><td>IA como o time que ela não tem: atendimento, conteúdo, propostas, relatórios.</td></tr>
+</table></div>
+</section>
+
+<section id="angulos"><h2><small>4 · Ângulos de copy</small>Seis caminhos, com o dado que sustenta cada um</h2>
+<p class="lead">Cada ângulo traz a promessa, ganchos para os primeiros segundos do anúncio e uma opção de título de página. São pontos de partida para o copywriter lapidar.</p>
+<div class="grid g2">
+<div class="card ang"><h3>A · Renda que não depende da sua hora</h3><div class="d">62% das compradoras marcaram essa dor. É o ângulo principal.</div>
+<div class="lb">Promessa</div>Transformar o que você já sabe em um produto que vende sem você estar na agenda.
+<div class="lb">Ganchos</div><ul><li>"Se você parar de atender, o seu faturamento para?"</li><li>"Você vende hora. E hora tem limite."</li><li>"Sua agenda está cheia e a conta ainda não fecha?"</li></ul>
+<div class="lb">Título de página</div>Como transformar o que você já sabe em um produto que vende sem depender da sua agenda, usando IA</div>
+<div class="card ang"><h3>B · Você já tem o conhecimento</h3><div class="d">63% têm pós-graduação, 56% têm de 5 a 20 anos de profissão e 68% ainda não criaram nada digital.</div>
+<div class="lb">Promessa</div>O difícil você já fez, que foi aprender a sua profissão. A IA ajuda a empacotar isso em curso, mentoria ou aplicativo.
+<div class="lb">Ganchos</div><ul><li>"Você tem 10 anos de profissão e nenhum produto com o seu nome."</li><li>"Tudo o que você explica todo dia no atendimento já é um curso. Só não está gravado."</li></ul>
+<div class="lb">Título de página</div>Você já tem o conhecimento. Falta transformar em produto. Veja como fazer isso com IA, passo a passo</div>
+<div class="card ang"><h3>C · Do post ao produto</h3><div class="d">Antes da aula, 47% pedem conteúdo e 30% pedem clone. Depois, 43% pedem produto digital.</div>
+<div class="lb">Promessa</div>Comece pelo que você quer hoje (posts e vídeos sem gravar) e veja até onde a mesma IA leva (um produto seu).
+<div class="lb">Ganchos</div><ul><li>"Este vídeo não foi gravado. Foi o meu clone."</li><li>"A maioria usa IA para fazer post. Quem cresce usa para criar produto."</li></ul>
+<div class="lb">Onde usar</div>No anúncio. É a ponte entre o criativo que já funciona (clone) e a página nova.</div>
+<div class="card ang"><h3>D · Sozinha, com um time de IA</h3><div class="d">67% das compradoras são "a empresa inteira sozinha". Quem já tem time pequeno compra 1,7x mais.</div>
+<div class="lb">Promessa</div>Montar com IA o time que você ainda não pode contratar.
+<div class="lb">Ganchos</div><ul><li>"Você é o atendimento, o marketing, o financeiro e a entrega."</li><li>"E se a parte chata da sua semana fosse feita por um assistente que você mesma treinou?"</li></ul>
+<div class="lb">Título de página</div>Trabalha sozinha? Veja como montar com IA o time que cuida do que toma a sua semana</div>
+<div class="card ang"><h3>E · Dessa vez sai do papel</h3><div class="d">18% de quem preencheu a ficha "tentou estruturar e travou na execução". A frustração com mentorias anteriores aparece nas respostas.</div>
+<div class="lb">Promessa</div>Aula prática: você acompanha fazendo e sabe qual é o primeiro passo.
+<div class="lb">Ganchos</div><ul><li>"Você tem essa ideia há anos. O que falta é o primeiro passo."</li><li>"Chega de curso que vira anotação."</li></ul>
+<div class="lb">Atenção</div>Só usar se a aula da semana for mesmo mão na massa. Esse público já se frustrou com promessa.</div>
+<div class="card ang"><h3>F · Clientes que chegam sem indicação (por profissão)</h3><div class="d">Captar clientes aparece em 38% das respostas antes e 37% depois: é o único desejo que não muda.</div>
+<div class="lb">Promessa</div>Usar IA para ser encontrada e atender quem chega, sem depender só de indicação.
+<div class="lb">Ganchos</div><ul><li>"Como médicas estão usando IA para atrair pacientes sem depender de indicação."</li><li>A mesma frase para advogadas, terapeutas, nutricionistas, professoras e consultoras.</li></ul>
+<div class="lb">Onde usar</div>Em criativos por profissão. Saúde é 24% das compradoras.</div>
+</div>
+</section>
+
+<section id="palavras"><h2><small>5 · Palavras</small>O que usar e o que evitar</h2>
+<div class="grid g2">
+<div class="card use"><h3>Use</h3><ul>
+<li><b>"o que você já sabe"</b>, <b>"sua experiência"</b>, <b>"seus anos de profissão"</b></li>
+<li><b>"sem depender da sua agenda"</b>, <b>"sem vender hora"</b>, <b>"sair do um a um"</b></li>
+<li><b>"produto digital"</b>, <b>"curso"</b>, <b>"mentoria"</b>, <b>"aplicativo"</b> (ela usa essas palavras)</li>
+<li><b>"passo a passo"</b>, <b>"mão na massa"</b>, <b>"sair do papel"</b>, <b>"ter um caminho"</b></li>
+<li><b>"pacientes"</b>, <b>"clientes"</b>, <b>"alunos"</b>: a palavra da profissão dela</li>
+<li><b>"sem precisar gravar"</b>, <b>"clone"</b>: funciona como porta de entrada</li>
+<li><b>"sozinha"</b>, <b>"sem equipe"</b>, <b>"sem saber programar"</b></li>
+</ul></div>
+<div class="card avoid"><h3>Evite</h3><ul>
+<li><b>"renda extra"</b>, <b>"comece do zero"</b>, <b>"para iniciantes"</b>, <b>"qualquer pessoa"</b>: fala com quem tem renda baixa e investiu pouco, que quase não compra.</li>
+<li><b>"empreendedores"</b> como público principal: compra a metade. Nomeie a profissão.</li>
+<li><b>"nunca é tarde"</b>, <b>"mesmo depois dos 50"</b>, aposentadoria: nos anúncios, esses temas puxaram público de 55 anos ou mais.</li>
+<li><b>Curiosidade tecnológica como chamariz</b> (gadget, novidade): o criativo do óculos trouxe cerca de 70% de homens e 68% de 55+.</li>
+<li><b>"produtividade 10x"</b>, <b>"5x mais rápido"</b>: ninguém pede produtividade nas respostas. Pedem tempo, clientes e produto.</li>
+<li><b>Promessa de faturamento ou de prazo</b>: ela já comprou promessa que não saiu do papel.</li>
+<li><b>Termos técnicos no título</b> (agente, automação, prompt): entram no meio da página, depois da dor.</li>
+</ul></div></div>
+</section>
+
+<section id="atual"><h2><small>6 · A copy que roda hoje</small>O que manter e o que testar</h2>
+<p class="lead">A Sala usa um texto único em todos os anúncios. Abaixo, trecho por trecho, o que os dados dizem.</p>
+<div class="card scr"><table>
+<tr><th style="width:30%">Trecho de hoje</th><th style="width:34%">Leitura</th><th>Teste sugerido</th></tr>
+<tr><td>"Imagine entrar em uma sala secreta… um espaço exclusivo"</td><td>É a moldura da marca. Não fala de nenhuma dor. Não temos dado contra nem a favor.</td><td>Manter a moldura, mas abrir com a dor (ângulo A) antes dela.</td></tr>
+<tr><td>"estratégias poderosas para escalar seu negócio com IA"</td><td>Fala com "negócio" de forma genérica. A compradora se vê como médica, advogada, terapeuta, professora.</td><td>Trocar por profissão + dor: "para quem atende um a um e quer uma renda que não dependa da agenda".</td></tr>
+<tr><td>"criar conteúdos e ferramentas de forma ágil"</td><td>Bom. É a porta de entrada (47% entram querendo conteúdo).</td><td>Manter e ligar ao passo seguinte: "e transformar o que você sabe em produto".</td></tr>
+<tr><td>"aumentar sua produtividade em 10x" · "5x mais rápido"</td><td>Número solto. Não é assim que ela fala.</td><td>"Ganhar de volta o tempo que hoje vai para o operacional."</td></tr>
+<tr><td>"Especialistas, consultores, coaches, terapeutas e empreendedores"</td><td>Já nomeia profissões, o que é bom. "Empreendedores" é o grupo que menos compra.</td><td>Começar por saúde, educação, advocacia e consultoria. Deixar "empreendedores" por último ou tirar.</td></tr>
+<tr><td>(não aparece)</td><td>A dor número 1 das compradoras, renda que não depende da hora, não está em nenhum lugar do texto.</td><td>Incluir. É a mudança mais importante.</td></tr>
+</table></div>
+<p class="note">Sobre as páginas: de 01 a 23/11, a Página A converteu 51% das visitas em cadastro, a B 40% e a C 39%. A ideia é criar uma página nova com este direcionamento e testar contra a Página A.</p>
+</section>
+
+<section id="rascunhos"><h2><small>7 · Rascunhos para lapidar</small>Página, anúncio e ganchos de vídeo</h2>
+<p class="lead">Textos de partida, escritos a partir dos dados. O copywriter ajusta o tom da Ana e confere se cada promessa bate com o que a aula entrega.</p>
+<div class="grid g2">
+<div class="card"><h3>Página nova: estrutura</h3><ul>
+<li><b>Título</b> pela dor número 1 (três opções abaixo).</li>
+<li><b>Linha de apoio:</b> aula gratuita e ao vivo com a Ana Tex, toda quarta, às 10h30.</li>
+<li><b>Para quem é:</b> profissionais com anos de estrada em saúde, educação, advocacia e consultoria, que atendem um a um e trabalham sozinhas ou com time pequeno.</li>
+<li><b>O que você vai ver</b>, na ordem em que o desejo aparece: 1) conteúdo e vídeo sem gravar, 2) automatizar o que toma a semana, 3) empacotar o que você sabe em curso, mentoria ou aplicativo.</li>
+<li><b>Quebra de objeção:</b> "já tentei e não saiu do papel". Aula prática, com passo a passo.</li>
+<li><b>Botão:</b> entrar no grupo do WhatsApp.</li></ul>
+<div class="copy"><b class="t">Título · opção 1</b>Transforme o que você já sabe em um produto que vende sem depender da sua agenda, com IA</div>
+<div class="copy"><b class="t">Título · opção 2</b>Aula gratuita: como profissionais que atendem um a um estão usando IA para criar uma renda que não depende da hora</div>
+<div class="copy"><b class="t">Título · opção 3</b>Você já tem o conhecimento. Na Sala Secreta você vê, passo a passo, como transformar isso em produto digital com IA</div></div>
+<div class="card"><h3>Anúncio: três textos</h3>
+<div class="copy"><b class="t">Texto 1 · ângulo A (vende hora)</b>Se você parar de atender, o seu faturamento para?
+
+Você levou anos para saber o que sabe. Mas hoje só ganha quando está na agenda.
+
+Toda quarta, às 10h30, a Ana Tex mostra ao vivo e de graça como profissionais estão usando IA para transformar esse conhecimento em curso, mentoria ou aplicativo, sem equipe e sem saber programar.
+
+Toque em "Saiba mais" e entre no grupo.</div>
+<div class="copy"><b class="t">Texto 2 · ângulo C (do post ao produto)</b>Este vídeo não foi gravado. Foi feito por um clone de IA.
+
+É por aí que quase todo mundo começa: posts e vídeos sem precisar gravar.
+
+Mas a mesma IA também ajuda a criar um produto seu, que vende sem depender da sua agenda. É isso que a Ana Tex mostra ao vivo, toda quarta, às 10h30. Gratuito.
+
+Toque em "Saiba mais" e entre no grupo.</div>
+<div class="copy"><b class="t">Texto 3 · ângulo D (sozinha)</b>Você é o atendimento, o marketing, o financeiro e a entrega.
+
+Não precisa ser assim. Toda quarta, às 10h30, a Ana Tex mostra ao vivo como montar com IA o time que cuida do que toma a sua semana, para sobrar tempo para o que só você sabe fazer.
+
+Aula gratuita. Toque em "Saiba mais" e entre no grupo.</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>Ganchos para os 3 primeiros segundos do vídeo</h3>
+<div class="grid g2"><ul>
+<li>"Se você parar de atender, o seu faturamento para?"</li>
+<li>"Você tem 10 anos de profissão e nenhum produto com o seu nome."</li>
+<li>"Este vídeo não foi gravado. Foi o meu clone."</li>
+<li>"Sua agenda está cheia e a conta ainda não fecha?"</li></ul><ul>
+<li>"Você é o atendimento, o marketing, o financeiro e a entrega."</li>
+<li>"Tudo o que você explica no atendimento já é um curso. Só não está gravado."</li>
+<li>"Você tem essa ideia há anos. O que falta é o primeiro passo."</li>
+<li>"Como [médicas / advogadas / terapeutas] estão usando IA para atrair [pacientes / clientes] sem depender de indicação."</li></ul></div>
+<p class="note" style="margin-top:8px">Para os criativos continua valendo o pedido de 18/11: falar com quem está no meio da carreira (30 a 50 anos), vídeo curto, e nada que puxe o público de 55+.</p></div>
+</section>
+
+<section id="cuidados"><h2><small>8 · Cuidados</small>O que é certeza e o que é hipótese</h2>
+<div class="grid g2">
+<div class="card"><h3>O que os dados sustentam</h3><ul>
+<li>O perfil de quem compra a mentoria depois de passar pelo LS.</li>
+<li>A dor mais marcada pelas compradoras e a mudança do desejo entre antes e depois da aula.</li>
+<li>Quais temas de anúncio puxaram público mais velho e mais masculino na Sala.</li></ul></div>
+<div class="card"><h3>O que ainda é hipótese</h3><ul>
+<li>Os dados são de quem <b>comprou o Workshop</b> (LS). Estamos supondo que valem para quem entra na <b>Sala gratuita</b>. A <a href="../ss-pesquisa-entrada-30.11.26/">pesquisa de entrada da Sala</a> vai confirmar.</li>
+<li>São 59 e 69 compradoras. Dá para ver direção; diferença pequena entre respostas pode ser acaso.</li>
+<li>A Sala de 11/11 teve tema parecido com o ângulo A ("Transforme o que você já sabe em produtos digitais com IA") e foi o menor pico do mês (354, contra média de 408). É uma aula só, mas mostra que o tema sozinho não enche a sala.</li></ul></div>
+</div>
+<p class="warn"><b>Como vamos medir.</b> Uma mudança por vez. Página nova contra a Página A (51% de conversão). Copy nova em anúncios novos, no mesmo conjunto. Olhamos o custo por entrada no grupo (meta de R$ 3,70) e, quando a pesquisa de entrada estiver rodando, a parcela de pessoas nas faixas A e B.</p>
+</section>
+
+<footer>Brito Mídias · Sala Secreta (Marketex) · 30/11/2026 · Veja também: <a href="../ss-pesquisa-entrada-30.11.26/">Pesquisa de entrada da Sala: perguntas e pontuação</a> · <a href="../ss-apresentacao-nov-26/">Relatório de novembro</a></footer>
+</div>
+</body>
+</html>
