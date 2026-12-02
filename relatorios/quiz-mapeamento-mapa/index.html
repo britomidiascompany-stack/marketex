@@ -320,11 +320,11 @@ const N = [
   btn:['COMEÇAR MEU DIAGNÓSTICO'], note:'Abaixo do botão, "Leva menos de 2 minutos." agora também é clicável e leva para a tela 2. <b>Nova versão desde 09/11, 18h40.</b> Antes: "Existe dinheiro parado dentro do seu negócio agora. Em 2 minutos eu te mostro onde."',
   alert:'<b>Entrada da [60], comparação limpa:</b> 23% das visitas começavam o quiz antes da tela nova e 24% depois. A [59] foi de 5% para 22% com o ajuste de posicionamentos de 09/11.'},
 
- {id:'q2', lane:'q', x:X0+STEP, y:YQ, tag:'Tela 2', ttl:'Uso de IA', reach:202,
-  q:'Como você usa Inteligência Artificial hoje?',
-  ans:[['','Quase não uso. Testei, achei genérico e larguei.',25],['','Uso o ChatGPT como se fosse um Google. Pergunto, copio, colo e reescrevo quase tudo.',81],['','Uso pra adiantar tarefa, mas tudo continua dependendo de mim.',47],['','Já uso bem em algumas partes, mas nada disso está organizado num sistema.',49]],
-  note:'Não pontua e não muda o caminho.',
-  alert:'<b>66 pessoas começam e não respondem</b> esta pergunta. Mais da metade veio da [59] antes de 09/11.'},
+ {id:'q2', lane:'q', x:X0+STEP, y:YQ, tag:'Tela 2', ttl:'Horas por semana', reach:202,
+  q:'Quantas horas por semana você gasta em tarefas que não precisam ser suas?',
+  ans:[['','Até 5h',0],['','De 5 a 15h',0],['','De 15 a 25h',0],['','Mais de 25h',0]],
+  note:'<b>Pergunta nova desde 02/12, 12h59</b> (aprovada na reunião de 30/11). Não pontua e não muda o caminho. A pergunta antiga, "Como você usa Inteligência Artificial hoje?", continua na tela, oculta, e as respostas dela seguem na planilha (coluna "Uso de IA", até 02/12).',
+  alert:'<b>Por que trocou:</b> a pergunta de IA perdia 24% das pessoas (22% no quente na semana de 23 a 29/11), contra o limite de 15%.'},
 
  {id:'q3', lane:'q', x:X0+STEP*2, y:YQ, tag:'Tela 3', ttl:'Nome', reach:179,
   q:'Como podemos te chamar?', fields:['Nome · "Digite seu nome..." (obrigatório)'], btn:['CONTINUAR'],
