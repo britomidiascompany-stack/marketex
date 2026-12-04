@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo do Mapeamento · corte e roteiro novo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#7C3AED;--roxo2:#A78BFA;--dark:#0F0B1E;--bg:#F5F3FA;--txt:#1F1A2E;--muted:#5F5876;--line:#E6E1F0;--r:#B91C1C;--g:#15803D}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:var(--bg);font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{background:var(--dark);color:#fff;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px;padding:24px 0 20px}
+.hero small{color:var(--roxo2);font-weight:600;letter-spacing:.6px;text-transform:uppercase;font-size:12px}.hero h1{margin:4px 0 0;font-size:28px;font-weight:800}.hero h1 span{color:var(--roxo2)}.hero p{margin:6px 0 0;color:#CEC8E0;max-width:90ch}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px}nav a:hover{background:rgba(255,255,255,.1)}
+section{padding:24px 0 4px}h2{margin:0 0 4px;font-size:20px}h2 i{font-style:normal;color:var(--roxo)}.lead{margin:0 0 14px;color:var(--muted);max-width:95ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kc small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}.kc b{font-size:24px}.kc span{display:block;font-size:12.5px;color:var(--muted)}
+.kc.g{background:#F0FDF4;border-color:#86EFAC}.kc.g b{color:var(--g)}.kc.p{background:#F5F3FF;border-color:#C4B5FD}.kc.p b{color:var(--roxo)}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+svg{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}td.r{color:var(--r);font-weight:700;white-space:nowrap}td.g{color:var(--g);font-weight:700;white-space:nowrap}
+.bar{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 86px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.bar .t{height:16px;background:#EDE9FE;border-radius:5px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--roxo2);border-radius:5px}
+.bar .v{font-weight:700;text-align:right;white-space:nowrap}.bar .v.g{color:var(--g)}.bar .v.r{color:var(--r)}
+.bh{font-weight:700;margin:0 0 2px}.bs{font-size:12px;color:var(--muted);margin:0 0 8px}
+ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
+.strip{position:relative;height:34px;border-radius:8px;overflow:hidden;background:#FEE2E2;margin:8px 0 4px}.strip i{position:absolute;top:0;bottom:0;background:#22C55E}
+.leg{display:flex;gap:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}.leg b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rt{display:grid;grid-template-columns:150px 1fr 300px;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.rt:last-child{border-bottom:0}
+.rt .a b{display:block;font-size:13.5px}.rt .a span{font-size:12px;color:var(--muted)}.rt .f{font-size:15px;line-height:1.6}.rt .f p{margin:0 0 6px}.rt .w{font-size:12.5px;color:var(--muted);background:#FAF8FF;border-radius:10px;padding:9px 11px}
+.rt .f em{font-style:normal;background:#FEF3C7;border-radius:4px;padding:0 4px;font-size:13px}
+.note{background:#FFFBEB;border:1px solid #FCD34D;border-radius:12px;padding:12px 14px;color:#78350F;margin-top:12px}
+.foot{color:var(--muted);font-size:12.5px;padding:22px 0 36px}
+@media(max-width:860px){.cards,.two{grid-template-columns:1fr}.wrap{padding:0 16px}.rt{grid-template-columns:1fr}.bar{grid-template-columns:1fr 1fr 80px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap"><small>Quiz do Mapeamento · vídeo</small><h1>Onde cortar o vídeo e o <span>roteiro do vídeo novo</span></h1>
+<p>Cruzamos três coisas: a fala do vídeo atual (7:16), o ponto em que as pessoas saem (VTurb) e as respostas de quem se qualificou e de quem clicou em agendar. Feito em 04/12/2026.</p>
+<nav><a href="#perfil">1. Quem a gente atrai</a><a href="#saida">2. Onde as pessoas saem</a><a href="#corte">3. O corte (4:02)</a><a href="#novo">4. Roteiro novo (2 min)</a><a href="#medir">5. Cuidados</a></nav></div></div>
+<main class="wrap">
+
+<section><div class="cards">
+<div class="kc"><small>Vídeo de hoje</small><b>7:16</b><span>Diz o que é o Mapeamento só aos 3:42. De cada 10 qualificadas, 3 passam do vídeo.</span></div>
+<div class="kc g"><small>Opção 1 · corte do vídeo atual</small><b>4:02</b><span>Sem regravar. Diz o que é o Mapeamento a 1:30. Saem os dois trechos em que as pessoas vão embora.</span></div>
+<div class="kc p"><small>Opção 2 · vídeo novo</small><b>cerca de 2:00</b><span>Roteiro escrito para o perfil de quem clica em agendar. Diz o que é o Mapeamento aos 0:50.</span></div>
+</div></section>
+
+<section id="perfil"><h2><i>1.</i> Quem a gente atrai e quem clica em agendar</h2>
+<p class="lead">102 qualificadas das campanhas pagas, de 04/11 a 04/12. 32 clicaram em agendar (31%). A barra mostra quantas deram cada resposta. O número à direita é quantas dessas clicaram em agendar.</p>
+<div class="two">
+<div class="box"><p class="bh">Momento (o que mais pesa hoje)</p><p class="bs">É a resposta que mais separa quem agenda de quem não agenda.</p><div id="b1"></div></div>
+<div class="box"><p class="bh">O que mudaria primeiro com a IA</p><p class="bs">O desejo mais escolhido é criar produto, não ganhar tempo.</p><div id="b2"></div></div>
+<div class="box"><p class="bh">Como usa IA hoje</p><p class="bs">Pergunta antiga, respondida por 98 das 102.</p><div id="b3"></div></div>
+<div class="box"><p class="bh">Tipo de negócio e faturamento</p><p class="bs">Quase 9 em cada 10 são empresárias ou profissionais liberais.</p><div id="b4"></div></div>
+</div>
+<div class="box" style="margin-top:14px"><b>O que isso pede da comunicação</b><ul class="pts">
+<li><b>Falar com a dona do negócio que apaga incêndio.</b> "Tudo depende de mim" é a resposta mais comum (34 pessoas) e a que mais agenda (44%). Logo depois vem "ganho bem, mas estou no limite" (36%).</li>
+<li><b>Vender produto novo e posição no mercado, antes de vender tempo.</b> Criar produtos e novas receitas é o desejo mais escolhido (34 pessoas, 35% agendam). Virar referência agenda 38%. Recuperar horas foi escolhido por só 14.</li>
+<li><b>Usar pouco o tema família.</b> Quem marcou "trabalho demais, perco tempo com a família" agenda 21%, a menor taxa entre os grupos grandes. O vídeo atual gasta 46 segundos nisso.</li>
+<li><b>Não usar medo da IA.</b> Das 9 que marcaram "medo de ficar para trás", nenhuma agendou.</li>
+<li><b>Partir de quem já usa o ChatGPT.</b> "Uso como um Google, copio e colo" é a maior fatia (40 pessoas) e agenda 40%. Quem diz "já uso bem" agenda 17%.</li>
+</ul></div></section>
+
+<section id="saida"><h2><i>2.</i> Onde as pessoas saem do vídeo atual</h2>
+<p class="lead">Curva do VTurb do vídeo único, 20 plays de 24/11 a 30/11. Cada pessoa vale 5 pontos, então leia como direção, não como número exato. As faixas vermelhas são os trechos que saem no corte.</p>
+<div class="box"><div id="chart"></div>
+<div class="leg" style="margin-top:6px"><span><b style="background:#FECACA"></b>trecho que sai no corte</span><span><b style="background:#7C3AED"></b>pessoas que continuam assistindo</span><span><b style="background:#16A34A"></b>botão hoje (2:30)</span></div></div>
+<div class="box" style="margin-top:14px;padding:6px 10px"><table>
+<tr><th>Quando</th><th>Quem sai</th><th>O que está sendo dito</th><th>Leitura</th></tr>
+<tr><td class="n">0:00 a 0:30</td><td class="g">2 de 20</td><td>"Você não tem um problema de esforço… negócio construído em cima de você."</td><td>Abertura boa: 90% ficam (referência de mercado: 65 a 80%).</td></tr>
+<tr><td class="n">0:30 a 1:15</td><td class="r">6 de 20</td><td>Marmita no almoço, domingo trabalhando, o filho que chamou, "escolher entre família e negócio".</td><td>Maior perda do vídeo. Já passou 1 minuto e ela ainda não sabe o que vai receber.</td></tr>
+<tr><td class="n">1:15 a 1:55</td><td>1 de 20</td><td>Depoimento 1: "quatro setores invisíveis", "500k".</td><td>Trecho confuso, em tela pequena.</td></tr>
+<tr><td class="n">1:55 a 4:10</td><td class="g">ninguém</td><td>Por que o Mapeamento existe e o que ele é (45 minutos com uma especialista).</td><td>É a parte que segura. Fica quase inteira no corte.</td></tr>
+<tr><td class="n">4:10 a 5:40</td><td>3 de 20</td><td>As três coisas, depois "como a gente trabalha", "a gente cuida, a gente se importa".</td><td>Repete o que já foi dito ("é individual").</td></tr>
+<tr><td class="n">5:50 a 6:10</td><td class="r">2 de 20</td><td>Depoimento das "duas amigas" (chefe de cozinha e contadora).</td><td>Não mostra resultado. Sai um quarto de quem ainda estava.</td></tr>
+<tr><td class="n">6:10 a 7:16</td><td class="g">ninguém</td><td>Depoimento da joalheria e chamada para o botão.</td><td>Quem chega aqui clica: 7 de 9 que passaram do vídeo clicaram em agendar.</td></tr>
+</table></div>
+<div class="note"><b>Um detalhe que pesa:</b> o botão aparece aos 2:30, mas o vídeo só explica o que é o Mapeamento aos 3:42. Hoje o botão chega antes da explicação.</div>
+</section>
+
+<section id="corte"><h2><i>3.</i> O corte do vídeo atual: de 7:16 para 4:02</h2>
+<p class="lead">Mesma gravação, sem regravar nada. Saem 3 min 14 s. A ordem muda em um ponto: os depoimentos vão todos para o fim, e o Mapeamento entra logo depois da abertura. A prévia já foi montada e conferida: nenhuma emenda corta palavra.</p>
+<div class="box"><b>O vídeo original, do início ao fim</b><div class="strip" id="strip"></div>
+<div class="leg"><span><b style="background:#22C55E"></b>fica (4:02)</span><span><b style="background:#FEE2E2"></b>sai (3:14)</span></div></div>
+<div class="two" style="margin-top:14px">
+<div class="box" style="padding:6px 10px"><table id="fica"><tr><th>No corte</th><th>Tirar do original</th><th>Trecho</th></tr></table></div>
+<div class="box" style="padding:6px 10px"><table>
+<tr><th>Sai</th><th>O quê</th><th>Por quê</th></tr>
+<tr><td class="n">0:40 a 1:26<br>46 s</td><td>Marmita, domingo, filho, "escolher entre família e negócio"</td><td>Maior queda da curva. É o tema de quem menos agenda.</td></tr>
+<tr><td class="n">1:43 a 2:10<br>2:19 a 2:30</td><td>Meio do depoimento 1 ("quatro setores", "500k", detalhes do evento)</td><td>Fala confusa. Ficam o começo e o resultado (R$ 50 mil).</td></tr>
+<tr><td class="n">2:56 a 3:02<br>3:14 a 3:35</td><td>"Achei que fosse falta de conteúdo" e o exemplo das duas profissionais</td><td>Repetem a ideia que já ficou clara: o gargalo de uma não é o da outra.</td></tr>
+<tr><td class="n">4:55 a 4:59<br>5:18 a 5:43</td><td>"Eu poderia atender muito mais gente… a gente cuida, a gente se importa"</td><td>Repete "é individual". Sai gente nos dois pontos.</td></tr>
+<tr><td class="n">5:52 a 6:27<br>36 s</td><td>Depoimento das "duas amigas"</td><td>Não mostra resultado e é onde mais gente sai no fim.</td></tr>
+<tr><td class="n">6:39 a 6:54<br>15 s</td><td>Meio do depoimento da joalheria (R$ 3 mil, Instagram)</td><td>Detalhe. Ficam os dois números fortes: R$ 34 mil e R$ 50 mil.</td></tr>
+</table></div></div>
+<div class="box" style="margin-top:14px"><b>Junto com o corte</b><ul class="pts">
+<li><b>Botão a 1:50 do vídeo cortado.</b> É quando termina a frase "45 minutos entre você e uma especialista do meu time, olhando para o seu negócio real". Assim o botão aparece logo depois da explicação.</li>
+<li><b>Para a edição:</b> a prévia tem cortes secos, só para ouvir o encaixe. Na versão final, refazer a trilha por cima das emendas e conferir a legenda em cada ponto de corte. Os tempos da coluna "Tirar do original" já caem nas pausas da fala.</li>
+<li><b>Se quiser ainda mais curto (3:30):</b> tirar o detalhe da primeira das três coisas (4:06 a 4:17 do original) e a segunda parte do depoimento 1.</li>
+</ul></div></section>
+
+<section id="novo"><h2><i>4.</i> Roteiro do vídeo novo, cerca de 2 minutos</h2>
+<p class="lead">Para a Ana gravar. Cerca de 320 palavras, no ritmo de fala dela no vídeo atual. A coluna da direita mostra de onde veio cada bloco. Os números e nomes usados já estão no vídeo atual. Nada foi inventado.</p>
+<div class="box" id="rot"></div>
+<div class="box" style="margin-top:14px"><b>O que muda em relação ao vídeo de hoje</b><ul class="pts">
+<li>O Mapeamento é explicado aos 0:50 (hoje, 3:42). O botão aparece nessa hora.</li>
+<li>As três coisas mudam de ordem: primeiro o dinheiro que já existe no negócio, depois posicionamento, por último o tempo. É a ordem do que elas mais querem.</li>
+<li>Família vira uma ideia de fundo, não um bloco. Medo da IA não entra.</li>
+<li>"Não é uma aula, é uma apresentação" vira "é uma conversa sobre o seu caso". Apresentação soa como venda.</li>
+<li>Um depoimento só, de 10 segundos, gravado na vertical e com um resultado. Hoje são 2 minutos de chamada gravada em tela pequena.</li>
+</ul></div></section>
+
+<section id="medir"><h2><i>5.</i> Cuidados e como medir</h2>
+<div class="box"><ul class="pts">
+<li><b>A curva tem 20 plays</b> (24 a 30/11). O VTurb estava deslogado em 04/12, então ela não foi atualizada. Vale puxar de novo antes de fechar o corte.</li>
+<li><b>Conferir a chamada final.</b> O vídeo diz "você completa a sua aplicação e escolhe o seu horário". Pelo que está mapeado no funil, o botão leva para o WhatsApp do time. No roteiro novo a fala já foi ajustada. Confirmar com o comercial.</li>
+<li><b>Dizer se a conversa tem custo.</b> 96 das 102 qualificadas disseram que podem investir até R$ 300 por mês ou nada agora. O vídeo não fala de preço em nenhum momento.</li>
+<li><b>Não trocar o vídeo antes de 09/12.</b> Até lá estão em leitura o botão aos 2:30, a pergunta 2 e o teste de criativos. Trocar agora mistura os resultados.</li>
+<li><b>Como medir depois da troca:</b> de cada 10 qualificadas, quantas passam do vídeo e quantas clicam em agendar. Hoje, com o vídeo único: 9 de 29 passaram (31%) e 7 clicaram (24%). Antes do vídeo único, 63% passavam do primeiro vídeo.</li>
+</ul></div></section>
+
+<div class="foot">Brito Mídias · fala transcrita do arquivo "VSL 1 e 2.mov" · retenção: VTurb, player 6b05efed6c777697237cb65e · perfil: planilha de leads, só campanhas pagas do Mapeamento · nenhum dado pessoal nesta página · <a href="../">análise do vídeo</a> · <a href="../../quiz-mapeamento-funil/">funil</a> · <a href="../../quiz-mapeamento-perfil/">perfil</a></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+/* perfil: [resposta, pessoas, clicaram em agendar] · 102 qualificadas pagas, 04/11 a 04/12 */
+const P={b1:[['Tudo depende de mim, apago incêndio',34,15],['Ganho bem, mas estou no limite',22,8],['Trabalho demais, perco a família',19,4],['Quero crescer sem virar robô',14,5],['Medo de ficar para trás com a IA',9,0]],
+b2:[['Criaria produtos e novas receitas',34,12],['Atenderia mais gente sem estar em tudo',33,8],['Viraria referência na minha área',21,8],['Recuperaria de 15 a 25 h por semana',14,4]],
+b3:[['Uso o ChatGPT como um Google',40,16],['Já uso bem, sem sistema',30,5],['Uso para adiantar tarefa',18,7],['Quase não uso',10,3]],
+b4:[['Empresária',53,18],['Profissional liberal',36,10],['Fatura R$ 5 a 10 mil',47,14],['Fatura R$ 10 a 20 mil',27,7],['Fatura acima de R$ 20 mil',28,11]]};
+for(const k in P){const mx=Math.max(...P[k].map(r=>r[1]));$(k).innerHTML=P[k].map(([n,q,a])=>{const p=Math.round(a/q*100);return `<div class="bar"><span>${n}</span><div class="t"><i style="width:${q/mx*100}%"></i></div><span class="v ${p>=35?'g':p<=21?'r':''}">${q} · ${p}%</span></div>`}).join('')}
+/* curva VTurb 24 a 30/11 (20 plays) */
+const PTS=[[0,100],[5,100],[10,95],[15,90],[30,90],[35,85],[40,80],[55,80],[60,75],[65,70],[70,65],[75,60],[110,60],[115,55],[250,55],[255,50],[290,50],[295,45],[335,45],[340,40],[355,40],[360,35],[365,35],[370,30],[431,30],[436,30]], DUR=436.17;
+/* trechos que ficam: [início no original, fim no original, nome] na ordem do corte */
+const SEG=[[0,39.6,'Abertura e as horas que vão embora'],[86.05,91.68,'"A velocidade com que isso se resolve"'],[149.9,175.84,'Por que o Mapeamento existe (40 mil especialistas)'],[182.38,194.2,'"Faltava alguém olhar para o negócio delas"'],[214.84,294.85,'O que é (45 min com especialista) e as três coisas'],[298.83,317.69,'"É individual e é de verdade"'],[343,351.58,'"Saia sabendo o que fazer" e chamada dos depoimentos'],[94.44,102.97,'Depoimento 1: de 17 pessoas para leveza'],[130.68,139.15,'Depoimento 1: projeto de R$ 50 mil'],[387.48,399.2,'Depoimento 2: joalheria, R$ 34 mil'],[413.7,436.17,'Depoimento 2: R$ 50 mil em um mês, e o botão']];
+const KEEP=SEG.map(s=>[s[0],s[1]]).sort((a,b)=>a[0]-b[0]); const CUT=[];let c=0;for(const[a,b]of KEEP){if(a-c>1)CUT.push([c,a]);c=b}
+(function(){const W=1100,H=300,p={l:40,r:12,t:14,b:30},iw=W-p.l-p.r,ih=H-p.t-p.b,X=t=>p.l+t/DUR*iw,Y=r=>p.t+(100-r)/100*ih;let g='';
+ for(const[a,b]of CUT)g+=`<rect x="${X(a)}" y="${p.t}" width="${X(b)-X(a)}" height="${ih}" fill="#FECACA" opacity=".6"/>`;
+ for(let r=0;r<=100;r+=25)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(r)}" y2="${Y(r)}" stroke="#E6E1F0"/><text x="${p.l-6}" y="${Y(r)+4}" text-anchor="end" font-size="11" fill="#6B6480">${r}%</text>`;
+ for(let t=0;t<=DUR;t+=30)g+=`<text x="${X(t)}" y="${H-9}" text-anchor="middle" font-size="11" fill="#6B6480">${mmss(t)}</text>`;
+ g+=`<path d="${PTS.map((q,i)=>(i?'L':'M')+X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round"/>`;
+ g+=`<line x1="${X(150)}" x2="${X(150)}" y1="${p.t}" y2="${p.t+ih}" stroke="#16A34A" stroke-width="2" stroke-dasharray="5 4"/><text x="${X(150)+5}" y="${p.t+12}" font-size="11.5" font-weight="600" fill="#15803D">botão 2:30</text>`;
+ g+=`<line x1="${X(222)}" x2="${X(222)}" y1="${p.t}" y2="${p.t+ih}" stroke="#1F1A2E" stroke-width="1.5" stroke-dasharray="2 4"/><text x="${X(222)+5}" y="${p.t+26}" font-size="11.5" font-weight="600" fill="#1F1A2E">3:42 · diz o que é o Mapeamento</text>`;
+ const L=[[52,22,'família: saem 6'],[352,52,'depoimento das amigas: saem 2'],[182,62,'ninguém sai (2 min 15 s)']];
+ for(const[t,r,s]of L)g+=`<text x="${X(t)}" y="${Y(r)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${s[0]=='n'?'#15803D':'#B91C1C'}">${s}</text>`;
+ $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de retenção do vídeo atual com os trechos que saem no corte">${g}</svg>`})();
+$('strip').innerHTML=KEEP.map(([a,b])=>`<i style="left:${a/DUR*100}%;width:${(b-a)/DUR*100}%" title="${mmss(a)} a ${mmss(b)}"></i>`).join('');
+let t=0;$('fica').insertAdjacentHTML('beforeend',SEG.map(([a,b,n])=>{const r=`<tr><td class="n">${mmss(t)}</td><td class="n">${mmss(a)} a ${mmss(b)}</td><td>${n}</td></tr>`;t+=b-a;return r}).join('')+`<tr><td class="n">${mmss(Math.round(t))}</td><td></td><td><b>fim</b></td></tr>`);
+/* roteiro novo */
+const R=[['Abertura','0:00 a 0:15',['Você não tem um problema de esforço. Você trabalha muito, seus clientes voltam e quem passa por você, confia.','O que você tem é um negócio construído em cima de você. E negócio assim só cresce até onde você aguenta.'],'É a abertura de hoje, mais curta. Ela segura 90% até os 30 segundos.'],
+['O dia dela','0:15 a 0:35',['Seu dia vai embora apagando incêndio: responder mensagem, ajustar proposta, refazer material, explicar de novo o que você já explicou.','Você até ganha bem. Mas, para ganhar mais, teria que trabalhar mais. E você já está no limite.','Enquanto isso, o produto que você quer criar e o espaço que você quer ocupar na sua área ficam para depois.'],'"Tudo depende de mim" (44% agendam) e "ganho bem, mas estou no limite" (36%). Os dois desejos que mais agendam: criar produto (35%) e virar referência (38%).'],
+['Por que a IA ainda não resolveu','0:35 a 0:50',['Talvez você já use o ChatGPT. Pergunta, copia, cola e reescreve quase tudo. Ajuda, mas tudo continua dependendo de você.','Não falta ferramenta. Falta alguém olhar para o seu negócio e mostrar onde a inteligência artificial entra.'],'"Uso o ChatGPT como um Google" é a maior fatia (40 pessoas) e agenda 40%.'],
+['O que é o Mapeamento','0:50 a 1:10 · botão aparece aqui',['Foi por isso que eu criei o Mapeamento das Oportunidades Invisíveis.','São 45 minutos, só você e uma especialista do meu time, olhando para o seu negócio real. Não é aula, não é formulário, não é atendente lendo script. É uma conversa sobre o seu caso.'],'É o trecho do vídeo atual em que ninguém sai. Aqui ele chega 3 minutos mais cedo.'],
+['O que vocês olham juntas','1:10 a 1:35',['A gente olha três coisas.','Primeiro, onde já existe dinheiro no que você faz hoje: um serviço que dá para empacotar, um produto que nasce do seu conhecimento e não trava a sua agenda.','Segundo, o seu posicionamento, para o mercado enxergar o tamanho do que você faz.','Terceiro, o seu tempo: quais tarefas da sua rotina uma inteligência artificial já pode assumir.'],'As mesmas três coisas de hoje, na ordem do que elas mais querem. Tempo foi o desejo menos escolhido (14 de 102).'],
+['Prova','1:35 a 1:50',['Eu já ensinei inteligência artificial para mais de 40 mil especialistas: médicas, advogadas, terapeutas, consultoras, mentoras. E vi a mesma cena se repetir: elas aprendiam e travavam, porque o gargalo de uma nunca é o da outra.','<em>Entra um depoimento de 10 segundos, na vertical, com um resultado.</em>'],'Os depoimentos longos são onde mais gente sai no fim do vídeo atual. O da joalheria (R$ 50 mil em um mês) é o mais direto.'],
+['Chamada','1:50 a 2:00',['Aqui embaixo tem um botão. Você clica e fala com o meu time para marcar o seu horário. <em>Dizer aqui se a conversa tem custo.</em>','Eu quero que você saia desse Mapeamento sabendo exatamente o que fazer. A gente se vê lá.'],'Quem chega ao botão clica: 7 de 9. A fala precisa bater com o que acontece depois do clique.']];
+$('rot').innerHTML=R.map(([n,q,f,w])=>`<div class="rt"><div class="a"><b>${n}</b><span>${q}</span></div><div class="f">${f.map(x=>`<p>${x}</p>`).join('')}</div><div class="w">${w}</div></div>`).join('');
+</script>
+</body></html>
