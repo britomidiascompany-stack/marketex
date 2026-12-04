@@ -40,12 +40,12 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
 <body>
 <div class="hero"><div class="wrap"><small>Quiz do Mapeamento · vídeo</small><h1>Onde cortar o vídeo e o <span>roteiro do vídeo novo</span></h1>
 <p>Cruzamos três coisas: a fala do vídeo atual (7:16), o ponto em que as pessoas saem (VTurb) e as respostas de quem se qualificou e de quem clicou em agendar. Feito em 04/12/2026.</p>
-<nav><a href="#perfil">1. Quem a gente atrai</a><a href="#saida">2. Onde as pessoas saem</a><a href="#corte">3. O corte (4:02)</a><a href="#novo">4. Roteiro novo (2 min)</a><a href="#medir">5. Cuidados</a></nav></div></div>
+<nav><a href="#perfil">1. Quem a gente atrai</a><a href="#saida">2. Onde as pessoas saem</a><a href="#corte">3. O corte (4:01)</a><a href="#novo">4. Roteiro novo (2 min)</a><a href="#medir">5. Cuidados</a></nav></div></div>
 <main class="wrap">
 
 <section><div class="cards">
 <div class="kc"><small>Vídeo de hoje</small><b>7:16</b><span>Diz o que é o Mapeamento só aos 3:42. De cada 10 qualificadas, 3 passam do vídeo.</span></div>
-<div class="kc g"><small>Opção 1 · corte do vídeo atual</small><b>4:02</b><span>Sem regravar. Diz o que é o Mapeamento a 1:30. Saem os dois trechos em que as pessoas vão embora.</span></div>
+<div class="kc g"><small>Opção 1 · corte do vídeo atual</small><b>4:01</b><span>Sem regravar. Diz o que é o Mapeamento a 1:30. Saem os dois trechos em que as pessoas vão embora.</span></div>
 <div class="kc p"><small>Opção 2 · vídeo novo</small><b>cerca de 2:00</b><span>Roteiro escrito para o perfil de quem clica em agendar. Diz o que é o Mapeamento aos 0:50.</span></div>
 </div></section>
 
@@ -82,10 +82,10 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
 <div class="note"><b>Um detalhe que pesa:</b> o botão aparece aos 2:30, mas o vídeo só explica o que é o Mapeamento aos 3:42. Hoje o botão chega antes da explicação.</div>
 </section>
 
-<section id="corte"><h2><i>3.</i> O corte do vídeo atual: de 7:16 para 4:02</h2>
-<p class="lead">Mesma gravação, sem regravar nada. Saem 3 min 14 s. A ordem muda em um ponto: os depoimentos vão todos para o fim, e o Mapeamento entra logo depois da abertura. A prévia já foi montada e conferida: nenhuma emenda corta palavra.</p>
+<section id="corte"><h2><i>3.</i> O corte do vídeo atual: de 7:16 para 4:01</h2>
+<p class="lead">Mesma gravação, sem regravar nada. Saem 3 min 15 s. A ordem muda em um ponto: os depoimentos vão todos para o fim, e o Mapeamento entra logo depois da abertura. A prévia já foi montada e conferida quadro a quadro: nenhuma emenda corta palavra nem deixa aparecer cena ou legenda do trecho cortado.</p>
 <div class="box"><b>O vídeo original, do início ao fim</b><div class="strip" id="strip"></div>
-<div class="leg"><span><b style="background:#22C55E"></b>fica (4:02)</span><span><b style="background:#FEE2E2"></b>sai (3:14)</span></div></div>
+<div class="leg"><span><b style="background:#22C55E"></b>fica (4:01)</span><span><b style="background:#FEE2E2"></b>sai (3:15)</span></div></div>
 <div class="two" style="margin-top:14px">
 <div class="box" style="padding:6px 10px"><table id="fica"><tr><th>No corte</th><th>Tirar do original</th><th>Trecho</th></tr></table></div>
 <div class="box" style="padding:6px 10px"><table>
@@ -99,7 +99,7 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
 </table></div></div>
 <div class="box" style="margin-top:14px"><b>Junto com o corte</b><ul class="pts">
 <li><b>Botão a 1:50 do vídeo cortado.</b> É quando termina a frase "45 minutos entre você e uma especialista do meu time, olhando para o seu negócio real". Assim o botão aparece logo depois da explicação.</li>
-<li><b>Para a edição:</b> a prévia tem cortes secos, só para ouvir o encaixe. Na versão final, refazer a trilha por cima das emendas e conferir a legenda em cada ponto de corte. Os tempos da coluna "Tirar do original" já caem nas pausas da fala.</li>
+<li><b>Para a edição:</b> a prévia tem cortes secos, só para ouvir o encaixe. Na versão final, refazer a trilha por cima das emendas e conferir a legenda em cada ponto de corte. Os tempos da coluna "Tirar do original" já caem nas pausas da fala. Em quatro emendas o trecho precisa começar no primeiro quadro limpo depois da troca de cena, senão aparece um resto do depoimento ou da legenda anterior: 2:30,10 · 3:02,54 · 5:43,20 · 6:27,64.</li>
 <li><b>Se quiser ainda mais curto (3:30):</b> tirar o detalhe da primeira das três coisas (4:06 a 4:17 do original) e a segunda parte do depoimento 1.</li>
 </ul></div></section>
 
@@ -136,7 +136,7 @@ for(const k in P){const mx=Math.max(...P[k].map(r=>r[1]));$(k).innerHTML=P[k].ma
 /* curva VTurb 24 a 30/11 (20 plays) */
 const PTS=[[0,100],[5,100],[10,95],[15,90],[30,90],[35,85],[40,80],[55,80],[60,75],[65,70],[70,65],[75,60],[110,60],[115,55],[250,55],[255,50],[290,50],[295,45],[335,45],[340,40],[355,40],[360,35],[365,35],[370,30],[431,30],[436,30]], DUR=436.17;
 /* trechos que ficam: [início no original, fim no original, nome] na ordem do corte */
-const SEG=[[0,39.6,'Abertura e as horas que vão embora'],[86.05,91.68,'"A velocidade com que isso se resolve"'],[149.9,175.84,'Por que o Mapeamento existe (40 mil especialistas)'],[182.38,194.2,'"Faltava alguém olhar para o negócio delas"'],[214.84,294.85,'O que é (45 min com especialista) e as três coisas'],[298.83,317.69,'"É individual e é de verdade"'],[343,351.58,'"Saia sabendo o que fazer" e chamada dos depoimentos'],[94.44,102.97,'Depoimento 1: de 17 pessoas para leveza'],[130.68,139.15,'Depoimento 1: projeto de R$ 50 mil'],[387.48,399.2,'Depoimento 2: joalheria, R$ 34 mil'],[413.7,436.17,'Depoimento 2: R$ 50 mil em um mês, e o botão']];
+const SEG=[[0,39.6,'Abertura e as horas que vão embora'],[86.14,91.68,'"A velocidade com que isso se resolve"'],[150.1,175.84,'Por que o Mapeamento existe (40 mil especialistas)'],[182.54,194.2,'"Faltava alguém olhar para o negócio delas"'],[214.84,294.85,'O que é (45 min com especialista) e as três coisas'],[298.83,317.69,'"É individual e é de verdade"'],[343.16,351.58,'"Saia sabendo o que fazer" e chamada dos depoimentos'],[94.4,102.97,'Depoimento 1: de 17 pessoas para leveza'],[130.68,139.15,'Depoimento 1: projeto de R$ 50 mil'],[387.57,399.2,'Depoimento 2: joalheria, R$ 34 mil'],[413.7,436.17,'Depoimento 2: R$ 50 mil em um mês, e o botão']];
 const KEEP=SEG.map(s=>[s[0],s[1]]).sort((a,b)=>a[0]-b[0]); const CUT=[];let c=0;for(const[a,b]of KEEP){if(a-c>1)CUT.push([c,a]);c=b}
 (function(){const W=1100,H=300,p={l:40,r:12,t:14,b:30},iw=W-p.l-p.r,ih=H-p.t-p.b,X=t=>p.l+t/DUR*iw,Y=r=>p.t+(100-r)/100*ih;let g='';
  for(const[a,b]of CUT)g+=`<rect x="${X(a)}" y="${p.t}" width="${X(b)-X(a)}" height="${ih}" fill="#FECACA" opacity=".6"/>`;
