@@ -376,7 +376,13 @@ function testes(){const X=TESTES,q=X.q2,b=X.btn,pp=(a,c)=>c?p1(a/c*100):'–',dl
  ${row('Qualificados',n0(b.antes.q),n0(b.depois.q))}${row('Abriram o vídeo',n0(b.antes.ab),n0(b.depois.ab))}${row('Passaram do vídeo',n0(b.antes.pa),n0(b.depois.pa))}
  ${row('Passaram ÷ abriram o vídeo',pp(b.antes.pa,b.antes.ab),pp(b.depois.pa,b.depois.ab))}${row('Clicaram em agendar',n0(b.antes.ag),n0(b.depois.ag))}${row('Qualificado → agendar',pp(b.antes.ag,b.antes.q),pp(b.depois.ag,b.depois.q))}</tbody></table>
  <div class="nt">Quanto mais gente passa do vídeo, mais gente vê o botão de agendar. Com poucos dias, cada pessoa muda muito a porcentagem: olhar junto com a quantidade.</div></div>`;
- $('tst').innerHTML=c1+c2}
+ const t=X.tela||null,ta=t?t.antes:b.depois,td=t?t.depois:null,nn=(o,k)=>o?n0(o[k]):'–',pq=(o,x,y)=>o?pp(o[x],o[y]):'–';
+ const c3=`<div class="bx" style="grid-column:1/-1"><h3>Tela nova do vídeo · ${t?'no ar desde '+t.troca:'ainda não publicada'}</h3><div class="sub">Entram juntos, na mesma tela: frase com o perfil ("Negócio no Gargalo") e o nome do Mapeamento, vídeo cortado de 4:01 (antes 7:16) e botão a 1:50 (antes 2:30). ${t?'':'A comparação começa a contar sozinha na hora da publicação.'}</div>
+ <table><thead><tr><th></th><th>Antes · vídeo de 7:16, botão aos 2:30</th><th>Depois · tela nova</th></tr></thead><tbody>
+ ${row('Qualificados',n0(ta.q),nn(td,'q'))}${row('Abriram o vídeo',n0(ta.ab),nn(td,'ab'))}${row('Passaram do vídeo',n0(ta.pa),nn(td,'pa'))}
+ ${row('Passaram ÷ abriram o vídeo',pp(ta.pa,ta.ab),pq(td,'pa','ab'))}${row('Clicaram em agendar',n0(ta.ag),nn(td,'ag'))}${row('Qualificado → agendar',pp(ta.ag,ta.q),pq(td,'ag','q'))}</tbody></table>
+ <div class="nt">A planilha e o Unnichat não mudam: a separação é pela data e hora de entrada de cada pessoa. O resultado é lido como um pacote só (frase + vídeo + botão). <a href="../quiz-mapeamento-video/corte/" style="color:#7C3AED;font-weight:600">Ver o corte e o porquê →</a></div></div>`;
+ $('tst').innerHTML=c1+c2+c3}
 function criAgg(aud){const m={};CRI.filter(x=>aud==='todos'||x.c===aud).forEach(x=>{const k=x.cod;const a=m[k]||(m[k]={cod:x.cod,nome:x.nome,tipo:x.tipo,link:x.link,inv:0,imp:0,cl:0,lpv:0,ini:0,cap:0,ql:0,ag:0,com:0});['inv','imp','cl','lpv','ini','cap','ql','ag','com'].forEach(f=>a[f]+=x[f])});return Object.values(m).sort((a,b)=>b.inv-a.inv)}
 function criativos(){const L=criAgg(S.aud),T0=L.reduce((t,x)=>{['inv','imp','cl','lpv','ini','cap','ql','ag','com'].forEach(f=>t[f]=(t[f]||0)+x[f]);return t},{});
  const ok=L.filter(x=>x.ql>=10),best=ok.length?ok.reduce((a,b)=>a.inv/a.ql<b.inv/b.ql?a:b).cod:null,mx=Math.max(...L.map(x=>x.ql),1);
