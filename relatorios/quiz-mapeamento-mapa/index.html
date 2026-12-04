@@ -397,12 +397,12 @@ const N = [
   sub:'"Olá. Fiz meu quiz de diagnóstico e quero agendar meu mapeamento."',
   note:'25 qualificados das campanhas clicaram em agendar (planilha de leads, 04/11 a 24/11, 17h29). O agendamento em si acontece no WhatsApp.'},
  /* AGORA: conta só quem entrou depois de 24/11, 17h29 */
- {id:'m3', lane:'m', x:XF, y:YM, tag:'Agora · 3', ttl:'Vídeo único (7:16)', reach:29, reachLbl:'de 24/11 a 04/12',
+ {id:'m3', lane:'m', x:XF, y:YM, tag:'Agora · 3', ttl:'Vídeo único (4:01)', reach:29, reachLbl:'de 24/11 a 04/12, vídeo de 7:16',
   q:'Se tudo no seu negócio depende de você, ele só cresce até onde você aguenta.',
-  video:['Funil Mapeamento - VSL 1 e 2 · 7:16','0:00 o negócio que depende dela · 1:34 depoimentos · 2:30 o que é o Mapeamento · 3:46 sessão de 45 minutos · 5:51 depoimentos · 7:07 chamada para o botão'],
-  btn:['QUERO SOLICITAR MEU MAPEAMENTO'], note:'O botão aparecia aos 7:07 até 01/12, 11h34. Desde então aparece aos 2:30, contados da abertura da tela, e leva direto para a tela final. Próxima versão (a publicar): vídeo cortado de 4:01, botão a 1:50 e frase com o perfil.',
-  alert:'<b>O que observar:</b> quantas pessoas ficam até os 7:07 para ver o botão. Antes ele aparecia desde o início.'},
- {id:'m6', lane:'m', x:XF+STEP, y:YM, tag:'Agora · 4', ttl:'Final', reach:9, reachLbl:'de 24/11 a 04/12',
+  video:['Vídeo do Mapeamento, corte de 4:01 (desde 04/12)','0:00 o negócio que depende dela · 0:45 por que existe o Mapeamento · 1:22 o que é: 45 minutos com especialista e as 3 coisas · 3:10 depoimentos · 3:50 chamada para o botão'],
+  btn:['QUERO SOLICITAR MEU MAPEAMENTO'], note:'Desde 04/12, 18h14: em cima do título entra "Pelas suas respostas, o seu perfil é: Negócio no Gargalo" e, embaixo, "Existe um caminho para mudar isso: o Mapeamento das Oportunidades Invisíveis. Assista ao vídeo para entender como funciona." O botão aparece a 1:50, contados da abertura da tela, e leva direto para a tela final. Antes: vídeo de 7:16 com botão aos 7:07 (até 01/12, 11h34) e aos 2:30 (até 04/12, 18h14). Os números desta tela ainda são os do vídeo de 7:16.',
+  alert:'<b>O que observar:</b> quantas pessoas ficam até 1:50 para ver o botão e quantas clicam em agendar. Com o vídeo de 7:16, 9 de 29 passaram do vídeo e 7 clicaram em agendar.'},
+ {id:'m6', lane:'m', x:XF+STEP, y:YM, tag:'Agora · 4', ttl:'Final', reach:9, reachLbl:'de 24/11 a 04/12, vídeo de 7:16',
   q:'⚠️ FALTA SÓ UM ÚLTIMO PASSO PARA O SEU MAPEAMENTO!',
   sub:'O Mapeamento é gratuito, mas não é liberado pra todo mundo. Mas pelas suas respostas, o seu <b>perfil foi aprovado para a vaga</b>.',
   list:['Ao clicar no botão abaixo, você fala direto com o nosso time no WhatsApp e escolhe o seu horário. A partir de agora, já é seu:','📘 Uma sessão individual de 45 minutos com uma especialista de verdade','⏰ Um plano de resgate de tempo, com o que dá pra tirar das suas mãos ainda essa semana','💬 Contato direto com o nosso time estratégico','⚡ Prioridade na agenda, porque o seu perfil já passou pela análise'],
@@ -486,7 +486,7 @@ const LANES = [
   {t:'QUALIFICAÇÃO', s:'10 telas · todo mundo passa por aqui', x:X0-STEP-60, y:YQ-330, c:'var(--q)'},
   {t:'RAMO MAPEAMENTO', s:'fatura R$5 mil/mês ou mais', x:XB, y:YM-330, c:'var(--m)'},
   {t:'ANTES', s:'2 vídeos + "Como seguir" · números congelados', x:XF, y:YB-300, c:'var(--antes)'},
-  {t:'AGORA', s:'1 vídeo, botão aos 2:30 (desde 01/12), direto para a tela final', x:XF, y:YM-300, c:'var(--agora)'},
+  {t:'AGORA', s:'1 vídeo de 4:01, botão a 1:50 (desde 04/12, 18h14), direto para a tela final', x:XF, y:YM-300, c:'var(--agora)'},
   {t:'RAMO MNIA', s:'faturamento até R$5 mil/mês · oferta de R$2.997', x:XB, y:YN-330, c:'var(--n)'},
   {t:'RAMO ANP', s:'ainda não tem negócio · oferta de R$897', x:XB, y:YA-330, c:'var(--a)'}
 ];
@@ -622,28 +622,28 @@ const esc = s => s;
 function btnHtml(b){const [t,k]=b.split('|');return `<div class="btn ${k||''}">${t}</div>`}
 const brl0 = v => brl(v,0);
 /* Antes × Agora. "ant" congelado em 24/11 17h29; "ago" = leads com Entrada depois disso (atualizar a cada leitura) */
-const CMP = { ate:'04/12 às 13h58', nova:null, /* nova = {qual,v1,fim,ag,inv} de quem entrou depois da publicação da tela nova */
-  ant:{qual:73,v1:49,fim:34,ag:25,inv:6964.65}, ref:{qual:52,v1:33,fim:21,ag:13,inv:4863.39}, ago:{qual:29,v1:9,fim:9,ag:7,inv:3225.19} };
+const CMP = { ate:'04/12 às 18h16', novaDesde:'04/12 às 18h14', nova:{qual:0,v1:0,fim:0,ag:0,inv:0}, /* nova = {qual,v1,fim,ag,inv} de quem entrou depois da publicação da tela nova */
+  ant:{qual:73,v1:49,fim:34,ag:25,inv:6964.65}, ref:{qual:52,v1:33,fim:21,ag:13,inv:4863.39}, ago:{qual:29,v1:9,fim:9,ag:7,inv:3260.36} };
 function cmpHtml(n){
   const p=(a,b)=>b?`<b>${a}</b> <span style="color:#6B6480">(${Math.round(a/b*100)}%)</span>`:'–', c=(i,q)=>q?brl0(i/q):'–';
   const A=CMP.ant,R=CMP.ref,G=CMP.ago,N=CMP.nova,pn=(k)=>N?p(N[k],N.qual):'–';
-  return `<div class="hd"><span class="tag">${n.tag}</span><span class="reach">${G.qual}<small>qualificados na versão nova</small></span></div>
+  return `<div class="hd"><span class="tag">${n.tag}</span><span class="reach">${N?N.qual:0}<small>qualificados na tela nova</small></span></div>
   <div class="pbody"><div class="ptt">${n.ttl}</div>
-  <div class="psub">Números novos até ${CMP.ate}. A régua de comparação é <b>10 a 24/11</b>, quando o tráfego já era o de hoje. Leitura a partir de uns 25 qualificados novos.</div>
-  <table class="cmpt"><thead><tr><th></th><th>Antes</th><th class="ag">Agora</th><th>Próxima · tela nova${N?'':' (a publicar)'}</th></tr></thead><tbody>
-  <tr><td><b>Telas</b></td><td>Vídeo 1 → Vídeo 2 → Como seguir → Final</td><td class="ag">Vídeo único → Final</td><td>Vídeo único → Final (igual)</td></tr>
-  <tr><td><b>Vídeo</b></td><td>2:27 + 4:46, em duas telas</td><td class="ag">7:16, em uma tela</td><td>4:01, corte do mesmo vídeo</td></tr>
-  <tr><td><b>Botão</b></td><td>Visível desde o início</td><td class="ag">Aos 7:07 até 01/12; aos 2:30 desde então</td><td>Aparece a 1:50</td></tr>
-  <tr><td><b>Frase</b></td><td>Se o seu trabalho tira tempo de quem você ama, é porque o seu negócio ainda trabalha contra você.</td><td class="ag">Se tudo no seu negócio depende de você, ele só cresce até onde você aguenta.</td><td>Em cima: "Pelas suas respostas, o seu perfil é: Negócio no Gargalo". A mesma frase. Embaixo: "Existe um caminho para mudar isso: o Mapeamento das Oportunidades Invisíveis. Assista ao vídeo para entender como funciona."</td></tr>
-  <tr><td><b>Texto do botão</b></td><td>Quero ter mais tempo para minha família</td><td class="ag">Quero solicitar meu Mapeamento</td><td>Igual</td></tr></tbody></table>
-  <table class="cmpt"><thead><tr><th>Qualificados</th><th class="n">Antes, tudo<br>04 a 24/11</th><th class="n">Régua<br>10 a 24/11</th><th class="n ag">Agora<br>desde 24/11</th><th class="n">Tela nova</th></tr></thead><tbody>
-  <tr><td>Entraram no Mapeamento</td><td class="n"><b>${A.qual}</b></td><td class="n"><b>${R.qual}</b></td><td class="n ag"><b>${G.qual}</b></td><td class="n"><b>${N?N.qual:'–'}</b></td></tr>
-  <tr><td>Passaram do 1º vídeo</td><td class="n">${p(A.v1,A.qual)}</td><td class="n">${p(R.v1,R.qual)}</td><td class="n ag">${p(G.v1,G.qual)}</td><td class="n">${pn('v1')}</td></tr>
-  <tr><td>Chegaram à tela final</td><td class="n">${p(A.fim,A.qual)}</td><td class="n">${p(R.fim,R.qual)}</td><td class="n ag">${p(G.fim,G.qual)}</td><td class="n">${pn('fim')}</td></tr>
-  <tr><td>Clicaram em agendar</td><td class="n">${p(A.ag,A.qual)}</td><td class="n">${p(R.ag,R.qual)}</td><td class="n ag">${p(G.ag,G.qual)}</td><td class="n">${pn('ag')}</td></tr>
-  <tr><td>Custo por qualificado</td><td class="n">${c(A.inv,A.qual)}</td><td class="n">${c(R.inv,R.qual)}</td><td class="n ag">${c(G.inv,G.qual)}</td><td class="n">${N?c(N.inv,N.qual):'–'}</td></tr>
-  <tr><td>Custo por agendar</td><td class="n">${c(A.inv,A.ag)}</td><td class="n">${c(R.inv,R.ag)}</td><td class="n ag">${c(G.inv,G.ag)}</td><td class="n">${N?c(N.inv,N.ag):'–'}</td></tr></tbody></table>
-  <div class="psub" style="margin-top:10px">Na versão nova, passar do vídeo e chegar à tela final são a mesma coisa. Custos com imposto. Fonte: planilha de leads (campanhas [59] e [60]) e Meta. <a href="v1-ate-24-11-26/" style="color:#7C3AED;font-weight:700">Abrir o mapa inteiro como era até 24/11 →</a></div></div>`;
+  <div class="psub">Tela nova no ar desde <b>${CMP.novaDesde}</b>; números até ${CMP.ate}. O vídeo de 7:16 ficou no ar de 24/11 a 04/12. A régua de comparação é <b>10 a 24/11</b>, quando o tráfego já era o de hoje. Leitura a partir de uns 25 qualificados novos.</div>
+  <table class="cmpt"><thead><tr><th></th><th>Antes · 2 vídeos</th><th>Vídeo de 7:16 · 24/11 a 04/12</th><th class="ag">Agora · tela nova</th></tr></thead><tbody>
+  <tr><td><b>Telas</b></td><td>Vídeo 1 → Vídeo 2 → Como seguir → Final</td><td>Vídeo único → Final</td><td class="ag">Vídeo único → Final (igual)</td></tr>
+  <tr><td><b>Vídeo</b></td><td>2:27 + 4:46, em duas telas</td><td>7:16, em uma tela</td><td class="ag">4:01, corte do mesmo vídeo</td></tr>
+  <tr><td><b>Botão</b></td><td>Visível desde o início</td><td>Aos 7:07 até 01/12; aos 2:30 até 04/12</td><td class="ag">Aparece a 1:50</td></tr>
+  <tr><td><b>Frase</b></td><td>Se o seu trabalho tira tempo de quem você ama, é porque o seu negócio ainda trabalha contra você.</td><td>Se tudo no seu negócio depende de você, ele só cresce até onde você aguenta.</td><td class="ag">Em cima: "Pelas suas respostas, o seu perfil é: Negócio no Gargalo". A mesma frase. Embaixo: "Existe um caminho para mudar isso: o Mapeamento das Oportunidades Invisíveis. Assista ao vídeo para entender como funciona."</td></tr>
+  <tr><td><b>Texto do botão</b></td><td>Quero ter mais tempo para minha família</td><td>Quero solicitar meu Mapeamento</td><td class="ag">Igual</td></tr></tbody></table>
+  <table class="cmpt"><thead><tr><th>Qualificados</th><th class="n">Antes, tudo<br>04 a 24/11</th><th class="n">Régua<br>10 a 24/11</th><th class="n">Vídeo de 7:16<br>24/11 a 04/12</th><th class="n ag">Tela nova<br>desde 04/12</th></tr></thead><tbody>
+  <tr><td>Entraram no Mapeamento</td><td class="n"><b>${A.qual}</b></td><td class="n"><b>${R.qual}</b></td><td class="n"><b>${G.qual}</b></td><td class="n ag"><b>${N?N.qual:'–'}</b></td></tr>
+  <tr><td>Passaram do 1º vídeo</td><td class="n">${p(A.v1,A.qual)}</td><td class="n">${p(R.v1,R.qual)}</td><td class="n">${p(G.v1,G.qual)}</td><td class="n ag">${pn('v1')}</td></tr>
+  <tr><td>Chegaram à tela final</td><td class="n">${p(A.fim,A.qual)}</td><td class="n">${p(R.fim,R.qual)}</td><td class="n">${p(G.fim,G.qual)}</td><td class="n ag">${pn('fim')}</td></tr>
+  <tr><td>Clicaram em agendar</td><td class="n">${p(A.ag,A.qual)}</td><td class="n">${p(R.ag,R.qual)}</td><td class="n">${p(G.ag,G.qual)}</td><td class="n ag">${pn('ag')}</td></tr>
+  <tr><td>Custo por qualificado</td><td class="n">${c(A.inv,A.qual)}</td><td class="n">${c(R.inv,R.qual)}</td><td class="n">${c(G.inv,G.qual)}</td><td class="n ag">${N?c(N.inv,N.qual):'–'}</td></tr>
+  <tr><td>Custo por agendar</td><td class="n">${c(A.inv,A.ag)}</td><td class="n">${c(R.inv,R.ag)}</td><td class="n">${c(G.inv,G.ag)}</td><td class="n ag">${N?c(N.inv,N.ag):'–'}</td></tr></tbody></table>
+  <div class="psub" style="margin-top:10px">Com o vídeo único, passar do vídeo e chegar à tela final são a mesma coisa. Custos com imposto. Fonte: planilha de leads (campanhas [59] e [60]) e Meta. <a href="v1-ate-24-11-26/" style="color:#7C3AED;font-weight:700">Abrir o mapa inteiro como era até 24/11 →</a></div></div>`;
 }
 function panelHtml(n){
   if(n.cmp) return cmpHtml(n);
