@@ -622,7 +622,7 @@ const esc = s => s;
 function btnHtml(b){const [t,k]=b.split('|');return `<div class="btn ${k||''}">${t}</div>`}
 const brl0 = v => brl(v,0);
 /* Antes × Agora. "ant" congelado em 24/11 17h29; "ago" = leads com Entrada depois disso (atualizar a cada leitura) */
-const CMP = { ate:'04/12 às 18h16', novaDesde:'04/12 às 18h14', nova:{qual:0,v1:0,fim:0,ag:0,inv:0}, /* nova = {qual,v1,fim,ag,inv} de quem entrou depois da publicação da tela nova */
+const CMP = { ate:'06/12 às 08h56', novaDesde:'04/12 às 18h14', nova:{qual:9,v1:1,fim:1,ag:1,inv:600.58}, /* nova = {qual,v1,fim,ag,inv} de quem entrou depois da publicação da tela nova */
   ant:{qual:73,v1:49,fim:34,ag:25,inv:6964.65}, ref:{qual:52,v1:33,fim:21,ag:13,inv:4863.39}, ago:{qual:29,v1:9,fim:9,ag:7,inv:3260.36} };
 function cmpHtml(n){
   const p=(a,b)=>b?`<b>${a}</b> <span style="color:#6B6480">(${Math.round(a/b*100)}%)</span>`:'–', c=(i,q)=>q?brl0(i/q):'–';
