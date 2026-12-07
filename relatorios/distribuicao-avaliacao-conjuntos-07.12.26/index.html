@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Distribuição · Avaliação dos conjuntos ativos · Brito Mídias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --roxo:#7C3AED; --roxo-dark:#5B21B6; --roxo-deep:#3B0F73; --roxo-light:#A78BFA; --roxo-xlight:#EDE9FE;
+    --preto:#0A0A0A; --ink:#141018; --cinza:#5B5566; --linha:#E7E3EE; --bg:#FFFFFF; --bg-soft:#FAF9FC;
+    --good:#16A34A; --bad:#DC2626; --warn:#B45309;
+    --c01:#7C3AED; --c03:#F59E0B; --c14:#0EA5E9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Poppins',-apple-system,sans-serif;font-weight:300;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+  a{color:var(--roxo);text-decoration:none} a:hover{text-decoration:underline}
+  b{font-weight:600}
+
+  .hero{background:radial-gradient(1100px 500px at 78% -10%,rgba(124,58,237,.55),transparent 60%),linear-gradient(150deg,#0A0A0A 0%,#17111F 45%,#3B0F73 100%);color:#fff;padding:28px 24px 34px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{width:34px;height:34px}
+  .brand .word{display:flex;align-items:center;gap:10px;color:#fff}
+  .brand .word b{font-weight:800;font-size:17px}
+  .brand .word .bar{width:2px;height:24px;background:rgba(255,255,255,.55)}
+  .brand .word span{font-size:15px;letter-spacing:.22em}
+  .eyebrow{color:var(--roxo-light);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+  .hero h1{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1;text-wrap:balance}
+  .hero .sub{font-size:13.5px;color:rgba(255,255,255,.7);max-width:680px}
+  .resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  .resumo div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+  .resumo small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--roxo-light);margin-bottom:4px}
+  .resumo b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .resumo span{display:block;font-size:12px;color:rgba(255,255,255,.65);margin-top:4px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:34px 0} section.soft{background:var(--bg-soft)}
+  .section-label{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo);margin-bottom:8px}
+  .section-label::before{content:"";width:34px;height:2px;background:var(--roxo);border-radius:2px}
+  h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance}
+
+  .destaque{border:1px solid var(--roxo);border-radius:18px;background:linear-gradient(180deg,#fff,var(--roxo-xlight) 260%);padding:18px 22px;font-size:14.5px}
+  .destaque b{font-weight:600}
+  .destaque p{margin:6px 0 0;color:var(--cinza)}
+
+  .conjs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .conj{border:1px solid var(--linha);border-radius:18px;background:#fff;padding:18px 20px;border-top:5px solid var(--c)}
+  .conj .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .conj h3{font-size:17px;font-weight:700;margin:0}
+  .conj .sub{font-size:12.5px;color:var(--cinza);margin:2px 0 12px}
+  .chip{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .chip.ok{background:#DCFCE7;color:var(--good)} .chip.tr{background:#FEF3C7;color:var(--warn)}
+  .conj .big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+  .conj .big small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);margin-bottom:4px}
+  .conj dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:14px 0 0;font-size:13.5px}
+  .conj dt{color:var(--cinza)} .conj dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .conj p{font-size:13px;margin:12px 0 0;color:var(--ink)}
+
+  .grafico{border:1px solid var(--linha);border-radius:18px;background:#fff;padding:18px 18px 12px}
+  .grafico h3{font-size:15px;font-weight:700;margin:0 0 10px}
+  .grafico svg{display:block}
+  .grafico .tk{font-size:12px;fill:#5B5566;font-family:Poppins,sans-serif}
+  .grafico .lb{font-size:14px;font-weight:700;font-family:Poppins,sans-serif}
+  .grafico .lb2{font-size:15px;fill:#141018;font-family:Poppins,sans-serif}
+  .leg{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--cinza);margin-top:8px}
+  .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  .tw{overflow-x:auto;border:1px solid var(--linha);border-radius:18px;background:#fff;margin-top:14px}
+  table.t{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  table.t th{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);text-align:right;padding:12px 14px;border-bottom:1px solid var(--linha);white-space:nowrap}
+  table.t td{padding:12px 14px;border-bottom:1px solid var(--linha);text-align:right;white-space:nowrap}
+  table.t th:first-child,table.t td:first-child{text-align:left}
+  table.t td.lt,table.t th.lt{text-align:left;white-space:normal}
+  table.t tr:last-child td{border-bottom:0}
+  table.t tr.tot td{font-weight:600;background:var(--bg-soft)}
+  table.t small{display:block;color:var(--cinza);font-size:12px;margin-top:2px}
+  .g{color:var(--good);font-weight:600} .r{color:var(--bad);font-weight:600} .a{color:var(--warn);font-weight:600}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:0}
+
+  .bloco{border:1px solid var(--linha);border-radius:18px;background:#fff;padding:20px 22px}
+  .bloco h3{font-size:15px;font-weight:700;margin:0 0 12px}
+  .bloco ul,.bloco ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .bloco li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14px;align-items:start}
+  .ic{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+  .ic.ok{background:#DCFCE7;color:var(--good)} .ic.no{background:#FEE2E2;color:var(--bad)} .ic.n{background:var(--roxo-xlight);color:var(--roxo-dark)} .ic.w{background:#FEF3C7;color:var(--warn)}
+  .receita{border-color:var(--roxo);background:linear-gradient(180deg,#fff,var(--roxo-xlight) 320%)}
+  .cen{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .cen div{border:1px dashed var(--roxo-light);border-radius:14px;padding:12px 14px;font-size:13.5px;background:#fff}
+  .cen b{display:block;color:var(--roxo-dark);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+  .nota{font-size:12.5px;color:var(--cinza);margin:12px 0 0}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.62);padding:22px 24px;text-align:center;font-size:12px}
+  footer b{color:#fff;font-weight:500}
+
+  @media (max-width:860px){
+    .hero h1{font-size:26px}
+    .resumo{grid-template-columns:1fr 1fr}
+    .conjs,.duas,.cen{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){ .resumo{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">Distribuição de Conteúdo · Ana Tex · C1 Seguidores</div>
+        <h1>Conjuntos ativos: continuar ou trocar?</h1>
+        <div class="sub">Avaliação dos 3 conjuntos ligados na campanha [01] Visitas ao perfil: custo por seguidor, visitas, frequência, anúncios e posicionamentos. Fonte: Meta Ads, 09/11 a 06/12/2026.</div>
+      </div>
+      <div class="brand">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-label="BM Mídias">
+          <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"></polygon>
+          <polygon points="50,33 65,59 35,59"></polygon>
+          <line x1="50" y1="4" x2="50" y2="33"></line><line x1="90" y1="73" x2="65" y2="59"></line>
+          <line x1="10" y1="73" x2="35" y2="59"></line><line x1="90" y1="27" x2="50" y2="33"></line>
+          <line x1="90" y1="27" x2="65" y2="59"></line><line x1="50" y1="96" x2="65" y2="59"></line>
+          <line x1="50" y1="96" x2="35" y2="59"></line><line x1="10" y1="27" x2="35" y2="59"></line>
+          <line x1="10" y1="27" x2="50" y2="33"></line>
+        </svg>
+        <span class="word"><b>BM</b><i class="bar"></i><span>MÍDIAS</span></span>
+      </div>
+    </div>
+    <div class="resumo">
+      <div><small>Seguidores na semana</small><b>1.332</b><span>30/11 a 06/12 · 190 por dia</span></div>
+      <div><small>Custo por seguidor</small><b>R$ 0,38</b><span>semana anterior R$ 0,40</span></div>
+      <div><small>Investimento na semana</small><b>R$ 508</b><span>R$ 72 por dia, 3 conjuntos</span></div>
+      <div><small>Frequência em 7 dias</small><b>1,02 a 1,10</b><span>sem cansaço de público</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="destaque">
+      <b>Recomendação: manter o CONJ01 e trocar o CONJ03 e o CONJ14 por conjuntos com criativos novos.</b>
+      <p>Os números estão estáveis e a frequência está baixa. O ponto fraco é outro: a C1 inteira roda com 4 posts de agosto e setembro, e há 6 conjuntos prontos com posts de novembro e dezembro que nunca rodaram.</p>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="section-label">Conjunto por conjunto</div>
+    <h2>Última semana (30/11 a 06/12)</h2>
+    <div class="conjs">
+      <div class="conj" style="--c:var(--c01)">
+        <div class="top"><h3>CONJ01</h3><span class="chip ok">Continuar</span></div>
+        <div class="sub">Público amplo · Feed e Reels · R$ 45 por dia</div>
+        <div class="big"><small>Custo por seguidor</small><span class="g">R$ 0,35</span></div>
+        <dl><dt>Seguidores</dt><dd>904</dd><dt>Custo por visita</dt><dd>R$ 0,57</dd><dt>Frequência 7 / 28 dias</dt><dd>1,10 / 1,29</dd><dt>Últimas 3 semanas</dt><dd>0,34 · 0,35 · 0,35</dd></dl>
+        <p>Melhor custo por seguidor da C1 e estável há 3 semanas. Roda o POST157 (R$ 0,33) e o POST150 (R$ 0,45).</p>
+      </div>
+      <div class="conj" style="--c:var(--c03)">
+        <div class="top"><h3>CONJ03</h3><span class="chip tr">Trocar</span></div>
+        <div class="sub">Público amplo · R$ 15 por dia</div>
+        <div class="big"><small>Custo por seguidor</small><span class="a">R$ 0,41</span></div>
+        <dl><dt>Seguidores</dt><dd>258</dd><dt>Custo por visita</dt><dd>R$ 0,46</dd><dt>Frequência 7 / 28 dias</dt><dd>1,06 / 1,16</dd><dt>Últimas 3 semanas</dt><dd>0,44 · 0,46 · 0,41</dd></dl>
+        <p>Depende de um único anúncio: o POST127, de agosto, no ar desde 28/09. Os outros 11 anúncios do conjunto estão com problema e não entregam.</p>
+      </div>
+      <div class="conj" style="--c:var(--c14)">
+        <div class="top"><h3>CONJ14</h3><span class="chip tr">Trocar</span></div>
+        <div class="sub">Stories e Explorar · R$ 12 por dia</div>
+        <div class="big"><small>Custo por seguidor</small><span class="r">R$ 0,50</span></div>
+        <dl><dt>Seguidores</dt><dd>170</dd><dt>Custo por visita</dt><dd class="g">R$ 0,31</dd><dt>Frequência 7 / 28 dias</dt><dd>1,02 / 1,19</dd><dt>Últimas 3 semanas</dt><dd>0,61 · 0,57 · 0,50</dd></dl>
+        <p>Tem a visita mais barata, mas só 55% das visitas viram seguidor. Roda o POST157 e o POST156, os mesmos posts do CONJ01.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Evolução</div>
+    <h2>Custo por seguidor e seguidores por dia</h2>
+    <div class="grafico">
+      <h3>Custo por seguidor por semana</h3>
+      <svg viewBox="0 0 1000 300" width="100%" role="img" aria-label="Custo por seguidor por semana, por conjunto"><line x1="60" x2="970" y1="260.0" y2="260.0" stroke="#E7E3EE"/><text x="52" y="264.0" text-anchor="end" class="tk">R$ 0,00</text><line x1="60" x2="970" y1="199.0" y2="199.0" stroke="#E7E3EE"/><text x="52" y="203.0" text-anchor="end" class="tk">R$ 0,20</text><line x1="60" x2="970" y1="138.0" y2="138.0" stroke="#E7E3EE"/><text x="52" y="142.0" text-anchor="end" class="tk">R$ 0,40</text><line x1="60" x2="970" y1="77.0" y2="77.0" stroke="#E7E3EE"/><text x="52" y="81.0" text-anchor="end" class="tk">R$ 0,60</text><line x1="60" x2="970" y1="16.0" y2="16.0" stroke="#E7E3EE"/><text x="52" y="20.0" text-anchor="end" class="tk">R$ 0,80</text><text x="60.0" y="288" text-anchor="middle" class="tk">09–15/11</text><text x="363.3" y="288" text-anchor="middle" class="tk">16–22/11</text><text x="666.7" y="288" text-anchor="middle" class="tk">23–29/11</text><text x="970.0" y="288" text-anchor="middle" class="tk">30/11–06/12</text><rect x="20.0" y="16" width="80" height="244" fill="#5B5566" fill-opacity=".06" rx="6"/><polyline points="60.0,40.4 363.3,156.3 666.7,153.2 970.0,153.2" fill="none" stroke="#7C3AED" stroke-width="3"/><circle cx="60.0" cy="40.4" r="5" fill="#7C3AED"><title>CONJ01 · 09–15/11: R$ 0,72</title></circle><circle cx="363.3" cy="156.3" r="5" fill="#7C3AED"><title>CONJ01 · 16–22/11: R$ 0,34</title></circle><circle cx="666.7" cy="153.2" r="5" fill="#7C3AED"><title>CONJ01 · 23–29/11: R$ 0,35</title></circle><circle cx="970.0" cy="153.2" r="5" fill="#7C3AED"><title>CONJ01 · 30/11–06/12: R$ 0,35</title></circle><polyline points="60.0,28.2 363.3,125.8 666.7,119.7 970.0,135.0" fill="none" stroke="#F59E0B" stroke-width="3"/><circle cx="60.0" cy="28.2" r="5" fill="#F59E0B"><title>CONJ03 · 09–15/11: R$ 0,76</title></circle><circle cx="363.3" cy="125.8" r="5" fill="#F59E0B"><title>CONJ03 · 16–22/11: R$ 0,44</title></circle><circle cx="666.7" cy="119.7" r="5" fill="#F59E0B"><title>CONJ03 · 23–29/11: R$ 0,46</title></circle><circle cx="970.0" cy="135.0" r="5" fill="#F59E0B"><title>CONJ03 · 30/11–06/12: R$ 0,41</title></circle><polyline points="60.0,64.8 363.3,74.0 666.7,86.2 970.0,107.5" fill="none" stroke="#0EA5E9" stroke-width="3"/><circle cx="60.0" cy="64.8" r="5" fill="#0EA5E9"><title>CONJ14 · 09–15/11: R$ 0,64</title></circle><circle cx="363.3" cy="74.0" r="5" fill="#0EA5E9"><title>CONJ14 · 16–22/11: R$ 0,61</title></circle><circle cx="666.7" cy="86.2" r="5" fill="#0EA5E9"><title>CONJ14 · 23–29/11: R$ 0,57</title></circle><circle cx="970.0" cy="107.5" r="5" fill="#0EA5E9"><title>CONJ14 · 30/11–06/12: R$ 0,50</title></circle><text x="980.0" y="171.2" class="lb" fill="#7C3AED">R$ 0,35</text><text x="980.0" y="137.0" class="lb" fill="#F59E0B">R$ 0,41</text><text x="980.0" y="101.5" class="lb" fill="#0EA5E9">R$ 0,50</text></svg>
+      <div class="leg"><span><i style="background:var(--c01)"></i>CONJ01</span><span><i style="background:var(--c03)"></i>CONJ03</span><span><i style="background:var(--c14)"></i>CONJ14</span></div>
+      <p class="nota">A semana de 09 a 15/11 (em cinza) tinha verba maior e é anterior a 14/11, quando o Meta passou a contar mais seguidores no Feed e no Reels. A comparação vale a partir de 16/11.</p>
+    </div>
+    <div class="grafico" style="margin-top:14px">
+      <h3>Seguidores por dia</h3>
+      <svg viewBox="0 0 1000 300" width="100%" role="img" aria-label="Seguidores por dia, por conjunto"><line x1="46" x2="990" y1="270.0" y2="270.0" stroke="#E7E3EE"/><text x="38" y="274.0" text-anchor="end" class="tk">0</text><line x1="46" x2="990" y1="196.9" y2="196.9" stroke="#E7E3EE"/><text x="38" y="200.9" text-anchor="end" class="tk">200</text><line x1="46" x2="990" y1="123.7" y2="123.7" stroke="#E7E3EE"/><text x="38" y="127.7" text-anchor="end" class="tk">400</text><line x1="46" x2="990" y1="50.6" y2="50.6" stroke="#E7E3EE"/><text x="38" y="54.6" text-anchor="end" class="tk">600</text><rect x="48.0" y="235.3" width="29.7" height="34.7" fill="#7C3AED"/><rect x="48.0" y="217.0" width="29.7" height="18.3" fill="#F59E0B"/><rect x="48.0" y="190.6" width="29.7" height="26.3" fill="#0EA5E9"/><rect x="48.0" y="14" width="29.7" height="256" fill="transparent"><title>09/11: 217 seguidores · CONJ01 95 · CONJ03 50 · CONJ14 72</title></rect><text x="62.9" y="290" text-anchor="middle" class="tk">09/11</text><rect x="81.7" y="230.1" width="29.7" height="39.9" fill="#7C3AED"/><rect x="81.7" y="216.6" width="29.7" height="13.5" fill="#F59E0B"/><rect x="81.7" y="188.8" width="29.7" height="27.8" fill="#0EA5E9"/><rect x="81.7" y="14" width="29.7" height="256" fill="transparent"><title>10/11: 222 seguidores · CONJ01 109 · CONJ03 37 · CONJ14 76</title></rect><rect x="115.4" y="240.0" width="29.7" height="30.0" fill="#7C3AED"/><rect x="115.4" y="226.5" width="29.7" height="13.5" fill="#F59E0B"/><rect x="115.4" y="207.5" width="29.7" height="19.0" fill="#0EA5E9"/><rect x="115.4" y="14" width="29.7" height="256" fill="transparent"><title>11/11: 171 seguidores · CONJ01 82 · CONJ03 37 · CONJ14 52</title></rect><rect x="149.1" y="238.5" width="29.7" height="31.5" fill="#7C3AED"/><rect x="149.1" y="220.3" width="29.7" height="18.3" fill="#F59E0B"/><rect x="149.1" y="188.4" width="29.7" height="31.8" fill="#0EA5E9"/><rect x="149.1" y="14" width="29.7" height="256" fill="transparent"><title>12/11: 223 seguidores · CONJ01 86 · CONJ03 50 · CONJ14 87</title></rect><rect x="182.9" y="222.8" width="29.7" height="47.2" fill="#7C3AED"/><rect x="182.9" y="198.7" width="29.7" height="24.1" fill="#F59E0B"/><rect x="182.9" y="175.3" width="29.7" height="23.4" fill="#0EA5E9"/><rect x="182.9" y="14" width="29.7" height="256" fill="transparent"><title>13/11: 259 seguidores · CONJ01 129 · CONJ03 66 · CONJ14 64</title></rect><text x="197.7" y="290" text-anchor="middle" class="tk">13/11</text><rect x="216.6" y="155.9" width="29.7" height="114.1" fill="#7C3AED"/><rect x="216.6" y="111.3" width="29.7" height="44.6" fill="#F59E0B"/><rect x="216.6" y="83.1" width="29.7" height="28.2" fill="#0EA5E9"/><rect x="216.6" y="14" width="29.7" height="256" fill="transparent"><title>14/11: 511 seguidores · CONJ01 312 · CONJ03 122 · CONJ14 77</title></rect><rect x="250.3" y="127.4" width="29.7" height="142.6" fill="#7C3AED"/><rect x="250.3" y="61.2" width="29.7" height="66.2" fill="#F59E0B"/><rect x="250.3" y="25.3" width="29.7" height="35.8" fill="#0EA5E9"/><rect x="250.3" y="14" width="29.7" height="256" fill="transparent"><title>15/11: 669 seguidores · CONJ01 390 · CONJ03 181 · CONJ14 98</title></rect><rect x="284.0" y="135.1" width="29.7" height="134.9" fill="#7C3AED"/><rect x="284.0" y="84.6" width="29.7" height="50.5" fill="#F59E0B"/><rect x="284.0" y="59.7" width="29.7" height="24.9" fill="#0EA5E9"/><rect x="284.0" y="14" width="29.7" height="256" fill="transparent"><title>16/11: 575 seguidores · CONJ01 369 · CONJ03 138 · CONJ14 68</title></rect><rect x="317.7" y="193.2" width="29.7" height="76.8" fill="#7C3AED"/><rect x="317.7" y="165.4" width="29.7" height="27.8" fill="#F59E0B"/><rect x="317.7" y="136.1" width="29.7" height="29.3" fill="#0EA5E9"/><rect x="317.7" y="14" width="29.7" height="256" fill="transparent"><title>17/11: 366 seguidores · CONJ01 210 · CONJ03 76 · CONJ14 80</title></rect><text x="332.6" y="290" text-anchor="middle" class="tk">17/11</text><rect x="351.4" y="208.6" width="29.7" height="61.4" fill="#7C3AED"/><rect x="351.4" y="193.2" width="29.7" height="15.4" fill="#F59E0B"/><rect x="351.4" y="179.3" width="29.7" height="13.9" fill="#0EA5E9"/><rect x="351.4" y="14" width="29.7" height="256" fill="transparent"><title>18/11: 248 seguidores · CONJ01 168 · CONJ03 42 · CONJ14 38</title></rect><rect x="385.1" y="228.3" width="29.7" height="41.7" fill="#7C3AED"/><rect x="385.1" y="207.8" width="29.7" height="20.5" fill="#F59E0B"/><rect x="385.1" y="191.7" width="29.7" height="16.1" fill="#0EA5E9"/><rect x="385.1" y="14" width="29.7" height="256" fill="transparent"><title>19/11: 214 seguidores · CONJ01 114 · CONJ03 56 · CONJ14 44</title></rect><rect x="418.9" y="226.5" width="29.7" height="43.5" fill="#7C3AED"/><rect x="418.9" y="203.1" width="29.7" height="23.4" fill="#F59E0B"/><rect x="418.9" y="184.1" width="29.7" height="19.0" fill="#0EA5E9"/><rect x="418.9" y="14" width="29.7" height="256" fill="transparent"><title>20/11: 235 seguidores · CONJ01 119 · CONJ03 64 · CONJ14 52</title></rect><rect x="452.6" y="220.3" width="29.7" height="49.7" fill="#7C3AED"/><rect x="452.6" y="197.2" width="29.7" height="23.0" fill="#F59E0B"/><rect x="452.6" y="178.9" width="29.7" height="18.3" fill="#0EA5E9"/><rect x="452.6" y="14" width="29.7" height="256" fill="transparent"><title>21/11: 249 seguidores · CONJ01 136 · CONJ03 63 · CONJ14 50</title></rect><text x="467.4" y="290" text-anchor="middle" class="tk">21/11</text><rect x="486.3" y="211.1" width="29.7" height="58.9" fill="#7C3AED"/><rect x="486.3" y="188.1" width="29.7" height="23.0" fill="#F59E0B"/><rect x="486.3" y="165.8" width="29.7" height="22.3" fill="#0EA5E9"/><rect x="486.3" y="14" width="29.7" height="256" fill="transparent"><title>22/11: 285 seguidores · CONJ01 161 · CONJ03 63 · CONJ14 61</title></rect><rect x="520.0" y="222.5" width="29.7" height="47.5" fill="#7C3AED"/><rect x="520.0" y="202.3" width="29.7" height="20.1" fill="#F59E0B"/><rect x="520.0" y="184.1" width="29.7" height="18.3" fill="#0EA5E9"/><rect x="520.0" y="14" width="29.7" height="256" fill="transparent"><title>23/11: 235 seguidores · CONJ01 130 · CONJ03 55 · CONJ14 50</title></rect><rect x="553.7" y="219.5" width="29.7" height="50.5" fill="#7C3AED"/><rect x="553.7" y="202.3" width="29.7" height="17.2" fill="#F59E0B"/><rect x="553.7" y="184.4" width="29.7" height="17.9" fill="#0EA5E9"/><rect x="553.7" y="14" width="29.7" height="256" fill="transparent"><title>24/11: 234 seguidores · CONJ01 138 · CONJ03 47 · CONJ14 49</title></rect><rect x="587.4" y="222.1" width="29.7" height="47.9" fill="#7C3AED"/><rect x="587.4" y="208.2" width="29.7" height="13.9" fill="#F59E0B"/><rect x="587.4" y="200.5" width="29.7" height="7.7" fill="#0EA5E9"/><rect x="587.4" y="14" width="29.7" height="256" fill="transparent"><title>25/11: 190 seguidores · CONJ01 131 · CONJ03 38 · CONJ14 21</title></rect><text x="602.3" y="290" text-anchor="middle" class="tk">25/11</text><rect x="621.1" y="227.2" width="29.7" height="42.8" fill="#7C3AED"/><rect x="621.1" y="217.7" width="29.7" height="9.5" fill="#F59E0B"/><rect x="621.1" y="212.6" width="29.7" height="5.1" fill="#0EA5E9"/><rect x="621.1" y="14" width="29.7" height="256" fill="transparent"><title>26/11: 157 seguidores · CONJ01 117 · CONJ03 26 · CONJ14 14</title></rect><rect x="654.9" y="227.2" width="29.7" height="42.8" fill="#7C3AED"/><rect x="654.9" y="217.7" width="29.7" height="9.5" fill="#F59E0B"/><rect x="654.9" y="211.1" width="29.7" height="6.6" fill="#0EA5E9"/><rect x="654.9" y="14" width="29.7" height="256" fill="transparent"><title>27/11: 161 seguidores · CONJ01 117 · CONJ03 26 · CONJ14 18</title></rect><rect x="688.6" y="231.2" width="29.7" height="38.8" fill="#7C3AED"/><rect x="688.6" y="219.5" width="29.7" height="11.7" fill="#F59E0B"/><rect x="688.6" y="210.8" width="29.7" height="8.8" fill="#0EA5E9"/><rect x="688.6" y="14" width="29.7" height="256" fill="transparent"><title>28/11: 162 seguidores · CONJ01 106 · CONJ03 32 · CONJ14 24</title></rect><rect x="722.3" y="210.8" width="29.7" height="59.2" fill="#7C3AED"/><rect x="722.3" y="198.7" width="29.7" height="12.1" fill="#F59E0B"/><rect x="722.3" y="190.3" width="29.7" height="8.4" fill="#0EA5E9"/><rect x="722.3" y="14" width="29.7" height="256" fill="transparent"><title>29/11: 218 seguidores · CONJ01 162 · CONJ03 33 · CONJ14 23</title></rect><text x="737.1" y="290" text-anchor="middle" class="tk">29/11</text><rect x="756.0" y="228.3" width="29.7" height="41.7" fill="#7C3AED"/><rect x="756.0" y="212.2" width="29.7" height="16.1" fill="#F59E0B"/><rect x="756.0" y="202.3" width="29.7" height="9.9" fill="#0EA5E9"/><rect x="756.0" y="14" width="29.7" height="256" fill="transparent"><title>30/11: 185 seguidores · CONJ01 114 · CONJ03 44 · CONJ14 27</title></rect><rect x="789.7" y="219.5" width="29.7" height="50.5" fill="#7C3AED"/><rect x="789.7" y="206.4" width="29.7" height="13.2" fill="#F59E0B"/><rect x="789.7" y="193.9" width="29.7" height="12.4" fill="#0EA5E9"/><rect x="789.7" y="14" width="29.7" height="256" fill="transparent"><title>01/12: 208 seguidores · CONJ01 138 · CONJ03 36 · CONJ14 34</title></rect><rect x="823.4" y="217.3" width="29.7" height="52.7" fill="#7C3AED"/><rect x="823.4" y="204.9" width="29.7" height="12.4" fill="#F59E0B"/><rect x="823.4" y="197.6" width="29.7" height="7.3" fill="#0EA5E9"/><rect x="823.4" y="14" width="29.7" height="256" fill="transparent"><title>02/12: 198 seguidores · CONJ01 144 · CONJ03 34 · CONJ14 20</title></rect><rect x="857.1" y="228.7" width="29.7" height="41.3" fill="#7C3AED"/><rect x="857.1" y="216.6" width="29.7" height="12.1" fill="#F59E0B"/><rect x="857.1" y="208.2" width="29.7" height="8.4" fill="#0EA5E9"/><rect x="857.1" y="14" width="29.7" height="256" fill="transparent"><title>03/12: 169 seguidores · CONJ01 113 · CONJ03 33 · CONJ14 23</title></rect><text x="872.0" y="290" text-anchor="middle" class="tk">03/12</text><rect x="890.9" y="231.6" width="29.7" height="38.4" fill="#7C3AED"/><rect x="890.9" y="218.1" width="29.7" height="13.5" fill="#F59E0B"/><rect x="890.9" y="211.5" width="29.7" height="6.6" fill="#0EA5E9"/><rect x="890.9" y="14" width="29.7" height="256" fill="transparent"><title>04/12: 160 seguidores · CONJ01 105 · CONJ03 37 · CONJ14 18</title></rect><rect x="924.6" y="225.0" width="29.7" height="45.0" fill="#7C3AED"/><rect x="924.6" y="216.2" width="29.7" height="8.8" fill="#F59E0B"/><rect x="924.6" y="208.6" width="29.7" height="7.7" fill="#0EA5E9"/><rect x="924.6" y="14" width="29.7" height="256" fill="transparent"><title>05/12: 168 seguidores · CONJ01 123 · CONJ03 24 · CONJ14 21</title></rect><rect x="958.3" y="208.9" width="29.7" height="61.1" fill="#7C3AED"/><rect x="958.3" y="190.6" width="29.7" height="18.3" fill="#F59E0B"/><rect x="958.3" y="180.8" width="29.7" height="9.9" fill="#0EA5E9"/><rect x="958.3" y="14" width="29.7" height="256" fill="transparent"><title>06/12: 244 seguidores · CONJ01 167 · CONJ03 50 · CONJ14 27</title></rect><line x1="315.7" x2="315.7" y1="14" y2="270" stroke="#5B5566" stroke-dasharray="4 4"/><text x="321.7" y="26" class="tk">17/11: verba reduzida</text><line x1="214.6" x2="214.6" y1="14" y2="270" stroke="#16A34A" stroke-dasharray="4 4"/><text x="208.6" y="26" text-anchor="end" class="tk" style="fill:#16A34A">14/11: Meta muda a contagem</text></svg>
+      <div class="leg"><span><i style="background:var(--c01)"></i>CONJ01</span><span><i style="background:var(--c03)"></i>CONJ03</span><span><i style="background:var(--c14)"></i>CONJ14</span></div>
+      <p class="nota">Desde a redução de verba em 17/11 (teto de novembro), a C1 traz cerca de 190 seguidores por dia com R$ 72.</p>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="section-label">Números</div>
+    <h2>Conjuntos: 7 e 28 dias</h2>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Conjunto</th><th>Verba/dia</th><th>Invest. 7d</th><th>Seguidores 7d</th><th>Custo/seg. 7d</th><th>Visitas 7d</th><th>Custo/visita 7d</th><th>Freq. 7d</th><th>Freq. 28d</th><th>Alcance 28d</th><th>Custo/seg. 28d</th></tr></thead>
+      <tbody>
+        <tr><td><i class="dot" style="background:var(--c01)"></i>CONJ01</td><td>R$ 45</td><td>R$ 318,04</td><td>904</td><td class="g">R$ 0,35</td><td>560</td><td>R$ 0,57</td><td>1,10</td><td>1,29</td><td>88.670</td><td>R$ 0,45</td></tr>
+        <tr><td><i class="dot" style="background:var(--c03)"></i>CONJ03</td><td>R$ 15</td><td>R$ 105,22</td><td>258</td><td>R$ 0,41</td><td>229</td><td>R$ 0,46</td><td>1,06</td><td>1,16</td><td>38.189</td><td>R$ 0,55</td></tr>
+        <tr><td><i class="dot" style="background:var(--c14)"></i>CONJ14</td><td>R$ 12</td><td>R$ 84,69</td><td>170</td><td>R$ 0,50</td><td>276</td><td class="g">R$ 0,31</td><td>1,02</td><td>1,19</td><td>26.324</td><td>R$ 0,60</td></tr>
+        <tr class="tot"><td>Total C1 ativa</td><td>R$ 72</td><td>R$ 507,95</td><td>1.332</td><td>R$ 0,38</td><td>1.065</td><td>R$ 0,48</td><td></td><td></td><td></td><td>R$ 0,50</td></tr>
+      </tbody></table></div>
+    <p class="nota">28 dias = 09/11 a 06/12. O período inclui a semana de verba maior, por isso o custo de 28 dias é mais alto que o da última semana.</p>
+
+    <h2 style="margin-top:30px">Anúncios que estão rodando</h2>
+    <div class="tw"><table class="t">
+      <thead><tr><th>Anúncio</th><th>Conjunto</th><th>Invest. 7d</th><th>Seguidores 7d</th><th>Custo/seg. 7d</th><th>Semana anterior</th><th>No ar desde</th><th>Freq. total</th><th>Alcance total</th><th>Custo/seg. total</th></tr></thead>
+      <tbody>
+        <tr><td>POST157<small>ChatGPT, imagens estratégicas</small></td><td>CONJ01</td><td>R$ 246,49</td><td>745</td><td class="g">R$ 0,33</td><td>R$ 0,33</td><td>29/09</td><td>1,45</td><td>243.816</td><td>R$ 0,57</td></tr>
+        <tr><td>POST127<small>Óculos que traduz</small></td><td>CONJ03</td><td>R$ 105,22</td><td>258</td><td>R$ 0,41</td><td>R$ 0,46</td><td>28/09</td><td>1,34</td><td>147.556</td><td>R$ 0,65</td></tr>
+        <tr><td>POST150<small>O que o ChatGPT já faz</small></td><td>CONJ01</td><td>R$ 71,14</td><td>157</td><td>R$ 0,45</td><td>R$ 0,45</td><td>29/09</td><td>1,27</td><td>44.278</td><td>R$ 0,69</td></tr>
+        <tr><td>POST157<small>ChatGPT, imagens estratégicas</small></td><td>CONJ14</td><td>R$ 70,36</td><td>149</td><td>R$ 0,47</td><td>R$ 0,59</td><td>06/11</td><td>1,14</td><td>16.309</td><td>R$ 0,58</td></tr>
+        <tr><td>POST156<small>Comandos secretos</small></td><td>CONJ14</td><td>R$ 14,17</td><td>20</td><td class="r">R$ 0,71</td><td>R$ 0,50</td><td>06/11</td><td>1,12</td><td>14.506</td><td>R$ 0,63</td></tr>
+      </tbody></table></div>
+    <p class="nota">O POST157 sozinho levou 62% da verba da C1 na semana (R$ 316,85 de R$ 507,95). POST156 no CONJ01 e POST150 no CONJ14 gastaram menos de R$ 1 e ficaram fora.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Posicionamentos</div>
+    <h2>Onde o seguidor sai mais barato (23/11 a 06/12)</h2>
+    <div class="duas">
+      <div class="grafico"><h3>Custo por seguidor</h3><svg viewBox="0 0 1000 210" width="100%" role="img" aria-label="Custo por seguidor por posicionamento"><text x="158" y="32.0" text-anchor="end" class="lb2">Instagram Reels</text><rect x="170" y="10" width="244.2" height="34" rx="6" fill="#16A34A"/><text x="424.2" y="32.0" class="lb2" font-weight="700">R$ 0,33</text><text x="158" y="80.0" text-anchor="end" class="lb2">Instagram Feed</text><rect x="170" y="58" width="288.6" height="34" rx="6" fill="#7C3AED"/><text x="468.6" y="80.0" class="lb2" font-weight="700">R$ 0,39</text><text x="158" y="128.0" text-anchor="end" class="lb2">Instagram Stories</text><rect x="170" y="106" width="407.0" height="34" rx="6" fill="#F59E0B"/><text x="587.0" y="128.0" class="lb2" font-weight="700">R$ 0,55</text><text x="158" y="176.0" text-anchor="end" class="lb2">Facebook</text><rect x="170" y="154" width="688.2" height="34" rx="6" fill="#DC2626"/><text x="868.2" y="176.0" class="lb2" font-weight="700">R$ 0,93</text></svg></div>
+      <div class="tw" style="margin-top:0"><table class="t">
+        <thead><tr><th>Posicionamento</th><th>Invest.</th><th>Seguidores</th><th>Visitas</th><th>Seg. ÷ visitas</th></tr></thead>
+        <tbody>
+          <tr><td>Instagram Reels</td><td>R$ 329,81</td><td>1.003</td><td>651</td><td>154%</td></tr>
+          <tr><td>Instagram Feed</td><td>R$ 497,37</td><td>1.289</td><td>784</td><td>164%</td></tr>
+          <tr><td>Instagram Stories</td><td>R$ 200,95</td><td>368</td><td>668</td><td>55%</td></tr>
+          <tr><td>Facebook (todos)</td><td>R$ 26,91</td><td>29</td><td>53</td><td>55%</td></tr>
+        </tbody></table></div>
+    </div>
+    <p class="nota">No Feed e no Reels o Meta conta mais seguidores do que visitas desde 14/11; no Stories, não. Por isso a comparação favorece o CONJ01 e vale conferir o ganho real de seguidores no Instagram.</p>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="section-label">Frequência e pausadas</div>
+    <h2>Sem cansaço de público na C1</h2>
+    <div class="duas">
+      <div class="bloco">
+        <h3>Frequência da C1</h3>
+        <ul>
+          <li><span class="ic ok">✓</span><span><b>Baixa nos 3 conjuntos:</b> de 1,02 a 1,10 em 7 dias e de 1,16 a 1,29 em 28 dias.</span></li>
+          <li><span class="ic ok">✓</span><span><b>Nem os anúncios antigos saturaram:</b> o POST157 está há 69 dias no ar, alcançou 243.816 contas e tem frequência total de 1,45.</span></li>
+          <li><span class="ic w">!</span><span><b>O risco é a dependência:</b> a C1 roda só com 4 posts. Se o POST157 cair, não há outro criativo testado para assumir.</span></li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h3>Campanhas pausadas (últimos 30 dias)</h3>
+        <div class="tw" style="margin-top:0;border:0"><table class="t">
+          <thead><tr><th>Campanha</th><th>Invest.</th><th>Alcance</th><th>Freq.</th></tr></thead>
+          <tbody>
+            <tr><td>[04] C2 carrosséis</td><td>R$ 516</td><td>13.231</td><td class="a">3,47</td></tr>
+            <tr><td>[06] C2 reels</td><td>R$ 483</td><td>36.744</td><td>2,14</td></tr>
+            <tr><td>[05] C3 depoimentos</td><td>R$ 462</td><td>5.411</td><td class="r">8,82</td></tr>
+          </tbody></table></div>
+        <p class="nota">A C3 está saturada: só vale religar com público maior ou depoimentos novos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Próximos passos</div>
+    <h2>O que fazer agora</h2>
+    <div class="duas">
+      <div class="bloco receita">
+        <h3>Proposta</h3>
+        <ol>
+          <li><span class="ic n">1</span><span><b>Manter o CONJ01</b> como está, com R$ 45 por dia.</span></li>
+          <li><span class="ic n">2</span><span><b>Pausar o CONJ03 e o CONJ14</b>, o que libera R$ 27 por dia.</span></li>
+          <li><span class="ic n">3</span><span><b>Ligar conjuntos com criativos novos</b>, começando pelo CONJ24 e pelo CONJ25 (posts de dezembro, com o maior engajamento no orgânico).</span></li>
+          <li><span class="ic n">4</span><span><b>Ler em 5 a 7 dias.</b> Criativo com pelo menos 10 seguidores e até R$ 0,40 por seguidor vai para o CONJ01 e vira candidato a criativo do LS. Conjunto acima de R$ 0,55 depois de 7 dias sai.</span></li>
+        </ol>
+        <div class="cen">
+          <div><b>Cenário A · R$ 72 por dia</b>CONJ01 com R$ 45 e um conjunto novo com R$ 27, trocando a cada semana.</div>
+          <div><b>Cenário B · R$ 120 por dia</b>CONJ01 com R$ 45 e três conjuntos novos com R$ 25 cada. O teste anda 3 vezes mais rápido.</div>
+        </div>
+      </div>
+      <div class="bloco">
+        <h3>Conjuntos prontos que nunca rodaram</h3>
+        <div class="tw" style="margin-top:0;border:0"><table class="t">
+          <thead><tr><th>Conjunto</th><th class="lt">Posts</th></tr></thead>
+          <tbody>
+            <tr><td>CONJ24</td><td class="lt">POST291 a 296 · Muse e agentes de IA</td></tr>
+            <tr><td>CONJ25</td><td class="lt">POST290 e 297 a 301 · Muse</td></tr>
+            <tr><td>CONJ21</td><td class="lt">POST284 a 289</td></tr>
+            <tr><td>CONJ20</td><td class="lt">POST275 a 277, 280, 282 e 283</td></tr>
+            <tr><td>CONJ19</td><td class="lt">POST267, 271 a 274 e 278</td></tr>
+            <tr><td>CONJ26</td><td class="lt">POST302 (1 anúncio, completa com os próximos)</td></tr>
+          </tbody></table></div>
+        <p class="nota">Todos desligados, com R$ 25 por dia. No orgânico, o POST299 teve 1.953 comentários, o POST292 teve 1.575 e o POST298 teve 628. O CONJ22 e o CONJ23 (teste dos 12 Reels orgânicos, de 03/12) ainda estão sem anúncios.</p>
+      </div>
+    </div>
+    <div class="bloco" style="margin-top:14px">
+      <h3>Pontos de atenção</h3>
+      <ul>
+        <li><span class="ic w">!</span><span><b>Datas nas legendas:</b> vários posts do CONJ24 e do CONJ25 chamam para a Sala Secreta "desta quarta" (09/12). Melhor ligar logo ou conferir antes de rodar depois dessa data.</span></li>
+        <li><span class="ic w">!</span><span><b>Verba de dezembro:</b> R$ 460 gastos até 07/12. No ritmo atual, a C1 fecha o mês em cerca de R$ 2.200.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>Brito Mídias</b> · Distribuição de Conteúdo · Conta ANEX 05 · Dados do Meta Ads de 09/11 a 06/12/2026 (atribuição padrão: 1 dia após o clique), atualizados em 07/12
+</footer>
+
+</body>
+</html>
