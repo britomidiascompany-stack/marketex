@@ -36,9 +36,15 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
 </style>
 </head>
 <body>
-<div class="hero"><div class="wrap"><small>Quiz do Mapeamento · análise do vídeo</small><h1>Vídeo do <span>Mapeamento</span></h1><p>O que acontece na tela do vídeo, antes e depois da troca de 24/11, 17h29. Pessoas = qualificados das campanhas [59] e [60] (planilha de leads e inLead). Retenção = VTurb (vídeo novo: 20 plays de 24/11 a 30/11).</p><p style="margin-top:10px"><a href="corte/" style="color:#fff;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;text-decoration:none">✂️ Onde cortar o vídeo e roteiro do vídeo novo (04/12)</a></p></div></div>
+<div class="hero"><div class="wrap"><small>Quiz do Mapeamento · análise do vídeo</small><h1>Vídeo do <span>Mapeamento</span></h1><p>O que acontece na tela do vídeo em cada versão: 2 vídeos (até 24/11), vídeo único de 7:16 (24/11 a 04/12) e vídeo de 4:01 (desde 04/12, 18h14). Atualizado em 09/12 às 13h45. Pessoas = qualificados das campanhas [59] e [60] (planilha de leads e inLead). Retenção = VTurb (vídeo novo: 20 plays de 24/11 a 30/11).</p><p style="margin-top:10px"><a href="corte/" style="color:#fff;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;text-decoration:none">✂️ Onde cortar o vídeo e roteiro do vídeo novo (04/12)</a></p></div></div>
 <main class="wrap">
-<section><h2>Versão atual · vídeo único de 7:16</h2><p class="lead">No ar desde 24/11, 17h29. O botão "Quero solicitar meu Mapeamento" só aparece aos 7:07, contados a partir da abertura da tela. Dados de 24/11, 17h29 a 30/11, 11h45.</p>
+<section><h2>Agora · vídeo de 4:01 (desde 04/12, 18h14)</h2><p class="lead">Mesma tela, com a frase do perfil, o vídeo cortado para 4:01 e o botão aparecendo em 1:50. Dados de 04/12, 18h14 a 09/12, 13h45. Retenção = VTurb. Custos com imposto.</p>
+<div class="two"><div class="box" id="c4"></div><div class="box" id="c7"></div></div>
+<div class="box" style="padding:6px 10px;margin-top:12px"><table id="tb2"></table></div>
+<div class="cards c3" id="k4" style="margin-top:12px"></div>
+<div class="pend" style="margin-top:12px"><b>Ajuste pronto, aguardando publicação:</b> botão fixo no rodapé da tela e pulsando, ainda aparecendo em 1:50. Testado na prévia em 09/12.</div>
+</section>
+<section><h2>Versão anterior · vídeo único de 7:16 (24/11 a 04/12)</h2><p class="lead">No ar desde 24/11, 17h29. O botão "Quero solicitar meu Mapeamento" só aparece aos 7:07, contados a partir da abertura da tela. Dados de 24/11, 17h29 a 30/11, 11h45.</p>
 <div class="cards" id="kn"></div>
 <div class="box" style="margin-top:12px"><b>Roteiro do vídeo</b><div class="tl" id="tl"></div></div>
 <div class="pend" id="pend">A curva de retenção do vídeo novo ainda não entrou: o VTurb está deslogado no navegador. Assim que alguém entrar no VTurb no Chrome, a curva é puxada e aparece aqui.</div>
@@ -48,7 +54,7 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin:6px 0}
 <div class="box" style="padding:6px 10px"><table id="tb"></table></div></section>
 <section><h2>Versão antiga · 2 vídeos (até 24/11)</h2><p class="lead">Retenção no VTurb de 04 a 16/11. Nos dois vídeos o botão aparecia desde o início. A queda da curva inclui quem clicou no botão e seguiu, então não é só abandono.</p>
 <div class="two"><div class="box" id="c1"></div><div class="box" id="c2"></div></div></section>
-<div class="foot">Brito Mídias · players VTurb: vídeo único 6b05efed6c777697237cb65e · antigos 6ad15af0ebfc540fbd4dbfa4 e 6ad15acbd26d8c08782b129a · nenhum dado pessoal nesta página · <a href="../quiz-mapeamento-funil/">voltar ao funil</a></div>
+<div class="foot">Brito Mídias · players VTurb: vídeo de 4:01 6b1328c2713d6d94ec429ef9 · vídeo de 7:16 6b05efed6c777697237cb65e · antigos 6ad15af0ebfc540fbd4dbfa4 e 6ad15acbd26d8c08782b129a · nenhum dado pessoal nesta página · <a href="../quiz-mapeamento-funil/">voltar ao funil</a></div>
 </main>
 <script>
 /* números */
@@ -81,6 +87,21 @@ if(NOVO){$('pend').style.display='none';$('cnovo').style.display='block';chart($
  ['Aos 5:51 (depoimentos)','35%','7 de 20','<b>Segunda saída:</b> entre 4:55 e 6:10 a retenção cai de 45% para 30%, na reta final e nos depoimentos.'],
  ['Aos 7:07 (botão)','30%','6 de 20 viram o botão','<b>Só 3 em cada 10 chegam ao botão.</b> Os outros 7 saem antes de ter onde clicar.']
  ].map(c=>`<div class="kc"><small>${c[0]}</small><b>${c[1]}</b><span>${c[2]}</span><p class="ex">${c[3]}</p></div>`).join('')}</div>`)}
+/* vídeo de 4:01, VTurb player 6b1328c2713d6d94ec429ef9, lido em 09/12 */
+const N4={nome:'Vídeo de 4:01 · 04/12 a 09/12',dur:241,btn:110,plays:23,pts:[[0,100],[5,95.7],[10,91.3],[15,78.3],[20,73.9],[25,69.6],[30,69.6],[35,65.2],[40,60.9],[60,60.9],[65,56.5],[70,56.5],[75,52.2],[110,52.2],[115,47.8],[120,47.8],[125,43.5],[140,43.5],[145,39.1],[165,39.1],[170,34.8],[195,34.8],[200,30.4],[230,30.4],[235,26.1],[241,26.1]]};
+const N7={nome:'Vídeo de 7:16 · 24/11 a 04/12',dur:436,plays:29,pts:[[0,100],[10,96.6],[20,89.7],[30,89.7],[40,82.8],[50,79.3],[60,75.9],[70,69],[80,65.5],[110,65.5],[120,62.1],[150,62.1],[180,58.6],[240,58.6],[270,51.7],[300,48.3],[330,48.3],[360,41.4],[390,37.9],[436,37.9]]};
+chart($('c4'),N4,'#7C3AED');chart($('c7'),N7,'#059669');
+const VS=[{n:'2 vídeos, botão desde o início (10 a 24/11)',inv:4863.39,q:52,p:21,a:13},{n:'Vídeo de 7:16 (24/11 a 04/12)',inv:3260.36,q:29,p:9,a:7},{n:'Vídeo de 4:01 (04/12 a 09/12)',inv:1849.92,q:25,p:4,a:3}];
+const rs=v=>'R$ '+Math.round(v).toLocaleString('pt-BR'), ln=(t,f,c)=>`<tr><td>${t}</td>${VS.map((v,i)=>`<td class="${i==2?(c||''):''}">${f(v)}</td>`).join('')}</tr>`;
+$('tb2').innerHTML=`<thead><tr><th></th>${VS.map(v=>`<th>${v.n}</th>`).join('')}</tr></thead><tbody>`+
+ ln('Investido',v=>rs(v.inv))+ln('Qualificados',v=>v.q)+ln('Custo por qualificado',v=>rs(v.inv/v.q),'g')+
+ ln('Passaram da tela do vídeo',v=>`${v.p} (${pc(v.p,v.q)})`,'r')+ln('Custo por pessoa que passou do vídeo',v=>rs(v.inv/v.p),'r')+
+ ln('Clicaram em agendar',v=>`${v.a} (${pc(v.a,v.q)})`,'r')+ln('Custo por clique em agendar',v=>rs(v.inv/v.a),'r')+'</tbody>';
+$('k4').innerHTML=[
+ ['Aos 30 s','70%','vídeo de 7:16: 90%','<b>Mais gente sai no começo.</b> Os primeiros 40 segundos são o mesmo trecho nos dois vídeos, então a diferença não vem do corte. O que mudou na tela foram as duas frases acima do vídeo e o público dos criativos novos (desde 02/12). Com 23 e 29 plays, parte pode ser acaso.'],
+ ['Em 1:50, quando o botão aparece','52%','12 de 23 pessoas','<b>O botão adiantado não trouxe clique.</b> 12 pessoas estavam assistindo quando ele apareceu e só 4 clicaram. Ele surge embaixo do vídeo, sem ficar fixo e sem pulsar, e o vídeo só pede o clique no final.'],
+ ['No fim do vídeo','26%','6 de 23 · vídeo de 7:16: 38%','<b>Quem clica é quem vai até o fim.</b> O vídeo mais curto baixou o custo por qualificado, mas menos gente chegou ao final, e o custo por pessoa que passa do vídeo subiu de R$ 362 para R$ 462.']
+ ].map(c=>`<div class="kc"><small>${c[0]}</small><b>${c[1]}</b><span>${c[2]}</span><p class="ex">${c[3]}</p></div>`).join('');
 const row=(n,a,b,c,cls)=>`<tr><td>${n}</td><td>${a}</td><td>${b}</td><td class="${cls||''}">${c}</td></tr>`;
 $('tb').innerHTML=`<thead><tr><th></th><th>Antes, tudo (04 a 24/11)</th><th>Régua (10 a 24/11)</th><th>Agora (desde 24/11)</th></tr></thead><tbody>`+
  row('Qualificados',AN.qual,RE.qual,AG.qual)+row('Chegaram ao vídeo',AN.video,RE.video,AG.video)+
