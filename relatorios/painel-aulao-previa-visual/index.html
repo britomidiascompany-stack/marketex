@@ -143,6 +143,8 @@ section{padding-top:20px}h2{font-size:18px}section>h2::before{margin-bottom:8px}
 th,th button{font-size:10.5px}table{font-size:13px}th,td{padding:7px 10px}
 .pq>div{padding:13px 15px}h3{font-size:14.5px}.aviso{font-size:14px;padding:12px 16px}
 @media(max-width:700px){.et{height:90px}}
+/* nome completo e link do criativo */
+.ab{display:inline-flex;align-items:center;margin:4px 0 2px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--tx);text-decoration:none;background:var(--lav);box-shadow:0 0 0 1px var(--dl)}.ab:hover{background:var(--pago);color:#fff}.ab.sem{color:var(--sec);background:none;box-shadow:0 0 0 1px var(--lin);font-weight:500}td:first-child{min-width:280px}td:first-child button{display:block;text-align:left}
 </style></head><body>
 <header><div class="w top"><div><h1>Último Aulão da Tex</h1><p>Aula em 17/12 às 18h. Dados de <span id="at"></span>.</p></div>
 <div class="brand"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M50 4 90 27V73L50 96 10 73V27ZM50 33 65 59H35ZM50 4V33M90 73 65 59M10 73 35 59M90 27 50 33M90 27 65 59M50 96 65 59M50 96 35 59M10 27 35 59M10 27 50 33"/></svg><b>BM</b><i></i><span>MÍDIAS</span></div></div></header>
@@ -171,6 +173,7 @@ const n=x=>x.toLocaleString('pt-BR'),rs=x=>isFinite(x)?x.toLocaleString('pt-BR',
 const dia=d=>d.slice(8)+'/'+d.slice(5,7),sum=(a,i)=>a.reduce((s,r)=>s+r[i],0);
 const dias=[...new Set([...D.midia,...D.cad].map(r=>r[0]))].sort();
 const cr=[...new Set([...D.midia.map(r=>r[2]),...D.cad.filter(r=>r[1]==='Anúncios').map(r=>r[3])])].sort();
+const CRI={"ADV01": ["ADV01_AULAO_CAP_JA TENTOU CRIAR SEU CURSO_0.29", "https://drive.google.com/file/d/1ys15pl7tUkxVtc8rhG0GzR0NNluoQVrm/view"], "ADV02": ["ADV02_AULAO_CAP_PRODUTO DIGITAL AO VIVO_0.42", "https://drive.google.com/file/d/1nsD3VjgcS2vze1VUxuOgsr6KANZawIMA/view"], "ADV03": ["ADV03_AULAO_CAP_SABE O MUSE_0.37", "https://drive.google.com/file/d/16r8MNngnKLMMJX4w7Osy8l9RTbmLAstf/view"], "ADV04": ["ADV04_AULAO_CAP_TA VENDO ISSO_0.24", "https://drive.google.com/file/d/1Jkxpx8oqvpdDtnhE2B_VtfAxx3psw81e/view"], "ADV05": ["ADV05_AULAO_CAP_PRODUTO DIGITAL_0.22", "https://drive.google.com/file/d/1ICoFsnCiZ658BUvGlJFHQ592jYCg-DGz/view"], "ADV06": ["ADV06_AULAO_CAP_SABE AQUELE CURSO ONLINE_0.24", ""], "ADV07": ["ADV07_AULAO_CAP_QUER CRIAR SEU PRODUTO DIGITAL_0.24", ""], "ADV08": ["ADV08_AULAO_CAP_CRIA EM UMA TARDE_0.24", "https://drive.google.com/file/d/1TTG5oAQOs4sNoym8-ThC4AwEbHjRZll_/view"], "ADV09": ["ADV09_AULAO_CAP_COMPRAR MAIS UM CURSO_0.18", ""], "ADV10": ["ADV10_AULAO_CAP_ANTES DE 2026 ACABAR_0.22", "https://drive.google.com/file/d/11hwd9xihdxPpt6eaGQ_PTpFdy0ClL7eO/view"], "ADV11": ["ADV11_AULAO_CAP_MUSE CRIA SEU PRODUTO DIGITAL_0.29", ""], "ADV12": ["ADV12_AULAO_CAP_MUSE MAIS CHATGPT_0.15", "https://drive.google.com/file/d/1rSk2u7wwkZReVMDVQlq-af1F4UaAOQi4/view"], "ADV13": ["ADV13_AULAO_CAP_SE VOCE PARAR DE ATENDER_0.28", ""], "ADV14": ["ADV14_AULAO_CAP_2027 A ERA DO DIGITAL_0.29", ""], "ADV15": ["ADV15_AULAO_CAP_EM 2027 QUEM NAO ESTA NO DIGITAL_0.26", ""], "ADV16": ["ADV16_AULAO_CAP_2027 VAI SER O ANO_0.29", ""], "ADV17": ["ADV17_AULAO_CAP_O MUSE NOVO APP DA META_0.25", ""], "ADV18": ["ADV18_AULAO_CAP_VOCE JA BAIXOU O MUSE_0.25", ""], "ADV19": ["ADV19_AULAO_CAP_TEM GENTE USANDO O MUSE SO PRA_0.35", ""], "ADV20": ["ADV20_AULAO_CAP_PROFISSIONAL LIBERAL SOBRECARREGADA_0.35", "https://drive.google.com/file/d/1_ps1OX7Ps2an-VNPKEn5K5ANLgz5n2my/view"], "ADV21": ["ADV21_AULAO_CAP_QUANDO EU VI O MUSE_0.31", ""], "ADV22": ["ADV22_AULAO_CAP_COISAS QUE O MUSE FAZ PRA VOCE_0.29", ""], "ADV23": ["ADV23_AULAO_CAP_MUSE JUNTO COM O CHATGPT_0.27", ""]};const nomeC=c=>{const k=String(c).split(' ')[0];return CRI[k]?CRI[k][0]:c};const lk=(c,on)=>{const k=String(c).split(' ')[0],u=CRI[k]&&CRI[k][1];return u?`<a class="ab" href="${u}" target="_blank" rel="noopener">Abrir criativo ↗</a>`:on&&CRI[k]?'<span class="ab sem">Vídeo não está na pasta do Drive</span>':''};
 const op=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
 $('at').textContent=D.atualizado;
 const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`,mais=(s,k)=>{const[a,m,d]=s.split('-').map(Number);return iso(new Date(a,m-1,d+k))};
@@ -189,7 +192,7 @@ function cal(){
  $('cg').innerHTML=g;$('cd').textContent=meio?'Agora clique no último dia.':'Clique no primeiro e no último dia. Para um dia só, clique duas vezes nele.';
 }
 const abre=v=>{$('pp').hidden=!v;$('pb').setAttribute('aria-expanded',v);if(!v)meio=false;else mes=ate.slice(0,7);cal()};
-$('fc').innerHTML=op('','Todos')+cr.map(c=>op(c,c)).join('');
+$('fc').innerHTML=op('','Todos')+cr.map(c=>op(c,nomeC(c))).join('');
 let ord=1,desc=true,V='tudo';
 const cols=['Criativo','Investimento','Leads','Custo por lead','Cadastros','Na comunidade','% na comunidade','Custo por pessoa na comunidade'];
 const ordem=['Nunca investi','Até','De R$ 1.000','De R$ 2.000','De R$ 5.000','De R$ 10.000','25','35','45','55','Acima'];
@@ -218,7 +221,7 @@ function ver(){
  const T=cr.map(k=>num(k,D.midia.filter(r=>no(r)&&(!p||r[1]===p)&&r[2]===k),D.cad.filter(r=>no(r)&&(!p||r[2]===p)&&r[1]==='Anúncios'&&r[3]===k))).filter(r=>r[1]||r[4]);
  T.sort((a,b)=>{if(ord===0)return(desc?-1:1)*a[0].localeCompare(b[0]);const f=x=>isFinite(x)&&x>=0;if(f(a[ord])!==f(b[ord]))return f(a[ord])?-1:1;return(desc?b[ord]-a[ord]:a[ord]-b[ord])||0});
  $('th').innerHTML=cols.map((t,i)=>`<th ${i===ord?`aria-sort="${desc?'descending':'ascending'}"`:''}><button data-o="${i}">${t}${i===ord?(desc?' ↓':' ↑'):''}</button></th>`).join('');
- $('tb').innerHTML=T.map(r=>`<tr class="${r[0]===c?'on':''}"><td><button data-c="${esc(r[0])}">${esc(r[0])}</button></td>${cel(r)}</tr>`).join('');
+ $('tb').innerHTML=T.map(r=>`<tr class="${r[0]===c?'on':''}"><td><button data-c="${esc(r[0])}">${esc(nomeC(r[0]))}</button>${lk(r[0],r[0]===c)}</td>${cel(r)}</tr>`).join('');
  $('pn').textContent=`${n(resp)} respostas, o mesmo que ${pc(resp,cad)} dos cadastros. Segue todos os filtros.`;
  $('pe').innerHTML=resp?D.perguntas.map(q=>{const P=PQ.filter(r=>r[4]===q),R={};P.forEach(r=>R[r[5]]=(R[r[5]]||0)+r[6]);const E=ordena(q,R),t=sum(P,6),me=Math.max(1,...E.map(e=>e[1]));return`<div><h3>${esc(q)}</h3>${E.map(e=>linha(e[0],`<span class="${so?'o':''}" style="width:${e[1]/me*100}%"></span>`,pc(e[1],t),n(e[1]))).join('')}</div>`}).join(''):'<div class="vz">Nenhuma resposta com esses filtros.</div>';
  const K={};O.forEach(r=>{const k=K[r[3]]||=[0,0];k[0]+=r[6];if(r[4])k[1]+=r[6]});
