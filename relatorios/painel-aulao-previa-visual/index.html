@@ -127,6 +127,9 @@ tr.on{background:var(--lav)}
 /* entrada suave das seções */
 @media(prefers-reduced-motion:no-preference){main>section,main>.kpis{animation:sobe .5s cubic-bezier(.2,.7,.2,1) both}main>section:nth-of-type(2){animation-delay:.06s}main>section:nth-of-type(3){animation-delay:.12s}@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
 @media(max-width:900px){nav{border-radius:0;box-shadow:inset 0 -1px 0 var(--lin);background:light-dark(rgba(247,245,251,.85),rgba(7,5,11,.8));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+
+/* métricas um pouco menores (pedido 10/12/26) */
+.k{padding:15px 18px}.k b{font-size:clamp(18px,1.65vw,23px)}.et b{font-size:clamp(18px,1.8vw,24px)}.fn dd{font-size:16px}
 </style></head><body>
 <header><div class="w top"><div><h1>Último Aulão da Tex</h1><p>Aula em 17/12 às 18h. Dados de <span id="at"></span>.</p></div>
 <div class="brand"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M50 4 90 27V73L50 96 10 73V27ZM50 33 65 59H35ZM50 4V33M90 73 65 59M10 73 35 59M90 27 50 33M90 27 65 59M50 96 65 59M50 96 35 59M10 27 35 59M10 27 50 33"/></svg><b>BM</b><i></i><span>MÍDIAS</span></div></div></header>
