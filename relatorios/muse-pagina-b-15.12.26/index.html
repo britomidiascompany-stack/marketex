@@ -48,7 +48,7 @@ h1{font-size:clamp(36px,4.9vw,62px);line-height:1.05}
 .proof b{display:block;font:800 27px/1 "Baloo 2",sans-serif;color:var(--terra)}.proof span{font-size:15px;line-height:1.35;display:block;margin-top:5px}
 .stage{position:relative;padding:6px 0 30px}
 .stage .ana{display:block;width:80%;height:auto;margin-left:9%;aspect-ratio:900/1260;object-fit:cover;object-position:50% 0;border-radius:22px;transform:rotate(1.2deg);border:7px solid #fff;box-shadow:0 14px 0 color-mix(in oklab,var(--brown) 18%,transparent)}
-.masc{position:absolute;left:-5%;bottom:0;width:46%;height:auto;filter:drop-shadow(0 12px 14px color-mix(in oklab,var(--brown) 34%,transparent))}.stage .phone{width:228px}.stage .scr{font-size:14px}.stage .phone li:nth-child(n+5){display:none}
+.masc{position:absolute;left:-7%;bottom:-6px;width:43%;height:auto;filter:drop-shadow(0 12px 14px color-mix(in oklab,var(--brown) 34%,transparent))}.stage .phone{width:176px;padding:6px;border-radius:25px;right:-14px;bottom:-6px}.stage .scr{font-size:12px;padding:13px 11px;border-radius:19px}.stage .phone .srch,.stage .phone li:nth-child(n+5),.stage .phone li:nth-child(1){display:none}.stage .scr p:last-child{font-size:11.5px;white-space:nowrap}.stage .chip{font-size:14px;padding:8px 12px}
 .phone{width:248px;background:var(--brown);border-radius:34px;padding:9px;box-shadow:0 18px 36px color-mix(in oklab,var(--brown) 38%,transparent)}
 .stage .phone{position:absolute;right:0;bottom:0}
 .scr{background:#fffaf0;border-radius:26px;overflow:hidden;padding:16px 14px;font-size:13px;line-height:1.35}
@@ -140,13 +140,13 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
  .hero{padding-top:34px}.hero .btn,.sec .btn{width:100%}.cta{justify-content:center}.hero .mini{text-align:center}
  .stage{max-width:420px;margin:auto;width:100%}.phone{width:184px;border-radius:26px;padding:7px}.scr{font-size:12px;padding:12px 11px;border-radius:20px}.phone .srch,.phone li:nth-child(-n+2),.phone li:nth-child(6){display:none}.chip{font-size:14px;padding:8px 11px}
  .hero .w{gap:0}.hero .w>div:first-child{display:contents}.hero h1{order:1}.hero .stage{order:2;margin:22px auto 8px;max-width:350px;padding:0}.hero .lead{order:3}.hero .cta{order:4}.hero .mini{order:5}.hero .proof{order:6}
- .stage .ana{width:78%;margin-left:13%;aspect-ratio:1/1.2;border-width:6px}.masc{width:42%;left:-3%;bottom:-10px}.stage .phone{width:130px;padding:5px;border-radius:20px;bottom:-10px}.stage .scr{font-size:10.5px;padding:9px;border-radius:15px}.stage .scr p:last-child{font-size:9px;white-space:nowrap;letter-spacing:-.01em}.stage .chip{font-size:12.5px;padding:6px 9px}.c1{left:-2%;top:37%}.c2{right:-2%;top:-9px}.c3{display:none}
+ .stage .ana{width:78%;margin-left:13%;aspect-ratio:1/1.2;border-width:6px}.masc{width:41%;left:-5%;bottom:-14px}.stage .phone{width:108px;padding:4px;border-radius:17px;right:-6px;bottom:-14px}.stage .scr{font-size:9px;padding:8px 7px;border-radius:13px}.stage .phone li:nth-child(2){display:none}.stage .scr p:last-child{font-size:7.8px;white-space:nowrap;letter-spacing:-.01em}.stage .chip{font-size:12.5px;padding:6px 9px}.c1{left:-2%;top:37%}.c2{right:-2%;top:-9px}.c3{display:none}
  .vbox{max-width:300px;margin:auto;width:100%}.vid .t{order:-1}
  .bento>div,.bento>.s2,.bento>.s3{grid-column:span 6}.areas{grid-template-columns:1fr 1fr;gap:12px}.areas li{padding:17px 15px}.areas b{font-size:18px}
  .offer>img{height:auto;aspect-ratio:1/.6}.bio>img{max-width:360px;margin:auto}.bar{display:flex}footer{padding-bottom:110px}.burst{display:none}
 }
 @media(max-width:480px){.areas{grid-template-columns:1fr}.areas .go{grid-column:auto}.areas li{display:grid;grid-template-columns:34px 1fr;column-gap:14px}.areas i{grid-row:span 2;align-self:start}.areas b,.areas span{grid-column:2}.big li{grid-template-columns:98px 1fr;gap:14px}.big b{font-size:30px}.top .w b span{display:none}.gar{flex-direction:column;text-align:center}.nums{gap:12px}.nums li{font-size:15px}.proof{gap:18px}}
-@media(min-width:901px) and (max-width:1200px){.stage .phone{width:166px;padding:6px;border-radius:24px}.stage .scr{font-size:12px;padding:12px 10px;border-radius:18px}.stage .phone .srch,.stage .phone li:nth-child(1){display:none}.stage .scr p:last-child{font-size:11.5px;white-space:nowrap}.stage .chip{font-size:13px;padding:8px 11px}}
+@media(min-width:901px) and (max-width:1200px){.stage .phone{width:156px}.stage .scr{font-size:11px;padding:11px 9px}.stage .scr p:last-child{font-size:10.5px}.stage .chip{font-size:13px;padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -162,7 +162,7 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
   <div class="proof"><div><b>+800 mil</b><span>seguidores no @anatex</span></div><div><b>+30 mil</b><span>empreendedores já ajudados</span></div></div>
  </div>
  <div class="stage">
-  <img class="ana" src="img/ana-100.webp" width="900" height="1260" alt="100 comandos. Ana Tex sorrindo"><img class="masc" src="img/mascote.webp" width="560" height="671" alt="Mascote do Muse trabalhando no notebook">
+  <img class="ana" src="img/ana-100.webp" width="900" height="1260" alt="100 comandos. Ana Tex sorrindo"><img class="masc" src="img/mascote.webp" width="663" height="671" alt="Mascote do Muse trabalhando no notebook">
   <div class="chip c1"><i></i>Perfil analisado</div><div class="chip c2"><i></i>Semana planejada</div><div class="chip c3"><i></i>Legenda pronta</div>
   <div class="phone" role="img" aria-label="Tela do kit com a lista das áreas de comandos"><div class="scr" aria-hidden="true"><p class="d">Sumário</p><div class="srch">Buscar comando...</div><ul><li>1. Perfil <span>⌄</span></li><li>2. Tendências <span>⌄</span></li><li>3. Calendário <span>⌄</span></li><li class="on">4. Reels <span>⌃</span></li><li>5. Carrosséis e legendas <span>⌄</span></li><li>6. Stories <span>⌄</span></li></ul><span class="used"></span><p style="margin-top:6px">Você já testou 12 de 100</p></div></div>
  </div>
