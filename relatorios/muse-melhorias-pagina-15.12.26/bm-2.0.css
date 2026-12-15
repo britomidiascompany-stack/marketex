@@ -1,0 +1,170 @@
+/* =====================================================================
+   BRITO MÍDIAS · IDENTIDADE VISUAL 2.0 · folha de estilo pronta
+   Base: identidade 1.0 (roxo #7C3AED, Poppins, símbolo wireframe)
+   + camada premium do Painel do Aulão (dez/2026): vidro, luz de fundo,
+   pílula de rótulo, título em degradê, modo escuro e versão compacta.
+   Uso: <link rel="stylesheet" href="bm-2.0.css"> e a fonte Poppins.
+   Tema: segue o sistema; force com <html data-theme="light|dark">.
+   ===================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root{
+  color-scheme:light dark;
+
+  /* Roxos: assinatura da marca */
+  --roxo:#7C3AED;        /* principal */
+  --roxo-500:#8B5CF6;    /* topo do degradê de botão/ativo */
+  --roxo-700:#6D28D9;    /* base do degradê de botão/ativo e barras */
+  --roxo-dark:#5B21B6;   /* texto roxo sobre claro, fim do degradê da marca */
+  --roxo-deep:#3B0F73;   /* fundos profundos */
+  --roxo-light:#A78BFA;  /* detalhe sobre escuro, ponta das barras */
+  --lilas:#C4B5FD;       /* linhas e brilhos sobre escuro */
+  --lilas-claro:#DDD6FE; /* texto de pílula sobre escuro */
+  --roxo-xlight:#EDE9FE; /* fundos leves */
+
+  /* Cor de apoio: só para uma segunda série (ex.: orgânico x pago) */
+  --laranja:#E76624; --laranja-claro:#FDBA74;
+
+  /* Cabeçalho (sempre escuro) */
+  --hero-1:#08060C; --hero-2:#110C19; --hero-3:#22103F;
+
+  /* Neutros com modo claro e escuro */
+  --bg:light-dark(#F7F5FB,#07050B);
+  --superficie:light-dark(#FFFFFF,#120E19);
+  --ink:light-dark(#141018,#F3F0F8);
+  --sec:light-dark(#5B5566,#A39BB3);
+  --linha:light-dark(#E4DEEE,rgba(255,255,255,.08));
+  --lav:light-dark(#EDE9FE,#2C2342);          /* fundo de item ativo/selecionado */
+  --tx-roxo:light-dark(#5B21B6,#C4B5FD);      /* texto roxo legível nos dois temas */
+  --marca:light-dark(#7C3AED,#9887EF);        /* roxo ajustado para contraste */
+
+  /* Superfície de vidro (as peças) */
+  --v1:light-dark(#FFFFFF,rgba(255,255,255,.055));
+  --v2:light-dark(#FBFAFD,rgba(255,255,255,.018));
+  --vidro:linear-gradient(180deg,var(--v1),var(--v2));
+  --ca:light-dark(#E7E1F1,rgba(255,255,255,.075));
+  --cb:light-dark(#FFFFFF,rgba(255,255,255,.09));
+  --cs:light-dark(rgba(40,20,80,.07),rgba(0,0,0,.35));
+  --cs2:light-dark(rgba(40,20,80,.14),rgba(0,0,0,.5));
+  --anel:0 0 0 1px var(--ca);                 /* contorno de 1px, no lugar da borda */
+  --brilho:inset 0 1px 0 var(--cb);           /* luz na borda de cima */
+  --sombra:0 8px 28px var(--cs);
+  --sombra2:0 24px 60px var(--cs2);
+
+  /* Destaque (card escolhido) */
+  --d1:light-dark(#F5F1FF,rgba(124,58,237,.22));
+  --d2:light-dark(#EDE6FF,rgba(124,58,237,.07));
+  --dl:light-dark(#D8CCFB,rgba(196,181,253,.3));
+  --dg:light-dark(rgba(124,58,237,.12),rgba(124,58,237,.24));
+
+  /* Raios e ritmo */
+  --r-card:18px; --r-ctrl:12px; --r-pill:999px;
+  --fonte:Poppins,system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--fonte);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+.bm-num{font-variant-numeric:tabular-nums}
+
+/* Luz de fundo: dois focos roxos + grade fina que some nas bordas */
+.bm-luz::before,.bm-luz::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bm-luz::before{background:
+  radial-gradient(700px 420px at 12% -8%,light-dark(rgba(124,58,237,.10),rgba(124,58,237,.28)),transparent 70%),
+  radial-gradient(620px 460px at 100% 18%,light-dark(rgba(167,139,250,.10),rgba(91,33,182,.22)),transparent 70%)}
+.bm-luz::after{opacity:.6;background-size:56px 56px;
+  background-image:linear-gradient(light-dark(rgba(91,33,182,.05),rgba(255,255,255,.035)) 1px,transparent 1px),
+                   linear-gradient(90deg,light-dark(rgba(91,33,182,.05),rgba(255,255,255,.035)) 1px,transparent 1px);
+  -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 80%);
+          mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 80%)}
+
+/* ---------- 3. Tipografia ---------- */
+.bm-h1{font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.bm-h2{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
+.bm-h3{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.bm-sub{color:var(--sec);font-size:15px;margin:0 0 18px}
+.bm-rotulo{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sec)}
+/* Título com degradê (usar sobre o cabeçalho escuro) */
+.bm-degrade{background:linear-gradient(180deg,#fff 30%,#C9BDF0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* Título de seção: traço fino em degradê acima do H2 */
+.bm-secao>.bm-h2::before{content:"";display:block;width:28px;height:2px;margin-bottom:12px;border-radius:2px;background:linear-gradient(90deg,var(--marca),transparent)}
+
+/* ---------- 4. Cabeçalho escuro ---------- */
+.bm-hero{position:relative;overflow:hidden;color:#fff;padding:40px 0 34px;
+  background:radial-gradient(800px 380px at 78% -30%,rgba(124,58,237,.6),transparent 62%),
+             radial-gradient(500px 300px at 8% 130%,rgba(91,33,182,.35),transparent 70%),
+             linear-gradient(160deg,var(--hero-1),var(--hero-2) 50%,var(--hero-3));
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.bm-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(196,181,253,.55),transparent)}
+.bm-hero p{color:#B9AED3}
+
+/* Pílula de rótulo (eyebrow), sempre sobre escuro */
+.bm-eyebrow{display:inline-block;margin-bottom:14px;padding:5px 12px;border-radius:var(--r-pill);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--lilas-claro);
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* Marca em pílula de vidro (lockup pequeno no cabeçalho) */
+.bm-marca{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:var(--r-pill);font-size:15px;color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.1)}
+.bm-marca svg{width:26px;height:26px}.bm-marca b{font-weight:800}.bm-marca i{width:1px;height:20px;background:rgba(255,255,255,.55)}.bm-marca span{font-weight:300;letter-spacing:.2em}
+
+/* ---------- 5. Superfícies ---------- */
+.bm-card{position:relative;overflow:hidden;border-radius:var(--r-card);padding:20px 22px;background:var(--vidro);box-shadow:var(--anel),var(--brilho),var(--sombra)}
+.bm-card::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,light-dark(rgba(124,58,237,.18),rgba(255,255,255,.18)),transparent)}
+.bm-card.destaque{background:linear-gradient(180deg,var(--d1),var(--d2));box-shadow:0 0 0 1px var(--dl),0 0 0 6px rgba(124,58,237,.07),var(--brilho),0 24px 60px var(--dg)}
+.bm-flutua{background:var(--superficie);border-radius:18px;box-shadow:var(--anel),var(--brilho),var(--sombra2)}  /* menus, calendários, popups */
+.bm-aviso{border-radius:var(--r-card);padding:14px 18px;background:linear-gradient(180deg,var(--d1),var(--d2));box-shadow:0 0 0 1px var(--dl)}
+.bm-barra-vidro{background:light-dark(rgba(247,245,251,.78),rgba(7,5,11,.72));-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--linha)}
+
+/* Card de número (KPI) */
+.bm-kpi small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);margin-bottom:6px}
+.bm-kpi b{display:block;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums}
+
+/* ---------- 6. Controles ---------- */
+.bm-btn,.bm-campo{font:500 15px var(--fonte);color:var(--ink);min-height:44px;padding:0 16px;border:0;border-radius:var(--r-ctrl);background:var(--vidro);box-shadow:var(--anel),var(--brilho);transition:box-shadow .2s,background .2s}
+.bm-btn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--tx-roxo);font-weight:600;text-decoration:none}
+.bm-btn:hover,.bm-campo:hover{box-shadow:0 0 0 1px light-dark(#C4B5FD,rgba(196,181,253,.35)),var(--brilho)}
+.bm-btn.principal{color:#fff;background:linear-gradient(180deg,var(--roxo-500),var(--roxo-700));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 20px rgba(124,58,237,.4)}
+.bm-btn.pilula{border-radius:var(--r-pill);padding:0 18px}
+.bm-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-pill);font-size:11.5px;font-weight:600;color:var(--tx-roxo);text-decoration:none;background:var(--lav);box-shadow:0 0 0 1px var(--dl)}
+a.bm-tag:hover{background:var(--marca);color:#fff}
+
+/* Menu lateral de visões */
+.bm-menu{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:var(--r-card);background:var(--vidro);box-shadow:var(--anel),var(--brilho),var(--sombra)}
+.bm-menu a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;font-size:14.5px;color:var(--sec);text-decoration:none;transition:background .2s,color .2s}
+.bm-menu a:hover{color:var(--ink);background:light-dark(#F1EDFA,rgba(255,255,255,.05))}
+.bm-menu a[aria-current]{color:#fff;background:linear-gradient(180deg,var(--roxo-500),var(--roxo-700));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 20px rgba(124,58,237,.4)}
+
+/* ---------- 7. Dados ---------- */
+.bm-barra{height:18px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,var(--roxo-700),var(--roxo-light));box-shadow:0 0 14px light-dark(rgba(124,58,237,.15),rgba(124,58,237,.35))}
+.bm-barra.apoio{background:linear-gradient(90deg,var(--laranja),var(--laranja-claro));box-shadow:0 0 14px rgba(244,114,48,.25)}
+.bm-etapa{display:grid;place-content:center;text-align:center;color:#fff;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),var(--c,var(--roxo))}
+.bm-tabela{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.bm-tabela th{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sec);text-align:right;padding:9px 12px;border-bottom:1px solid var(--linha)}
+.bm-tabela td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--linha)}
+.bm-tabela th:first-child,.bm-tabela td:first-child{text-align:left}
+.bm-tabela tbody tr{transition:background .15s}.bm-tabela tbody tr:hover{background:light-dark(#F5F2FB,rgba(255,255,255,.035))}
+.bm-tabela tr.on{background:var(--lav)}
+
+/* ---------- 8. Movimento ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .bm-sobe{animation:bm-sobe .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes bm-sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- 9. Versão compacta (painéis: tudo importante na 1ª tela) ---------- */
+.bm-compacto{font-size:15px;--r-card:14px;--r-ctrl:10px}
+.bm-compacto .bm-hero{padding:18px 0 16px}
+.bm-compacto .bm-h1{font-size:clamp(22px,2.6vw,28px)}
+.bm-compacto .bm-eyebrow{margin-bottom:8px;padding:3px 10px;font-size:10px}
+.bm-compacto .bm-card{padding:11px 14px}
+.bm-compacto .bm-kpi small{font-size:10.5px;margin-bottom:2px}
+.bm-compacto .bm-kpi b{font-size:clamp(16px,1.35vw,19px)}
+.bm-compacto .bm-btn,.bm-compacto .bm-campo{min-height:38px;font-size:14px}
+.bm-compacto .bm-tabela{font-size:13px}.bm-compacto .bm-tabela th{font-size:10.5px}
+.bm-compacto .bm-tabela th,.bm-compacto .bm-tabela td{padding:7px 10px}
+
+/* ---------- 10. Impressão / PDF: sempre claro ---------- */
+@media print{:root{color-scheme:light}.bm-luz::before,.bm-luz::after{display:none}.bm-card{box-shadow:0 0 0 1px #E4DEEE}}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100" width="330" height="100">
+<style>text{font-family:Poppins,Arial,sans-serif;fill:#FFFFFF}</style>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><polygon points="50,33 65,59 35,59"/><line x1="50" y1="4" x2="50" y2="33"/><line x1="90" y1="73" x2="65" y2="59"/><line x1="10" y1="73" x2="35" y2="59"/><line x1="90" y1="27" x2="50" y2="33"/><line x1="90" y1="27" x2="65" y2="59"/><line x1="50" y1="96" x2="65" y2="59"/><line x1="50" y1="96" x2="35" y2="59"/><line x1="10" y1="27" x2="35" y2="59"/><line x1="10" y1="27" x2="50" y2="33"/></g>
+<text x="124" y="62" font-size="30" font-weight="800">BM</text>
+<rect x="180" y="30" width="2" height="40" fill="rgba(255,255,255,.55)"/>
+<text x="198" y="62" font-size="30" font-weight="300" letter-spacing="6">MÍDIAS</text>
+</svg>

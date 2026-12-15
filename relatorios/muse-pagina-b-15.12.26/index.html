@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Kit 100 Comandos de Muse | Ana Tex</title>
 <meta name="description" content="100 comandos prontos pra copiar, colar no Muse e transformar o aplicativo no gestor do seu Instagram. R$ 67, pagamento único.">
-<!-- TODO GTM: colar aqui o contêiner da Marketex. A página já envia ao dataLayer: cta_click, begin_checkout, video_play. -->
+<!-- GTM da Marketex. Fica desligado na prévia do GitHub para não mandar evento de teste ao pixel. Liga sozinho no domínio oficial. Eventos no dataLayer: cta_click, begin_checkout, video_play. -->
+<script>if(!/github\.io$|^localhost$/.test(location.hostname)||/[?&]gtm=1/.test(location.search))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-PSZSF9SP');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/ana.webp">
@@ -110,7 +111,7 @@ h1{font-size:clamp(36px,4.9vw,62px);line-height:1.05}
 /* depoimento */
 .dep{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
 blockquote{font:800 clamp(24px,2.8vw,35px)/1.25 "Baloo 2",sans-serif}.dep cite{display:block;font:700 17px Nunito;margin-top:18px}
-.did{background:var(--paper);border-radius:22px;padding:30px}.did h3{margin-bottom:8px}.did li{padding:11px 0 11px 28px;border-top:1px solid var(--line);position:relative;line-height:1.4}.did li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.did{background:#fffaf0;border:2px solid var(--line);border-radius:22px;padding:30px}.did h3{margin-bottom:8px}.did li{padding:11px 0 11px 28px;border-top:1px solid var(--line);position:relative;line-height:1.4}.did li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
 /* ana */
 .bio{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(28px,5vw,70px);align-items:center}
 .bio>img{border-radius:22px;border:7px solid #fff;transform:rotate(-1.4deg);width:100%}
@@ -151,7 +152,7 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
 <section class="hero paper"><div class="w">
  <div>
   <h1>Transforme o aplicativo Muse no seu <span class="mark">gestor de Instagram</span></h1>
-  <p class="lead">São 100 comandos prontos. Você abre no celular, copia, cola no Muse e ele analisa seu perfil, planeja sua semana e escreve com a sua cara.</p>
+  <p class="lead">100 comandos prontos pra copiar, colar no Muse e ter seu perfil analisado, sua semana planejada e seus posts escritos com a sua cara.</p>
   <div class="cta"><a class="btn" data-buy="hero" id="cta1">Quero meu kit por R$ 67</a><a class="see" href="#kit">Ver o kit por dentro</a></div>
   <p class="mini">Pagamento único · Acesso imediato · 7 dias de garantia</p>
   <div class="proof"><div><b>+800 mil</b><span>seguidores no @anatex</span></div><div><b>+30 mil</b><span>empreendedores já ajudados</span></div></div>
@@ -172,17 +173,22 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
   <p><strong>Curso se assiste quando sobra tempo. Ferramenta se usa no meio do trabalho.</strong></p></div>
 </div></section>
 
-<section class="sec paper"><div class="w">
+<section class="sec paper"><div class="w dep">
+ <div><blockquote>“Os comandos funcionaram como um roteiro, não como respostas prontas. Cada comando terminou em uma decisão concreta: fixar, manter o nome, agendar, criar a pauta.”</blockquote><cite>Adriana Paixão, @adrianapaixao.br</cite></div>
+ <div class="did"><h3>O que ela fez em uma manhã com o kit</h3><ul><li>Auditou o perfil como uma cliente nova</li><li>Arrumou os posts fixados e confirmou bio e nome</li><li>Saiu com um carrossel pronto pra postar no mesmo dia</li><li>Criou o guia de tom de voz dela</li><li>Transformou o talento dela em 8 ideias de conteúdo</li></ul></div>
+</div></section>
+
+<section class="sec"><div class="w">
  <svg class="burst" style="right:30px;top:0;color:var(--orange)" viewBox="0 0 100 100" aria-hidden="true"><use href="#b"/></svg>
  <div class="hd"><h2>O problema nunca foi a ferramenta. É <span class="mark">o comando</span>.</h2></div>
  <div class="vs"><div class="no"><h3>“Faz um post pra mim”</h3><ul><li>Texto genérico, com cara de robô</li><li>Não sabe quem é o seu público</li><li>Você refaz tudo na mão</li><li>Amanhã começa de novo, da tela em branco</li></ul></div>
  <div class="yes"><h3>Um comando do kit</h3><ul><li>Já sai com sua profissão, seu nicho e seu tom de voz</li><li>Pede uma coisa específica: um gancho, uma legenda, uma resposta de direct</li><li>Você confere, ajusta e posta</li><li>Fica salvo nos favoritos pra semana que vem</li></ul></div></div>
 </div></section>
 
-<section class="sec" id="kit"><div class="w">
+<section class="sec paper" id="kit"><div class="w">
  <div class="hd"><h2>O kit por dentro</h2><p>Não é PDF nem aula. É uma ferramenta interativa que abre no celular.</p></div>
  <div class="bento" style="--x:1">
-  <div class="b-demo" style="background:var(--paper)!important"><div><h3>Preencha uma vez. Os 100 comandos passam a falar de você.</h3><p>São 8 campinhos e leva 2 minutos. Toque e veja o comando mudar:</p>
+  <div class="b-demo" ><div><h3>Preencha uma vez. Os 100 comandos passam a falar de você.</h3><p>São 8 campinhos e leva 2 minutos. Toque e veja o comando mudar:</p>
    <div class="opts" id="mode" role="group" aria-label="Para quem"><button aria-pressed="true" data-m="0">Pra mim</button><button aria-pressed="false" data-m="1">Para um cliente</button></div>
    <div class="opts" id="prof" role="group" aria-label="Profissão"></div></div>
    <div class="cmd"><span class="tag">Comando de Stories</span><p class="t" id="txt" aria-live="polite"></p><small>Exemplo ilustrativo da personalização.</small></div></div>
@@ -192,23 +198,20 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
  </div>
 </div></section>
 
-<section class="sec paper"><div class="w">
+<section class="sec"><div class="w">
  <div class="hd"><h2>Do comando ao post em <span class="mark">3 passos</span></h2></div>
  <ol class="steps" style="list-style:none;padding:0"><li><b>Busque</b>Abra o kit e procure o que precisa agora: gancho, legenda, direct, carrossel.</li><li><b>Copie</b>Toque no botão. O comando já sai personalizado com os seus dados.</li><li><b>Cole e crie</b>Cole no Muse, receba o conteúdo, ajuste o que quiser e poste.</li></ol>
  <p class="ex"><strong>Comece pela análise de perfil.</strong> Mande o acesso ou os prints do seu Instagram e o Muse sugere os três primeiros ajustes. Leva menos de 10 minutos.</p>
 </div></section>
 
-<section class="sec"><div class="w"><div class="hd"><h2>100 comandos pra 10 áreas do seu Instagram</h2></div><ul class="areas" id="areas"></ul></div></section>
+<section class="sec paper"><div class="w"><div class="hd"><h2>100 comandos pra 10 áreas do seu Instagram</h2></div><ul class="areas" id="areas"></ul></div></section>
 
-<section class="sec paper"><div class="w"><div class="hd"><h2>2 caminhos, <span class="mark">1 kit</span></h2></div>
- <div class="paths"><div style="background:var(--pink)"><span class="tag">Caminho 1</span><h3>Sua autoridade</h3><ul><li>Você usa no seu próprio perfil</li><li>Diagnóstico, calendário e conteúdo no seu tom de voz</li><li>Constância sem depender de inspiração</li></ul></div>
+<section class="sec"><div class="w"><div class="hd"><h2>2 caminhos, <span class="mark">1 kit</span></h2></div>
+ <div class="paths"><div><span class="tag">Caminho 1</span><h3>Sua autoridade</h3><ul><li>Você usa no seu próprio perfil</li><li>Diagnóstico, calendário e conteúdo no seu tom de voz</li><li>Constância sem depender de inspiração</li></ul></div>
  <div style="background:var(--hl)"><span class="tag">Caminho 2</span><h3>Um novo caminho profissional</h3><ul><li>Você ativa o modo “para um cliente”</li><li>Os comandos saem com os dados e a cara da sua cliente</li><li>Você atende mais gente, em menos tempo</li></ul></div></div>
 </div></section>
 
-<section class="sec"><div class="w dep">
- <div><blockquote>“Os comandos funcionaram como um roteiro, não como respostas prontas. Cada comando terminou em uma decisão concreta: fixar, manter o nome, agendar, criar a pauta.”</blockquote><cite>Adriana Paixão, @adrianapaixao.br</cite></div>
- <div class="did"><h3>O que ela fez em uma manhã com o kit</h3><ul><li>Auditou o perfil como uma cliente nova</li><li>Arrumou os posts fixados e confirmou bio e nome</li><li>Saiu com um carrossel pronto pra postar no mesmo dia</li><li>Criou o guia de tom de voz dela</li><li>Transformou o talento dela em 8 ideias de conteúdo</li></ul></div>
-</div></section>
+
 
 <section class="sec paper"><div class="w fit"><div><h2>É pra você se…</h2><ul><li>É profissional liberal e vende o que sabe: advogada, médica, nutricionista, consultora, terapeuta</li><li>Cuida do próprio Instagram e trava na hora de criar</li><li>Quer constância sem depender de inspiração</li><li>Faz conteúdo pra clientes e quer entregar mais em menos tempo</li></ul></div>
  <div class="n"><h2>Não é pra você se…</h2><ul><li>Procura um curso completo, com aulas e certificado</li><li>Espera que a ferramenta faça 100% sozinha</li><li>Quer fórmula mágica de viralizar</li></ul></div></div></section>
@@ -216,8 +219,8 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
 <section class="sec" id="oferta"><div class="w">
  <div class="offer"><img src="img/capa.webp" width="720" height="1080" loading="lazy" alt="Capa do Kit 100 Comandos para transformar o Muse no seu gestor de Instagram">
   <div><h2>Kit 100 Comandos de Muse</h2><ul><li>Kit interativo com os 100 comandos, em 10 áreas</li><li>Personalização automática com os seus dados</li><li>Modo “pra mim” e modo “para um cliente”</li><li>Tutoriais curtos de uso do Muse</li><li>Acesso pelo celular ou computador</li></ul>
-  <p class="price">R$ 67<small>à vista</small></p><p style="margin-top:8px">ou 12x de R$ 6,93 no cartão. São R$ 0,67 por comando.</p>
-  <a class="btn" data-buy="oferta">Quero meu kit agora</a><p style="margin-top:16px;font-size:15px;text-align:center">Pix ou cartão · Compra processada pela Hotmart</p></div></div>
+  <p class="price">R$ 67<small>à vista</small></p><p style="margin-top:8px">ou 12x de R$&nbsp;6,93 no cartão pela Hotmart. São R$&nbsp;0,67 por comando.</p>
+  <a class="btn" data-buy="oferta">Quero meu kit agora</a><p style="margin-top:16px;font-size:15px;text-align:center">Pix ou cartão · Pagamento seguro pela Hotmart</p></div></div>
  <div class="gar"><strong>7<small>dias</small></strong><p><b class="d" style="font-size:22px;display:block;margin-bottom:4px">Risco zero por 7 dias</b>Use no seu Instagram. Se o kit não for pra você, é só pedir o reembolso dentro do prazo e eu devolvo 100% do valor.</p></div>
 </div></section>
 
@@ -237,7 +240,7 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
 </div></div></section>
 
 <section class="paper end"><div class="w"><svg class="burst" style="left:30px;top:-20px;color:var(--hot)" viewBox="0 0 100 100" aria-hidden="true"><use href="#b"/></svg><h2>Seu próximo post não precisa começar de uma tela em branco</h2><p>Abra o kit, comece pela análise do seu perfil e veja o Muse trabalhando com a sua cara.</p><a class="btn" data-buy="final">Quero os 100 comandos por R$ 67</a><p class="mini" style="margin-top:20px">Pagamento único · Acesso imediato · 7 dias de garantia</p></div></section>
-<footer><div class="w"><p><strong>Marketex Vendas e Treinamentos LTDA</strong> · Ana Tex · @anatex</p><p>Os resultados dependem do uso e do trabalho de cada pessoa. Instagram é marca da Meta. Este site não é do Instagram nem da Meta.</p></div></footer>
+<footer><div class="w"><p><strong>Marketex Vendas e Treinamentos LTDA</strong> · Ana Tex · @anatex · <a href="https://marketex.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de privacidade</a></p><p>Os resultados dependem do uso e do trabalho de cada pessoa. Instagram é marca da Meta. Este site não é do Instagram nem da Meta.</p></div></footer>
 <div class="bar" id="bar"><b>Kit 100 Comandos<small>R$ 67 à vista</small></b><a class="btn" data-buy="barra">Quero o kit</a></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="b" viewBox="0 0 100 100"><polygon fill="currentColor" points="50,0 59.95,25.98 85.36,14.64 74.02,40.05 100,50 74.02,59.95 85.36,85.36 59.95,74.02 50,100 40.05,74.02 14.64,85.36 25.98,59.95 0,50 25.98,40.05 14.64,14.64 40.05,25.98"/></symbol></svg>
 <script>
