@@ -10,7 +10,7 @@
 <script>if(!/github\.io$|^localhost$/.test(location.hostname)||/[?&]gtm=1/.test(location.search))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-PSZSF9SP');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/ana.webp">
+<link rel="preload" as="image" href="img/ana-100.webp">
 <style>
 :root{--pink:oklch(83% .09 5);--paper:oklch(96% .025 85);--brown:oklch(33% .06 45);--terra:oklch(58% .14 40);--hl:oklch(91% .17 100);--green:oklch(46% .13 150);--orange:oklch(72% .17 55);--hot:oklch(68% .19 0);--line:color-mix(in oklab,var(--brown) 16%,transparent);--soft:color-mix(in oklab,var(--brown) 78%,var(--paper));
 --torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L0 4 L6 7 L11 2 L17 6 L23 1 L29 5 L34 3 L40 8 L46 2 L52 6 L58 1 L63 5 L69 3 L75 7 L81 2 L87 6 L92 1 L98 5 L104 3 L110 7 L115 2 L120 5 L120 10Z'/%3E%3C/svg%3E");
@@ -47,7 +47,8 @@ h1{font-size:clamp(36px,4.9vw,62px);line-height:1.05}
 .proof{display:flex;gap:26px;margin-top:30px;padding-top:24px;border-top:2px dashed var(--line)}
 .proof b{display:block;font:800 27px/1 "Baloo 2",sans-serif;color:var(--terra)}.proof span{font-size:15px;line-height:1.35;display:block;margin-top:5px}
 .stage{position:relative;padding:6px 0 30px}
-.stage .ana{width:82%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;transform:rotate(1.6deg);border:7px solid #fff;box-shadow:0 14px 0 color-mix(in oklab,var(--brown) 18%,transparent)}
+.stage .ana{display:block;width:80%;height:auto;margin-left:9%;aspect-ratio:900/1260;object-fit:cover;object-position:50% 0;border-radius:22px;transform:rotate(1.2deg);border:7px solid #fff;box-shadow:0 14px 0 color-mix(in oklab,var(--brown) 18%,transparent)}
+.masc{position:absolute;left:-5%;bottom:0;width:46%;height:auto;filter:drop-shadow(0 12px 14px color-mix(in oklab,var(--brown) 34%,transparent))}.stage .phone{width:228px}.stage .scr{font-size:14px}.stage .phone li:nth-child(n+5){display:none}
 .phone{width:248px;background:var(--brown);border-radius:34px;padding:9px;box-shadow:0 18px 36px color-mix(in oklab,var(--brown) 38%,transparent)}
 .stage .phone{position:absolute;right:0;bottom:0}
 .scr{background:#fffaf0;border-radius:26px;overflow:hidden;padding:16px 14px;font-size:13px;line-height:1.35}
@@ -58,7 +59,7 @@ h1{font-size:clamp(36px,4.9vw,62px);line-height:1.05}
 .used{display:block;margin-top:11px;height:7px;border-radius:9px;background:linear-gradient(90deg,var(--green) 12%,var(--line) 12%)}
 .chip{position:absolute;background:#fff;border-radius:13px;padding:10px 14px;font:800 15px/1.2 "Baloo 2",sans-serif;box-shadow:0 8px 20px color-mix(in oklab,var(--brown) 24%,transparent);display:flex;gap:9px;align-items:center}
 .chip i{width:11px;height:11px;border-radius:50%;background:var(--green);flex:none}
-.c1{left:-22px;top:17%}.c2{right:2px;top:9%}.c3{left:-12px;bottom:15%}.c2 i{background:var(--hot)}.c3 i{background:var(--orange)}
+.c1{left:-3%;top:39%}.c2{right:-4px;top:-5px}.c3{right:-10px;top:37%}.c2 i{background:var(--hot)}.c3 i{background:var(--orange)}
 /* faixa */
 .tape{background:var(--hl);border-block:3px solid var(--brown);overflow:hidden;white-space:nowrap;transform:rotate(-.8deg) scale(1.02);position:relative;z-index:2}
 .tape div{display:inline-flex;animation:go 34s linear infinite}.tape span{font:800 18px/1 "Baloo 2",sans-serif;padding:16px 0}.tape span:after{content:"✦";color:var(--terra);margin:0 22px}
@@ -137,12 +138,15 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
 @media(max-width:860px){
  .hero .w,.vid .w,.vs,.b-demo,.steps,.paths,.fit,.dep,.bio,.offer,.faq{grid-template-columns:minmax(0,1fr)}
  .hero{padding-top:34px}.hero .btn,.sec .btn{width:100%}.cta{justify-content:center}.hero .mini{text-align:center}
- .stage{max-width:420px;margin:auto;width:100%}.phone{width:184px;border-radius:26px;padding:7px}.scr{font-size:12px;padding:12px 11px;border-radius:20px}.phone .srch,.phone li:nth-child(-n+2),.phone li:nth-child(6){display:none}.chip{font-size:14px;padding:8px 11px}.c1{left:-8px}.c3{left:-4px;bottom:5%}.c2{right:0;top:3%}
+ .stage{max-width:420px;margin:auto;width:100%}.phone{width:184px;border-radius:26px;padding:7px}.scr{font-size:12px;padding:12px 11px;border-radius:20px}.phone .srch,.phone li:nth-child(-n+2),.phone li:nth-child(6){display:none}.chip{font-size:14px;padding:8px 11px}
+ .hero .w{gap:0}.hero .w>div:first-child{display:contents}.hero h1{order:1}.hero .stage{order:2;margin:22px auto 8px;max-width:350px;padding:0}.hero .lead{order:3}.hero .cta{order:4}.hero .mini{order:5}.hero .proof{order:6}
+ .stage .ana{width:78%;margin-left:13%;aspect-ratio:1/1.2;border-width:6px}.masc{width:42%;left:-3%;bottom:-10px}.stage .phone{width:130px;padding:5px;border-radius:20px;bottom:-10px}.stage .scr{font-size:10.5px;padding:9px;border-radius:15px}.stage .scr p:last-child{font-size:9px;white-space:nowrap;letter-spacing:-.01em}.stage .chip{font-size:12.5px;padding:6px 9px}.c1{left:-2%;top:37%}.c2{right:-2%;top:-9px}.c3{display:none}
  .vbox{max-width:300px;margin:auto;width:100%}.vid .t{order:-1}
  .bento>div,.bento>.s2,.bento>.s3{grid-column:span 6}.areas{grid-template-columns:1fr 1fr;gap:12px}.areas li{padding:17px 15px}.areas b{font-size:18px}
  .offer>img{height:auto;aspect-ratio:1/.6}.bio>img{max-width:360px;margin:auto}.bar{display:flex}footer{padding-bottom:110px}.burst{display:none}
 }
 @media(max-width:480px){.areas{grid-template-columns:1fr}.areas .go{grid-column:auto}.areas li{display:grid;grid-template-columns:34px 1fr;column-gap:14px}.areas i{grid-row:span 2;align-self:start}.areas b,.areas span{grid-column:2}.big li{grid-template-columns:98px 1fr;gap:14px}.big b{font-size:30px}.top .w b span{display:none}.gar{flex-direction:column;text-align:center}.nums{gap:12px}.nums li{font-size:15px}.proof{gap:18px}}
+@media(min-width:901px) and (max-width:1200px){.stage .phone{width:166px;padding:6px;border-radius:24px}.stage .scr{font-size:12px;padding:12px 10px;border-radius:18px}.stage .phone .srch,.stage .phone li:nth-child(1){display:none}.stage .scr p:last-child{font-size:11.5px;white-space:nowrap}.stage .chip{font-size:13px;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -158,7 +162,7 @@ footer{background:var(--brown);color:var(--paper);padding:36px 0 40px;font-size:
   <div class="proof"><div><b>+800 mil</b><span>seguidores no @anatex</span></div><div><b>+30 mil</b><span>empreendedores já ajudados</span></div></div>
  </div>
  <div class="stage">
-  <img class="ana" src="img/ana.webp" width="900" height="1125" alt="Ana Tex sorrindo com a mascote Gigi no ombro">
+  <img class="ana" src="img/ana-100.webp" width="900" height="1260" alt="100 comandos. Ana Tex sorrindo"><img class="masc" src="img/mascote.webp" width="560" height="671" alt="Mascote do Muse trabalhando no notebook">
   <div class="chip c1"><i></i>Perfil analisado</div><div class="chip c2"><i></i>Semana planejada</div><div class="chip c3"><i></i>Legenda pronta</div>
   <div class="phone" role="img" aria-label="Tela do kit com a lista das áreas de comandos"><div class="scr" aria-hidden="true"><p class="d">Sumário</p><div class="srch">Buscar comando...</div><ul><li>1. Perfil <span>⌄</span></li><li>2. Tendências <span>⌄</span></li><li>3. Calendário <span>⌄</span></li><li class="on">4. Reels <span>⌃</span></li><li>5. Carrosséis e legendas <span>⌄</span></li><li>6. Stories <span>⌄</span></li></ul><span class="used"></span><p style="margin-top:6px">Você já testou 12 de 100</p></div></div>
  </div>
