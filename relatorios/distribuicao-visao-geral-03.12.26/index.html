@@ -654,27 +654,37 @@
 </script>
 <!--popup-anuncio-->
 <style>
-#pa{border:0;padding:0;border-radius:16px;width:min(420px,94vw);height:min(860px,94vh);max-height:94vh;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#pa{--w:min(94vw,440px,calc((96vh - 112px)*9/16));border:0;padding:0;border-radius:18px;width:var(--w);max-width:none;max-height:none;overflow:hidden;background:#000;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 #pa[open]{display:flex;flex-direction:column}
-#pa::backdrop{background:rgba(10,10,10,.72)}
-#pa header{display:flex;gap:10px;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid var(--linha)}
-#pa header b{flex:1;font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#pa button{border:0;background:var(--roxo-xlight);color:var(--roxo-dark);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
-#pa iframe{border:0;width:100%;flex:1;min-height:0;background:#fff}
-#pa footer{margin:0;border-top:1px solid var(--linha);background:var(--bg-soft);color:var(--ink);padding:10px 12px;flex:none}
+#pa::backdrop{background:rgba(10,10,10,.8)}
+#pa .tela{position:relative;width:100%;height:calc(var(--w)*16/9);background:#000}
+#pa .tela>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+#pa iframe{background:#fff;padding-top:52px}
+#pa video{object-fit:contain;background:#000}
+#pa header{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;gap:10px;align-items:flex-start;padding:10px 10px 22px 14px;color:#fff;background:linear-gradient(rgba(0,0,0,.7),transparent);pointer-events:none}
+#pa header b{flex:1;font-size:12.5px;font-weight:600;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#pa button{border:0;background:rgba(0,0,0,.55);color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex:none;pointer-events:auto}
+#pa footer{margin:0;border-top:1px solid var(--linha);background:var(--bg-soft);color:var(--ink);padding:8px 10px;flex:none}
 #pa footer b{color:var(--ink)}
 #pa .n{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;text-align:center}
 #pa .n small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
 #pa .n b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
-#pa p{margin:6px 0 0;font-size:11px;color:var(--cinza);text-align:center}
+#pa p{margin:4px 0 0;font-size:10px;color:var(--cinza);text-align:center}
 </style>
-<dialog id="pa" aria-labelledby="pa-t"><header><b id="pa-t"></b><button type="button" aria-label="Fechar">×</button></header><iframe allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen></iframe><footer><div class="n"></div><p></p></footer></dialog>
+<dialog id="pa" aria-labelledby="pa-t"><header><b id="pa-t"></b><button type="button" aria-label="Fechar">×</button></header><div class="tela"></div><footer><div class="n"></div><p></p></footer></dialog>
 <script>
 (function(){
-  var P={"POST157": [6333.02, 11267], "POST127": [3662.53, 5793], "POST156": [746.65, 1187], "POST150": [1349.08, 1851], "POST144": [1168.66, 1443]};
+  var P={"POST157": [6333.02, 11267], "POST127": [3662.53, 5793], "POST156": [746.65, 1187], "POST150": [1349.08, 1851], "POST144": [1168.66, 1443]},V=["1707993201065646", "2186216255600941", "2231719057380812", "DcKMnfUOo8a", "Dd0AO0WsJtg", "Ddkn7yVMg3k", "Ddrxu5cB5vY", "DdwIG_MxPBA", "Ddz8ctWs3gU", "DeTmdAniTe9", "DekLyR6hw05", "DetCzpohmQl", "Dezo8syvavv", "Df-v3zQM1Is", "Df1w5Y3sjwn", "DfdEV2KpoUx", "DfejReKO5qY", "Dfm2OkWNYVF", "Dfpyp1hyPr2", "Dfry-F6h7n2", "DfsOFd4RkNG", "DfvJLMkNLdA", "Dg7rqIsss91", "Dg7rrgYM_nL", "Dg7rroUMoXP", "Dg7rsuKswor", "Dg8PbQZsy8L", "Dg8PccSMWTi", "DgBR_G2B4Ov", "DglbCwvhoqF", "Dgu0fGmMezJ", "DgwCaUwBcjI", "DgxSXQfsQMV"];
   var d=document.getElementById('pa'); if(!d.showModal)return;
-  var f=d.querySelector('iframe'),t=d.querySelector('#pa-t'),n=d.querySelector('.n'),note=d.querySelector('p');
-  function nova(src){var x=f.cloneNode(false);x.removeAttribute('src');if(src)x.src=src;f.replaceWith(x);f=x}
+  var tela=d.querySelector('.tela'),t=d.querySelector('#pa-t'),n=d.querySelector('.n'),note=d.querySelector('p');
+  // vídeo próprio (9:16); sem arquivo (imagem, por exemplo), cai no quadro do Instagram
+  function nova(href,src){
+    var v=tela.querySelector('video'); if(v)v.pause();
+    tela.textContent=''; if(!src)return;
+    var k=href.replace(/\/+$/,'').split('/').pop(),e;
+    if(V.indexOf(k)>-1){e=document.createElement('video');e.controls=true;e.playsInline=true;e.loop=true;e.poster='v/'+k+'.jpg';e.src='v/'+k+'.mp4';tela.append(e);var q=e.play();if(q)q.catch(function(){})}
+    else{e=document.createElement('iframe');e.allow='autoplay; encrypted-media';e.src=src;tela.append(e)}
+  }
   function txt(e){return e?e.textContent.replace('↗','').trim():''}
   function embed(u){
     var m=u.match(/instagram\.com\/(?:[^\/]+\/)?(p|reel)\/([\w-]+)/);
@@ -719,7 +729,7 @@
     r.n.forEach(function(x){var c=document.createElement('div'),s=document.createElement('small'),v=document.createElement('b');s.textContent=x[0];v.textContent=x[1];c.append(s,v);n.append(c)});
     note.textContent=r.nota;
     d.querySelector('footer').hidden=!r.n.length&&!r.nota;
-    nova(src); d.showModal();
+    d.showModal(); nova(a.href,src);
   },true);
   d.querySelector('button').addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
